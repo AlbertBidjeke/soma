@@ -3,7 +3,7 @@ function difficulty(i) {
   return db.auto ? db.skills[i].level : db.level;
 }
 function learn(q, ok) {
-  if (!db.auto || session.mode === -2) return "";
+  if (!db.auto || session.mode === -2 || session.mode <= -5) return "";
   const skill = db.skills[q.i];
   skill.batch.push(Number(ok));
   if (skill.batch.length < 5) return "";

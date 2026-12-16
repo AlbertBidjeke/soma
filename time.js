@@ -52,7 +52,10 @@ function tick() {
   if (!clock || clock.paused) return;
   const c = clock,
     now = performance.now(),
-    delta = Math.max(0, now - c.last);
+    delta = Math.min(
+      Math.max(0, now - c.last),
+      c.owner?.limit ? c.owner.limit - c.owner.activeMs : Infinity,
+    );
   c.last = now;
   // Some WebViews suspend timers before delivering visibilitychange.
   if (delta > 5000) {
@@ -74,6 +77,16 @@ function tick() {
   if (c.owner) c.owner.activeMs += delta;
   $("lap").textContent = duration(c.ms);
   $("elapsed").textContent = duration(c.owner ? c.owner.activeMs : c.ms);
+  if (c.owner?.limit) {
+    const left = c.owner.limit - c.owner.activeMs;
+    $("elapsed").textContent = duration(Math.ceil(left / 1000) * 1000);
+    if (left <= 0 && !c.owner.ended) {
+      finishRace();
+      return;
+    }
+  }
+  if (c.memoryMs && session.qs[session.pos].frames)
+    frameAt(session.qs[session.pos], c.ms);
   if (c.memoryMs && c.ms >= c.memoryMs) {
     c.memoryMs = 0;
     $("prompt").textContent = session.qs[session.pos].text;
@@ -88,6 +101,7 @@ function tick() {
 function pauseClock(flush = true) {
   if (!clock || clock.paused) return;
   if (flush) tick();
+  if (!clock) return;
   clearInterval(clock.interval);
   clock.paused = true;
   $("clockbar").hidden = true;
@@ -98,6 +112,7 @@ function pauseClock(flush = true) {
 function finishClock() {
   if (!clock) return 0;
   tick();
+  if (!clock) return 0;
   const elapsed = clock.ms;
   clearInterval(clock.interval);
   clock = null;

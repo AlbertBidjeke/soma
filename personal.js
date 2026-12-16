@@ -1,0 +1,325 @@
+function monthPage(offset = 0, metric = "accuracy") {
+  const now = new Date(),
+    date = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  const n = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  const points = Array.from({ length: n }, (_, i) => {
+    const key = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      i + 1,
+    ).toLocaleDateString("sv-SE");
+    const d = db.days[key] || {};
+    return {
+      date: key,
+      hits: d.hits || 0,
+      count: d.attempts || 0,
+      time: dailyTime(key),
+    };
+  });
+  const sum = (k) => points.reduce((a, p) => a + p[k], 0),
+    count = sum("count"),
+    hits = sum("hits");
+  const values = points.map((p) =>
+    metric === "accuracy"
+      ? p.count
+        ? (100 * p.hits) / p.count
+        : null
+      : p.time || null,
+  );
+  const max = metric === "accuracy" ? 100 : Math.max(1, ...values);
+  area(
+    "Evolução mensal",
+    `<div class="panel"><div class="line"><button class="ghost" onclick="monthPage(${offset - 1},'${metric}')">‹</button><b>${date.toLocaleString("pt-BR", { month: "long", year: "numeric" })}</b><button class="ghost" ${offset === 0 ? "disabled" : ""} onclick="monthPage(${offset + 1},'${metric}')">›</button></div>
+ <div class="totals"><span><small>Precisão</small><b>${count ? Math.round((100 * hits) / count) + "%" : "—"}</b></span><span><small>Tempo ativo</small><b>${duration(sum("time"))}</b></span></div>
+ <select aria-label="Medida mensal" onchange="monthPage(${offset},this.value)"><option value="accuracy">Precisão diária</option><option value="time" ${metric === "time" ? "selected" : ""}>Tempo por dia</option></select>
+ <p>${hits} acertos em ${count} exercícios</p><div class="monthly">${points.map((p, i) => `<button aria-label="Dia ${i + 1}" onclick="showDate('${p.date}',this)" style="--height:${values[i] === null ? 0 : Math.max(2, (100 * values[i]) / max)}%"><span></span>${i + 1}</button>`).join("")}</div>
+ <p>Deslize e toque em uma data. Dias sem prática ficam em branco.</p><div id="dayInfo" class="note"></div></div>`,
+    "home",
+  );
+  const active = points.map((p) => (p.count || p.time ? 1 : 0)).lastIndexOf(1);
+  const target =
+    document.querySelectorAll(".monthly button")[active < 0 ? 0 : active];
+  target.click();
+  target.parentElement.scrollLeft =
+    target.offsetLeft - target.parentElement.offsetWidth / 2;
+}
+function showDate(date, button) {
+  const d = db.days[date] || {};
+  for (const b of button.parentElement.children)
+    b.classList.toggle("picked", b === button);
+  $("dayInfo").textContent =
+    date.split("-").reverse().join("/") +
+    " · " +
+    duration(dailyTime(date)) +
+    " · " +
+    (d.attempts
+      ? (d.hits || 0) +
+        "/" +
+        d.attempts +
+        " acertos (" +
+        Math.round((100 * (d.hits || 0)) / d.attempts) +
+        "%)"
+      : "Sem respostas");
+}
+function hasNative() {
+  return navigator.userAgent.includes("SomaAndroid/2");
+}
+function backupText() {
+  return JSON.stringify({ format: "soma-4", data: db });
+}
+function backupPage() {
+  area(
+    "Backup pessoal",
+    `<section class="panel"><p>Seus dados ficam neste aparelho. Guarde a cópia em um lugar privado. Lembretes do Android são configurados separadamente em cada celular.</p>
+ <button class="cta" onclick="exportData()">Salvar cópia</button>
+ ${hasNative() ? '<button class="ghost" onclick="alert(\'soma:import\')">Abrir arquivo</button>' : '<p><input type="file" accept=".json" aria-label="Importar arquivo" onchange="readFile(this)"></p>'}
+ <details><summary>Copiar ou colar como texto</summary><textarea id="textcopy" aria-label="Dados do backup" rows="4"></textarea><button class="ghost" onclick="$('textcopy').value=backupText();$('textcopy').select()">Selecionar dados atuais</button> <button class="ghost" onclick="previewBackup($('textcopy').value)">Ler texto</button></details>
+ <div id="restore" role="status"></div></section>`,
+  );
+}
+function exportData() {
+  if (hasNative()) return alert("soma:export");
+  if (navigator.userAgent.includes("SomaAndroid/")) {
+    document.querySelector("details").open = true;
+    $("textcopy").value = backupText();
+    $("textcopy").select();
+    $("restore").textContent =
+      "Copie o texto selecionado ou instale o APK 4.0 para salvar um arquivo.";
+    return;
+  }
+  const url = URL.createObjectURL(
+    new Blob([backupText()], { type: "application/json" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Soma-" + day() + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+async function readFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    previewBackup(file.size <= 4000000 ? await file.text() : "");
+  } catch {
+    previewBackup("");
+  }
+}
+function validBackup(raw) {
+  if (typeof raw !== "string" || raw.length > 4000000) throw Error();
+  const data = JSON.parse(raw, (k, v) => {
+    if (
+      ["__proto__", "constructor", "prototype"].includes(k) ||
+      /[<>&"']/.test(k) ||
+      (typeof v === "string" && /[<>&]/.test(v))
+    )
+      throw Error();
+    return v;
+  });
+  const d = data.data;
+  const check = (ok) => {
+    if (!ok) throw Error();
+  };
+  const num = (x) => typeof x === "number" && Number.isFinite(x) && x >= 0;
+  const arr = (a, n) => Array.isArray(a) && a.length === n;
+  const lvl = (x) => [0, 1, 2].includes(x);
+  const date = (x) => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x);
+  const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
+  check(
+    data.format === "soma-4" &&
+      obj(d) &&
+      lvl(d.level) &&
+      typeof d.auto === "boolean",
+  );
+  check(
+    arr(d.stats, 5) &&
+      d.stats.every((a) => arr(a, 2) && a.every(num) && a[0] <= a[1]),
+  );
+  check(
+    arr(d.skills, 5) &&
+      d.skills.every(
+        (s) => lvl(s.level) && Array.isArray(s.batch) && s.batch.every(num),
+      ),
+  );
+  check(
+    obj(d.days) &&
+      Object.entries(d.days).every(
+        ([k, v]) =>
+          date(k) &&
+          obj(v) &&
+          Object.values(v).every(num) &&
+          Number.isInteger(v.daily) &&
+          v.daily <= 10,
+      ),
+  );
+  for (const [key, n] of [
+    ["activeSpeed", 3],
+    ["speed", 3],
+    ["recent", 5],
+  ])
+    if (d[key] != null)
+      check(
+        arr(d[key], n) && d[key].every((a) => Array.isArray(a) && a.every(num)),
+      );
+  if (d.practice != null)
+    check(
+      obj(d.practice) &&
+        Object.entries(d.practice).every(
+          ([k, v]) => date(k) && arr(v, 5) && v.every(num),
+        ),
+    );
+  if (d.path != null)
+    check(Array.isArray(d.path) && d.path.length <= 90 && d.path.every(date));
+  if (d.best != null) check(obj(d.best) && Object.values(d.best).every(num));
+  if (d.minutes != null) check([5, 10, 15, 20, 30, 45, 60].includes(d.minutes));
+  if (d.mastered != null) check(num(d.mastered));
+  if (d.assessment != null)
+    check(
+      date(d.assessment.date) &&
+        arr(d.assessment.rows, 5) &&
+        d.assessment.rows.every((a) => num(a.hits) && num(a.seconds)),
+    );
+  if (d.plan != null)
+    check(
+      Array.isArray(d.plan.list) &&
+        d.plan.list.length &&
+        d.plan.list.every((x) => [0, 1, 2, 3, 4].includes(x)) &&
+        [5, 10, 15, 20].includes(d.plan.count) &&
+        [-1, 0, 1, 2, 3, 4].includes(d.plan.op) &&
+        [-1, 0, 1, 2, 3].includes(d.plan.kind),
+    );
+  check(Array.isArray(d.errors) && Array.isArray(d.deck ?? []));
+  for (const q of [...d.errors, ...(d.deck || [])]) {
+    check(
+      [0, 1, 2, 3, 4].includes(q.i) &&
+        typeof q.text === "string" &&
+        typeof q.why === "string" &&
+        typeof q.ans === "string" &&
+        /^\d{1,12}$/.test(q.ans),
+    );
+    for (const field of ["why", "tip", "topic"])
+      if (q[field] != null) check(typeof q[field] === "string");
+    if (q.rods != null) check([4, 6].includes(q.rods));
+    if (q.duration != null)
+      check(num(q.duration) && q.duration > 0 && q.duration <= 60000);
+    if (q.frames != null)
+      check(
+        Array.isArray(q.frames) &&
+          q.frames.every(num) &&
+          q.frames.length >= 2 &&
+          q.frames.length <= 4 &&
+          [1000, 2000, 3000].includes(q.pace),
+      );
+    if (q.i === 2 || q.frames) check(num(q.duration));
+    if (q.level != null) check(lvl(q.level));
+  }
+  for (const q of d.deck || [])
+    check(date(q.due) && [0, 1, 2, 3].includes(q.step));
+  if (d.alarm != null)
+    check(
+      Array.isArray(d.alarm.days) &&
+        d.alarm.days.every((n) => [0, 1, 2, 3, 4, 5, 6].includes(n)) &&
+        lvl(d.alarm.purpose) &&
+        /^\d\d:\d\d$/.test(d.alarm.hour),
+    );
+  return d;
+}
+let pendingBackup;
+function previewBackup(raw) {
+  if (!$("restore")) return;
+  pendingBackup = null;
+  try {
+    pendingBackup = validBackup(raw);
+    $("restore").innerHTML =
+      `<p>${pendingBackup.stats.reduce((a, v) => a + v[1], 0)} exercícios. Restaurar substitui os dados atuais. Salve uma cópia antes.</p><button class="ghost" onclick="applyBackup()">Confirmar substituição</button>`;
+  } catch {
+    $("restore").textContent =
+      "Backup inválido. Os dados atuais foram mantidos.";
+  }
+}
+function applyBackup() {
+  if (!pendingBackup) return;
+  try {
+    localStorage.setItem("somaV1", JSON.stringify(pendingBackup));
+  } catch {
+    $("restore").textContent = "Sem espaço para restaurar.";
+    return;
+  }
+  db = pendingBackup;
+  pendingBackup = null;
+  home();
+}
+function reminderPage() {
+  area(
+    "Lembretes",
+    `<section class="panel"><h2>Seu horário de treino</h2>
+ <p>${hasNative() ? "O Android pode atrasar a notificação para economizar bateria." : "No navegador e no APK anterior, os avisos aparecem só com o Soma aberto. Instale o APK 4.0 para receber notificações com o app fechado."}</p>
+ <form id="reminders" onsubmit="setReminder();return false">
+ <input type="time" id="hour" required value="18:00">
+ <div class="days">${["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((s, i) => `<label>${s}<input type="checkbox" checked value="${i}"></label>`).join("")}</div>
+ <select id="purpose" aria-label="Objetivo"><option>Treino diário</option><option>Revisar erros</option><option>Ábaco mental</option></select><br>
+ <button class="cta">Ativar</button> <button type="button" class="ghost" onclick="setReminder(true)">Desativar</button>
+ <p id="remStatus" role="status"></p></form></section>`,
+  );
+  const r = db.alarm;
+  if (r) {
+    $("hour").value = r.hour;
+    $("purpose").selectedIndex = r.purpose;
+    document
+      .querySelectorAll(".days input")
+      .forEach((box, i) => (box.checked = r.days.includes(i)));
+    $("remStatus").textContent =
+      "Preferência salva para " +
+      r.hour +
+      ". Reative após restaurar um backup.";
+  }
+}
+function setReminder(off = false) {
+  const days = [...document.querySelectorAll(".days input:checked")].map(
+    (el) => +el.value,
+  );
+  if (!off && !days.length) {
+    $("remStatus").textContent = "Escolha pelo menos um dia.";
+    return;
+  }
+  const hour = $("hour").value,
+    purpose = $("purpose").selectedIndex;
+  db.alarm = off ? null : { days, hour, purpose };
+  save();
+  $("remStatus").textContent = off
+    ? "Lembrete desativado."
+    : "Preferência salva para " + hour;
+  if (hasNative())
+    alert(
+      off
+        ? "soma:off"
+        : "soma:alarm:" + hour + ":" + days.join("") + ":" + purpose,
+    );
+}
+function notifyOpen() {
+  const r = db.alarm,
+    d = new Date();
+  if (
+    !hasNative() &&
+    r &&
+    r.days.includes(d.getDay()) &&
+    d.toTimeString().slice(0, 5) === r.hour &&
+    db.notified !== day() &&
+    !document.hidden &&
+    !clock
+  ) {
+    db.notified = day();
+    save();
+    const el = document.createElement("button");
+    el.className = "notice";
+    el.textContent =
+      [
+        "Hora do treino diário",
+        "Hora de revisar seus erros",
+        "Hora do ábaco mental",
+      ][r.purpose] + " · OK";
+    el.onclick = () => el.remove();
+    document.body.append(el);
+  }
+}
+setInterval(notifyOpen, 15000);

@@ -57,6 +57,7 @@ function totals() {
 }
 function page(html, tab) {
   finishClock();
+  document.body.classList.remove("quiet");
   main.innerHTML = html;
   for (let id of ["inicio", "prog"])
     $(id).classList.toggle("active", id === tab);
@@ -102,7 +103,7 @@ function home() {
   finishClock();
   let n = db.days[day()]?.daily || 0;
   page(
-    `<div class="dashboard"><div class="hero">${$("runner").innerHTML}<div class="tag">✦ &nbsp; ${n === 10 ? "Meta concluída" : n ? n + " de 10 concluídos" : "Seu desafio de hoje"}</div><h1>Treino diário</h1><p>10 exercícios para treinar 5 habilidades.</p><button class="cta" onclick="start(-1)">${n === 10 ? "Treinar mais" : n ? "Continuar" : "Começar treino"} <span>→</span></button></div>${dailyPanel(n)}</div>${timeGoal()}${stats()}${personalTip()}<div class="section line"><h2>Treino livre</h2>${level()}</div><div class="grid">${names.map((x, i) => `<button class="card" style="--accent:${colors[i]}" onclick="start(${i})"><span class="arrow">→</span>${icon(i)}<strong>${x}</strong><small>${labels[i]}</small><span class="badge">${levels[difficulty(i)]}</span></button>`).join("")}</div><div class="footrow"><button class="ghost studio" onclick="studio()">Soroban livre · Abrir ábaco →</button><small>${db.auto ? "O nível se ajusta a cada 5 respostas por habilidade." : "O nível fixo vale para todos os treinos."}</small></div>`,
+    `<div class="dashboard"><div class="hero">${$("runner").innerHTML}<div class="tag">✦ &nbsp; ${n === 10 ? "Meta concluída" : n ? n + " de 10 concluídos" : "Seu desafio de hoje"}</div><h1>Treino diário</h1><p>10 exercícios para treinar 5 habilidades.</p><button class="cta" onclick="start(-1)">${n === 10 ? "Treinar mais" : n ? "Continuar" : "Começar treino"} <span>→</span></button></div>${dailyPanel(n)}</div>${practiceMenu()}${timeGoal()}${stats()}${personalTip()}<div class="section line"><h2>Treino livre</h2>${level()}</div><div class="grid">${names.map((x, i) => `<button class="card" style="--accent:${colors[i]}" onclick="start(${i})"><span class="arrow">→</span>${icon(i)}<strong>${x}</strong><small>${labels[i]}</small><span class="badge">${levels[difficulty(i)]}</span></button>`).join("")}</div><div class="footrow"><button class="ghost studio" onclick="studio()">Soroban livre · Abrir ábaco →</button><small>${db.auto ? "O nível se ajusta a cada 5 respostas por habilidade." : "O nível fixo vale para todos os treinos."}</small></div>`,
     "inicio",
   );
 }
@@ -130,7 +131,7 @@ function weekly() {
 function progress() {
   finishClock();
   page(
-    `<div class="wrap"><h1>Seu progresso</h1>${timeReport()}${stats()}${weekly()}<div class="panel"><h2>Acertos por habilidade</h2><p>Em modo adaptativo, 4 ou 5 acertos em 5 respostas sobem um nível. Com até 2 acertos, o nível diminui. Revisões ficam fora do ajuste.</p>${names
+    `<div class="wrap"><h1>Seu progresso</h1><div class="choices"><button class="ghost" onclick="records()">Recordes</button><button class="ghost" onclick="monthPage()">Evolução mensal</button><button class="ghost" onclick="backupPage()">Backup</button></div>${timeReport()}${stats()}${weekly()}<div class="panel"><h2>Acertos por habilidade</h2><p>Em modo adaptativo, 4 ou 5 acertos em 5 respostas sobem um nível. Com até 2 acertos, o nível diminui. Revisões ficam fora do ajuste.</p>${names
       .map((x, i) => {
         let [a, b] = db.stats[i];
         return `<div class="entry"><div class="line"><b>${x} · ${levels[difficulty(i)]}</b><small>${a} de ${b} acertos</small></div><div class="bar"><div style="background:${colors[i]};width:${b ? (a / b) * 100 : 0}%"></div></div></div>`;
@@ -143,18 +144,35 @@ function progress() {
 }
 function show() {
   let s = session;
-  if (s.mode !== -2) s.qs[s.pos] = generate(s.qs[s.pos].i);
+  if (![-2, -8].includes(s.mode)) {
+    const skill = s.qs[s.pos].i;
+    s.qs[s.pos] = s.mode <= -4 ? specialQuestion(s, skill) : generate(skill);
+  }
   let q = s.qs[s.pos],
-    i = q.i;
+    i = q.frames ? 2 : q.i;
   s.lock = false;
 
   if (i === 1) resetBoard(q.rods || 4);
-  page(`<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><b>${s.mode === -3 ? "Meu treino" : s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre"}</b><small>${s.pos + s.offset + 1} / ${s.qs.length + s.offset}</small></div><div class="bar"><div style="width:${(100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div>${clockBar()}<div class="panel center" id="exercise"><span class="tag" style="color:${colors[i]}">${names[i]} ${q.level != null ? "· " + levels[q.level] : ""} ${q.topic ? "• " + q.topic : ""}</span>
-<h2 class="${q.text.length < 28 ? "task" : ""}" id="prompt">${i === 2 ? "Memorize os dígitos" : q.text}</h2>
+  page(`<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><b>${specials[s.mode] || (s.mode === -3 ? "Meu treino" : s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre")}</b><small>${s.limit ? s.score + " pts" : s.pos + s.offset + 1 + " / " + (s.qs.length + s.offset)}</small></div><div class="bar"><div style="width:${s.limit ? (100 * s.activeMs) / s.limit : (100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div>${clockBar()}<div class="panel center" id="exercise"><span class="tag" style="color:${colors[i]}">${names[q.i]} ${q.level != null ? "· " + levels[q.level] : ""} ${q.topic ? "• " + q.topic : ""}</span>
+<h2 class="${q.text.length < 28 ? "task" : ""}" id="prompt">${q.frames ? "Some as imagens" : i === 2 ? "Memorize os dígitos" : q.text}</h2>
 ${i === 2 ? '<div id="memory"><p>A sequência ficará visível por ' + (q.duration / 1000).toLocaleString("pt-BR") + ' segundos.</p><button class="cta" onclick="reveal()">Mostrar sequência</button></div>' : ""}
 <form id="answer" ${i === 2 ? "hidden" : ""} onsubmit="check();return false">
 ${i === 1 ? boardMarkup() : '<input required id="num" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]+" placeholder="Sua resposta" aria-label="Sua resposta"><br>'}
 ${q.tip ? "<details><summary>Ver explicação</summary>" + q.tip + "</details>" : ""}<button class="cta">Conferir →</button></form><div id="feedback" aria-live="polite"></div></div></div>`);
+  document.body.classList.toggle("quiet", !!db.focus);
+  if (s.limit) {
+    $("clockbar").classList.add("sprint");
+    $("elapsed").previousElementSibling.textContent = "Restam";
+    $("lap").parentElement.hidden = true;
+    $("exercise").classList.add("racing");
+    if (s.pos)
+      $("prompt").insertAdjacentHTML(
+        "afterend",
+        s.results[s.pos - 1].ok
+          ? '<b class="change">+1 ponto</b>'
+          : '<b class="warn">Anterior · ' + s.qs[s.pos - 1].ans + "</b>",
+      );
+  }
   if (i === 1) board();
   if (i !== 2) beginClock(i, s);
 }
@@ -162,14 +180,17 @@ function reveal() {
   let q = session.qs[session.pos];
   $("memory").hidden = true;
   $("prompt").textContent = q.ans.split("").join(" ");
-  beginClock(2, session, q.duration);
+  beginClock(q.i, session, q.duration);
 }
 function check() {
   let s = session;
   if (s.lock || !clock || clock.paused) return;
+  tick();
+  if (s.ended || clock.paused || clock.memoryMs) return;
   s.lock = true;
   let q = s.qs[s.pos],
-    v = q.i === 1 ? String(Number(digits.join(""))) : $("num").value,
+    v =
+      q.i === 1 && !q.frames ? String(Number(digits.join(""))) : $("num").value,
     ok = v === q.ans;
   let d = (db.days[day()] ??= { daily: 0, round: 0 });
   if (s.mode === -1 && s.date === day()) {
@@ -177,20 +198,22 @@ function check() {
     if (s.pos === s.qs.length - 1) d.round++;
   }
   const seconds = finishClock() / 1000;
+  if (s.ended) return;
   d.attempts = (d.attempts || 0) + 1;
   d.hits = (d.hits || 0) + Number(ok);
-  if (q.i === 0 && ok && s.mode !== -2) {
+  if (q.i === 0 && ok && ![-2, -8].includes(s.mode)) {
     db.activeSpeed ??= [[], [], []];
     let samples = db.activeSpeed[q.level];
     samples.push(seconds);
     if (samples.length > 20) samples.shift();
   }
-  if (s.mode !== -2) {
+  if (![-2, -8].includes(s.mode)) {
     db.recent ??= names.map(() => []);
     const log = db.recent[q.i];
     log.push(Number(ok));
     if (log.length > 10) log.shift();
   }
+  trackResult(s, q, ok, seconds);
   const change = learn(q, ok);
   db.stats[q.i][1]++;
   if (ok) {
@@ -204,6 +227,11 @@ function check() {
     db.errors.push(q);
   }
   save();
+  if (s.limit) {
+    s.pos++;
+    s.qs.push({ i: 0 });
+    return show();
+  }
   $("answer").hidden = true;
   document.querySelector(".xp").textContent = "★ " + totals()[0] * 10 + " XP";
   $("feedback").innerHTML =
@@ -213,8 +241,9 @@ function check() {
 function advance() {
   let s = session;
   if (++s.pos < s.qs.length) return show();
+  if (s.mode === -5) return diagnosis();
   page(
-    `<div class="wrap panel center"><span class="tag" style="color:var(--l)">+${10 * s.score} XP</span><h2>Sessão concluída!</h2><p>Você acertou ${s.score} de ${s.qs.length} nesta sessão.</p><h2>${duration(s.activeMs)} de treino ativo</h2><p>Média de ${(s.activeMs / 1000 / s.qs.length).toFixed(1).replace(".", ",")} s por questão</p>${timeGoal()}${db.errors.length ? '<button class="ghost" onclick="start(-2)">Revisar erros</button>' : ""} <button class="cta" onclick="home()">Voltar ao início</button> <button class="ghost" onclick="progress()">Ver progresso</button></div>`,
+    `<div class="wrap panel center"><span class="tag" style="color:var(--l)">+${10 * s.score} XP</span><h2>${s.mode === -7 ? (s.unlocked ? "Dia concluído!" : s.score < 4 ? "Tente mais uma vez" : "Prática concluída!") : "Sessão concluída!"}</h2>${s.mode === -7 ? '<button class="ghost" onclick="trail()">Voltar à trilha</button>' : ""}${[-2, -8].includes(s.mode) ? '<button class="ghost" onclick="reviewPage()">Ver próximas revisões</button>' : ""}<p>Você acertou ${s.score} de ${s.qs.length} nesta sessão.</p><h2>${duration(s.activeMs)} de treino ativo</h2><p>Média de ${(s.activeMs / 1000 / s.qs.length).toFixed(1).replace(".", ",")} s por questão</p>${timeGoal()}${db.errors.length ? '<button class="ghost" onclick="start(-2)">Revisar erros</button>' : ""} <button class="cta" onclick="home()">Voltar ao início</button> <button class="ghost" onclick="progress()">Ver progresso</button></div>`,
   );
 }
 if (navigator.userAgent.includes("SomaAndroid/")) {

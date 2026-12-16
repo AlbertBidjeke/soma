@@ -1,6 +1,8 @@
 package io.github.albertbidjeke.soma;
 
 import android.app.*;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
 import android.content.SharedPreferences;
 import android.os.*;
 import android.view.*;
@@ -57,11 +59,11 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setBlockNetworkLoads(true);
         settings.setUseWideViewPort(true);
-        settings.setUserAgentString(settings.getUserAgentString() + " SomaAndroid/1");
+        settings.setUserAgentString(settings.getUserAgentString() + " SomaAndroid/2");
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
                 result.confirm();
-                if ("soma:updates".equals(message)) view.post(() -> options());
+                view.post(() -> tools(message));
                 return true;
             }
         });
@@ -157,6 +159,81 @@ public final class MainActivity extends Activity {
         });
     }
 
+    private void tools(String command) {
+        if (isDestroyed() || web == null) return;
+        if (command.equals("soma:updates")) {
+            options();
+        } else if (command.equals("soma:export") || command.equals("soma:import")) {
+            boolean write = command.equals("soma:export");
+            Intent chooser = new Intent(write ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType(write ? "application/json" : "*/*");
+            if (write) chooser.putExtra(Intent.EXTRA_TITLE, "Soma-backup.json");
+            try {
+                startActivityForResult(chooser, write ? 81 : 82);
+            } catch (android.content.ActivityNotFoundException ex) {
+                toast("Use a opção de copiar texto.");
+            }
+        } else if (command.equals("soma:off")) {
+            Reminder.store(this).edit().remove("alarm").apply();
+            Reminder.schedule(this);
+            getSystemService(NotificationManager.class).cancel(21);
+        } else if (command.matches("soma:alarm:([01][0-9]|2[0-3]):[0-5][0-9]:[0-6]{1,7}:[012]")) {
+            Reminder.store(this).edit().putString("alarm",command.substring("soma:alarm:".length())).apply();
+            Reminder.schedule(this);
+            if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 83);
+            } else {
+                reportPermission();
+            }
+        }
+    }
+
+    private void reportPermission() {
+        boolean enabled = getSystemService(NotificationManager.class).areNotificationsEnabled();
+        toast(enabled ? "Lembrete agendado." : "Ative as notificações do Soma nas configurações do Android.");
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code == 83) reportPermission();
+    }
+
+    @Override protected void onActivityResult(int code, int result, Intent response) {
+        super.onActivityResult(code, result, response);
+        if (web == null || result != RESULT_OK || response == null || response.getData() == null) return;
+        android.net.Uri uri = response.getData();
+        if (!"content".equals(uri.getScheme())) return;
+        if (code == 81) {
+            web.evaluateJavascript("backupText()", encoded -> worker.execute(() -> {
+                try {
+                    Object value = new org.json.JSONTokener(encoded).nextValue();
+                    if (!(value instanceof String)) throw new IOException();
+                    byte[] data = ((String)value).getBytes(StandardCharsets.UTF_8);
+                    if (data.length > 4000000) throw new IOException();
+                    try (OutputStream out = getContentResolver().openOutputStream(uri,"wt")) {
+                        out.write(data);
+                    }
+                    runOnUiThread(() -> toast("Backup salvo."));
+                } catch (Exception ex) {
+                    runOnUiThread(() -> toast("Falha ao salvar o backup."));
+                }
+            }));
+        } else if (code == 82) {
+            worker.execute(() -> {
+                try {
+                    byte[] bytes = Content.read(getContentResolver().openInputStream(uri),4000000);
+                    String text = org.json.JSONObject.quote(new String(bytes, StandardCharsets.UTF_8));
+                    runOnUiThread(() -> {
+                        if (web != null) web.evaluateJavascript("previewBackup("+text+")",null);
+                    });
+                } catch (Exception ex) {
+                    runOnUiThread(() -> toast("Não foi possível abrir o backup."));
+                }
+            });
+        }
+    }
+
     private void options() {
         CheckBox toggle = new CheckBox(this);
         toggle.setText("Atualizações automáticas");
@@ -164,7 +241,7 @@ public final class MainActivity extends Activity {
         toggle.setOnCheckedChangeListener((v,on) -> prefs.edit().putBoolean("auto",on).apply());
         AlertDialog.Builder dialog = new AlertDialog.Builder(this)
             .setTitle("Atualizações do Soma")
-            .setMessage("APK 3.1.0  ·  Conteúdo " + active.revision +
+            .setMessage("APK 4.0.0  ·  Conteúdo " + active.revision +
                 "\n\nAo abrir o app, procure treinos e melhorias assinados no GitHub. Seu progresso fica neste celular.")
             .setView(toggle)
             .setNegativeButton("Fechar", null)

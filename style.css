@@ -1003,3 +1003,230 @@ button:disabled {
     margin: 12px 0;
   }
 }
+.launch,
+.options,
+.path,
+.days {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.launch {
+  grid-template-columns: 1fr auto;
+}
+.route,
+.options button,
+.due {
+  background: #222632;
+  border: 1px solid #3b4254;
+  padding: 16px;
+  text-align: left;
+  border-radius: 18px;
+}
+.route {
+  background: linear-gradient(115deg, #342a57, #27273c);
+  border-color: #514374;
+}
+.route strong,
+.options small {
+  display: block;
+  margin-top: 5px;
+}
+.route .tag {
+  color: #cdbfff;
+  font-size: 11px;
+}
+.route .bar {
+  margin: 10px 0 0;
+  height: 5px;
+  background: #534a6e;
+}
+.route .bar div {
+  background: #c5adff;
+}
+.launch .ghost {
+  line-height: 1.6;
+}
+.due {
+  width: 100%;
+  color: #ffcc94;
+}
+.options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.options button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+}
+.options button div {
+  flex: 1;
+}
+.options small {
+  font-weight: 400;
+}
+.options button span {
+  font-size: 20px;
+  font-weight: 800;
+}
+.area-title {
+  margin: 24px 0;
+  line-height: 1.1;
+}
+.choices {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.choices .cta {
+  flex: 1;
+  padding: 15px 8px;
+}
+.bigscore {
+  color: var(--l);
+  font-size: 46px;
+}
+.path {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 10px;
+}
+.path button {
+  padding: 16px 4px;
+  border-radius: 25px;
+  background: #404553;
+  box-shadow: 0 5px #282c36;
+}
+.path button.current {
+  background: var(--l);
+  color: #121419;
+  box-shadow: 0 5px #789a36;
+}
+.path button.won {
+  background: #c2afff;
+  color: #15131b;
+  box-shadow: 0 5px #7866b0;
+}
+.quiet header,
+.quiet #exercise > .tag,
+.quiet .clockbar > span {
+  display: none;
+}
+.quiet .clockbar.sprint > span:last-of-type {
+  display: block;
+}
+.quiet .clockbar {
+  justify-content: center;
+}
+.racing form {
+  margin-top: 16px;
+}
+.mental {
+  display: flex;
+  width: fit-content;
+  margin: 18px auto;
+  border: 6px solid #495364;
+  background: #11151c;
+  border-radius: 12px;
+}
+.stick {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 156px;
+  background: linear-gradient(
+    to right,
+    transparent 47%,
+    #535b6b 47% 53%,
+    transparent 53%
+  );
+}
+.stick:after {
+  content: "";
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #d2d6df;
+}
+.mental i.stone {
+  display: block;
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  height: 18px;
+  border-radius: 50%;
+  background: #485266;
+}
+.mental i.lit {
+  background: #ffb680;
+}
+.monthly {
+  display: flex;
+  overflow-x: auto;
+  position: relative;
+  gap: 3px;
+  padding: 10px 0;
+}
+.monthly button {
+  flex: none;
+  width: 30px;
+  font-size: 12px;
+}
+.monthly span {
+  display: block;
+  border-radius: 6px;
+  margin: 0 auto 10px;
+  height: 130px;
+  width: 17px;
+  background: linear-gradient(
+    to top,
+    #bda9ff var(--height),
+    #303443 var(--height)
+  );
+}
+.monthly .picked {
+  color: var(--l);
+}
+.monthly .picked span {
+  outline: 2px solid var(--l);
+}
+.days {
+  grid-template-columns: repeat(4, 1fr);
+}
+.days label {
+  background: #333743;
+  text-align: center;
+  padding: 10px;
+  border-radius: 12px;
+}
+.days input {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 8px auto 0;
+  accent-color: var(--l);
+}
+textarea {
+  width: 100%;
+  background: #11151c;
+  color: #fff;
+  padding: 10px;
+  border-radius: 12px;
+}
+.panel input[type="file"] {
+  font-size: 13px;
+}
+.notice {
+  position: fixed;
+  bottom: 14px;
+  left: 5%;
+  width: 90%;
+  background: var(--l);
+  color: #111;
+  padding: 18px;
+  border-radius: 16px;
+}

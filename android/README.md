@@ -43,3 +43,9 @@ mkdir -p android/build/test
 javac --release 8 -d android/build/test android/src/Content.java tests/VerifyChannel.java
 java -cp android/build/test io.github.albertbidjeke.soma.VerifyChannel android/channel.soma
 ```
+
+## Android 4.0 beta
+
+Instale o APK com versionCode 2 sobre o anterior. A assinatura precisa coincidir. Use **Explorar treinos → Backup** para salvar ou restaurar o JSON pelo seletor de arquivos do Android, sem pedir acesso amplo ao armazenamento. O arquivo contém o histórico em texto simples. Na versão antiga use a opção de texto.
+
+Em **Explorar treinos → Lembretes**, escolha os dias, o horário local, o objetivo e toque em Ativar. Autorize as notificações quando solicitado. A notificação é local e usa alarme inexato. A economia de bateria pode atrasar o alerta. Reinícios e mudanças de fuso reagendam o alarme. Após forçar a parada do app, reative o lembrete. O navegador e o APK anterior exibem apenas avisos em primeiro plano.

@@ -1,4 +1,4 @@
-# Soma 3.2
+# Soma 4.0
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -6,11 +6,24 @@ Aplicativo de treino matemático em português com cálculo mental, soroban, mem
 
 Veja [instalação, atualizações assinadas e compilação](android/README.md). A sugestão pessoal considera até dez respostas recentes por habilidade fora das revisões.
 
+## Explorar treinos
+
+1. **Recordes pessoais** acompanha acertos consecutivos fora da revisão, melhor dia e pontuação por nível e duração.
+2. **Contra o relógio** propõe contas durante 30, 60 ou 120 segundos ativos. Cada acerto vale um ponto.
+3. **Revisão espaçada** agenda a questão depois da correção. Acertos sucessivos marcam intervalos de 1, 3, 7 e 14 dias. Um erro reinicia o ciclo.
+4. **Ábaco mental** mostra de duas a quatro imagens de soroban. Some os valores sem tocar nas peças.
+5. **Modo foco** oculta o cabeçalho e os tempos de resolução, mantendo a contagem regressiva na corrida.
+6. **Evolução mensal** mostra tempo e precisão por data. Deslize o gráfico para explorar os dias.
+7. **Diagnóstico** compara acertos de uma amostra de 15 questões. O resultado serve como orientação inicial para treinar.
+8. **Backup** exporta e importa um JSON local. Confira o número de exercícios antes de confirmar a substituição. Guarde o arquivo em local privado.
+9. **Lembretes** permitem escolher dias, horário e objetivo. Ative novamente após restaurar dados.
+10. **Trilha de 90 dias** oferece nove unidades de dez etapas. Acerte pelo menos quatro das cinco questões para avançar. É possível repetir dias concluídos. Cada grupo de 30 etapas aumenta o nível e cada décima etapa mistura as cinco habilidades.
+
 ## Tempo de prática
 
 Toque em **Tempo de hoje** para ajustar a meta inicial de 15 minutos, ver os últimos sete dias e descobrir a habilidade menos praticada. O cronômetro registra questões, memorização, revisão e soroban livre. Menus, feedback e pausas ficam de fora. O tempo de questões interrompidas também entra no total diário. O app salva a cada cinco segundos e ao pausar ou sair da questão.
 
-A medição pausa quando o WebView informa que a página ficou oculta. Toque em **Retomar** para continuar. Se deixar o celular com o exercício aberto em primeiro plano, use **Pausar**. A série de dias continua dependendo das respostas enviadas. No Android, a versão nativa continua 3.1.0 e recebe o conteúdo 3.2 pelo canal assinado.
+A medição pausa quando o WebView informa que a página ficou oculta. Toque em **Retomar** para continuar. Se deixar o celular com o exercício aberto em primeiro plano, use **Pausar**. A série de dias continua dependendo das respostas enviadas. O APK 3.1 recebe os treinos pelo canal assinado. Para notificações locais e seletor de arquivos, atualize para o APK 4.0 sem desinstalar o app anterior.
 
 ## Escolha seu treino
 
@@ -52,6 +65,7 @@ python -m playwright install chromium
 python tests/browser.py
 python tests/v3.py
 python tests/time_tracking.py
+python tests/v4.py
 ```
 
 O teste usa uma sessão temporária e verifica o treino em tela de 360 px, revisão de erro, contagem de acertos, persistência e recarga sem rede.
