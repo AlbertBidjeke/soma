@@ -35,7 +35,7 @@ function flashQuestion(s) {
 }
 function tablePairs(base) {
   const list = [];
-  for (let a = 2; a <= 12; a++)
+  for (let a = 1; a <= 12; a++)
     for (let b = a; b <= 12; b++) {
       if (base && base !== a && base !== b) continue;
       const key = a + "x" + b,
@@ -44,7 +44,7 @@ function tablePairs(base) {
         ? 2
         : f.streak === 0
           ? 9
-          : Math.max(0.1, 3 / (1 + f.streak) + (f.ms > 5000 ? 1 : 0));
+          : Math.max(0.1, 3 / (1 + f.streak) + (f.ms > 5000 ? 4 : 0));
       list.push({ a: base || a, b: base === b ? a : b, key, weight, f });
     }
   return list;
@@ -54,8 +54,8 @@ function tablesPage(base = 0) {
     hard = pairs.filter((p) => p.f).sort((x, y) => y.weight - x.weight);
   area(
     "Tabuada inteligente",
-    `<section class="panel"><label class="line">Treinar<select onchange="tablesPage(+this.value)"><option value="0">Todas</option>${Array.from({ length: 11 }, (_, i) => `<option ${base === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>
- ${focusLink()}<p>Treine de 2 a 12. Damos mais chances aos pares errados e aos que levaram mais de cinco segundos. A ordem dos fatores não muda o histórico.</p>
+    `<section class="panel"><label class="line">Treinar<select onchange="tablesPage(+this.value)"><option value="0">Todas</option>${Array.from({ length: 12 }, (_, i) => `<option ${base === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>
+ ${focusLink()}<p>Treine de 1 a 12. Damos mais chances aos pares errados e aos que levaram mais de cinco segundos. A ordem dos fatores não muda o histórico.</p>
  <h2>${pairs.filter((p) => p.f?.streak >= 3).length} de ${pairs.length} pares firmes</h2>
  <small>Três acertos seguidos no mesmo par.</small>
  ${hard
@@ -88,7 +88,7 @@ function tableQuestion(s) {
       why: ex.steps.join(" "),
     };
   }
-  const pivot = b <= 5 ? 2 : b < 10 ? 5 : 10;
+  const pivot = b === 1 ? 1 : b <= 5 ? 2 : b < 10 ? 5 : 10;
   return {
     i: 0,
     fact: key,

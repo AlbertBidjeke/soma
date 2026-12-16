@@ -121,6 +121,8 @@ function startFactors(base) {
 }
 function factorCorrection(q) {
   if (q.picks || q.i !== 0) return null;
+  if (q.method != null)
+    return factorExample(Number(q.text.split(" ")[0]), q.method);
   const m = q.text.match(/^(\d+) × (\d+)$/);
   if (!m) return null;
   const [a, b] = m.slice(1).map(Number);

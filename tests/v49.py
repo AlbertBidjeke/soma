@@ -22,10 +22,10 @@ with sync_playwright() as p:
     page.context.set_offline(True)
     js("hub()")
     ids=js("Array.from(document.querySelectorAll('#catalog button'),b=>+b.dataset.n)")
-    assert len(set(ids))==len(ids)==27
+    assert len(set(ids))==len(ids)==46
     assert not set(ids).intersection([1,5,6,8,9,11,12,13,16,19,24,25,30,38,40,41,42,44,45,47,50,51,54,57,58,62,63])
     assert page.locator(".filters button").all_text_contents()==["Tudo","Cálculo","Mente","Rotina"]
-    for group,count in enumerate([27,13,8,6]):
+    for group,count in enumerate([46,24,12,10]):
         js(f"filterModes({group})")
         assert page.locator("#catalog button:visible").count()==count
     js("filterModes(0)")
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     js("document.getElementById('clearFind').click();filterModes(2);window.scrollTo(0,250)")
     pos=js("scrollY")
     js("document.querySelector('[data-n=\"34\"]').click();document.querySelector('main .ghost').click()")
-    assert js("scrollY")==pos and page.locator("#catalog button:visible").count()==8
+    assert js("scrollY")==pos and page.locator("#catalog button:visible").count()==12
     for n in ids:
         js(f"hub();document.querySelector('[data-n=\"{n}\"]').click()")
         assert not page.locator("#catalog").count(),n
@@ -53,4 +53,4 @@ with sync_playwright() as p:
         assert js("document.documentElement.scrollWidth<=innerWidth")
         assert js("Array.from(document.querySelectorAll('#catalog button')).every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)")
     assert not errors,errors
-    print("27 practice entries, filters, settings separation, search and return navigation OK")
+    print("46 practice entries, filters, settings separation, search and return navigation OK")

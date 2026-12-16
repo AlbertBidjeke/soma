@@ -296,7 +296,24 @@ function validBackup(raw) {
             ),
         ),
     );
-  for (const q of [...d.errors, ...(d.deck || []), ...(d.saved || [])]) {
+  validateMilestones(d, check, num, obj, date, arr);
+  for (const q of [
+    ...(d.slow || []),
+    ...d.errors,
+    ...(d.deck || []),
+    ...(d.saved || []),
+  ]) {
+    if (q.method != null) check([0, 1, 2, 3].includes(q.method));
+    if (q.pyramid != null)
+      check(arr(q.pyramid, 6) && q.pyramid.every((n) => num(n) || n === "?"));
+    if (q.sequence != null)
+      check(
+        q.i === 2 &&
+          Array.isArray(q.sequence) &&
+          q.sequence.every((t) => typeof t === "string"),
+      );
+    if (q.intermediate != null) check(q.i === 2 && num(q.intermediate));
+    if (q.decimal != null) check(q.i === 4 && q.decimal === true);
     if (q.cash != null)
       check(
         Number.isInteger(q.cash) &&
@@ -409,7 +426,12 @@ function validBackup(raw) {
     check(
       obj(d.facts) &&
         Object.values(d.facts).every(
-          (f) => num(f.hits) && num(f.total) && num(f.ms) && num(f.streak),
+          (f) =>
+            (f.firstMastery == null || date(f.firstMastery)) &&
+            num(f.hits) &&
+            num(f.total) &&
+            num(f.ms) &&
+            num(f.streak),
         ),
     );
   if (d.trend != null)

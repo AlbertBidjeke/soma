@@ -149,6 +149,7 @@ function shortcutButtons(q) {
   return `<input type="hidden" id="num"><p>Qual opção dá o mesmo resultado?</p><div class="pickList">${q.picks.map((expr, i) => `<button type="button" onclick="$('num').value='${i + 1}';check()"><span>${"ABC"[i]}</span>${expr}</button>`).join("")}</div>`;
 }
 function displayAnswer(q, v) {
+  if (q.decimal) return decimalText(v);
   return q.picks ? q.picks[Number(v) - 1] : v;
 }
 const logicSteps = [

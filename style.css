@@ -3660,3 +3660,11 @@ nav #settings {
     font-size: 12px;
   }
 }
+
+.drillSetup .line + .line {margin-top:12px}
+.drillSetup .cta {width:100%}
+.pyramid {margin:1rem auto}
+.pyramid div {display:flex;justify-content:center;gap:.4rem;margin:.4rem}
+.pyramid b {padding:.7rem 0;width:3.4rem;border:1px solid var(--b);border-radius:14px;color:var(--l);font-size:1.25rem}
+.choices.instant {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choices.instant button.ghost {min-width:0;font-size:1.3rem;min-height:64px;padding:.5rem}

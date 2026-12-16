@@ -1,4 +1,5 @@
 const specials = {
+  [-27]: "Rodada",
   [-26]: "Memória visual",
   [-24]: "Favoritos",
   [-25]: "Orçamento",
@@ -88,10 +89,11 @@ function area(title, body, back = "hub") {
   if (["hub", "home", "progress"].includes(back)) back = originPage;
 
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.9.1</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 5.0.0</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
     title === "Aparência"
       ? "treinos"
       : [
+            "Metas e ranking",
             "Níveis e patentes",
             "Conquistas",
             "Evolução mensal",
@@ -109,6 +111,12 @@ function area(title, body, back = "hub") {
 }
 function hub() {
   const items = [
+    ...drills.map(([name, desc], j) => [
+      name,
+      desc,
+      `drillPage(${65 + j})`,
+      65 + j,
+    ]),
     ["Contra o relógio", "30, 60 ou 120 segundos", "racePage()", 2],
     ["Revisão espaçada", due().length + " para hoje", "reviewPage()", 3],
     ["Ábaco mental", "Some sem tocar nas peças", "mentalPage()", 4],
@@ -225,11 +233,12 @@ function finishRace() {
   db.best ??= {};
   const key = s.level + "-" + s.limit / 1000,
     previous = db.best[key] || 0;
+  const ranking = storeRace(s, key, previous);
   db.best[key] = Math.max(previous, s.score);
   save();
   area(
     "Tempo esgotado",
-    `<div class="panel center"><span class="tag change">${s.score > previous ? "Novo recorde" : "Resultado"} · ${s.limit / 1000} s</span><h2>${s.score} de ${s.results.length} acertos</h2><p>${levels[s.level]} · melhor marca de ${db.best[key]} acertos</p><button class="cta" onclick="racePage()">Tentar de novo</button>
+    `<div class="panel center"><span class="tag change">${s.score > previous ? "Novo recorde" : "Resultado"} · ${s.limit / 1000} s</span><h2>${s.score} de ${s.results.length} acertos</h2><p>${levels[s.level]} · melhor marca de ${db.best[key]} acertos</p>${ranking}<button class="cta" onclick="race(${s.limit / 1000},${s.level})">Tentar de novo</button>
  ${db.errors.length ? '<p><button class="ghost" onclick="start(-2)">Revisar erros</button></p>' : ""}</div>`,
   );
 }

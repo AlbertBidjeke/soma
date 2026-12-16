@@ -1,4 +1,4 @@
-# Soma 4.9
+# Soma 5.0
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -13,13 +13,24 @@ A barra de navegação segue a ordem **Início · Treinos · Estudar · Progress
 O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo continua disponível com duas questões de cada habilidade. Os dois contam para o tempo de prática e têm contadores de conclusão independentes.
 
 - **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas e Estatísticas. Toque no XP para ver sua patente.
-- **Treinos** permite buscar por número ou nome, inclusive sem acentos. Filtre as 27 atividades por Cálculo, Mente ou Rotina. O destaque abre a revisão quando há questões agendadas para hoje ou inicia dez contas de ×7 e ×8.
+- **Treinos** permite buscar por número ou nome, inclusive sem acentos. Filtre as 46 atividades por Cálculo, Mente ou Rotina. O destaque abre a revisão quando há questões agendadas para hoje ou inicia dez contas de ×7 e ×8.
 - **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
 - **Estudar** reúne 56 técnicas em 13 assuntos, com exemplos resolvidos e séries de cinco exercícios.
 - **Engrenagem → Aparência** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
 
 
 O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
+
+## Novidades da versão 5.0
+
+Na aba **Treinos**, busque pelo nome ou pelo número da atividade.
+
+- **65 a 70** incluem cálculo em cadeia, reconhecimento em três segundos, duelo de técnicas do ×7 e ×8, decimais, multiplicação cruzada e revisão de contas lentas. Em **Estudar**, confira a multiplicação cruzada passo a passo. O duelo repete os mesmos cinco fatores e compara acertos e tempo médio. Ele pressupõe que você usou o método indicado.
+- **71 a 75** trabalham números longos, cálculo reverso, pirâmides, dedução e memória de trabalho.
+- **76 a 80** praticam câmbio simulado, descontos sucessivos, preço unitário, rentabilidade e estimativas de viagem.
+- **81 a 83** oferecem missão diária com 30 XP extras por cinco acertos em seis, sobrevivência com três vidas e uma corrida de 60 segundos.
+
+Em **Progresso → Metas, erros e ranking**, acompanhe as quatro operações, possíveis padrões de erro e as melhores corridas por duração e nível. As novas contagens começam com a atualização. O histórico anterior da tabuada entra no total de pares dominados. As previsões usam o ritmo dos últimos sete dias após três dias com registros suficientes. A revisão guarda até 50 contas diretas acertadas em mais de cinco segundos e retira cada uma ao ser acertada dentro desse tempo.
 
 ## Novidades da versão 4.9
 
@@ -125,7 +136,7 @@ Essas referências orientam o desenho do estudo. A seleção de atalhos, os inte
 12. **Conquistas** oferece dez medalhas, incluindo metas de precisão, consistência e tabuada.
 13. **Professor virtual** compara sua resposta com a esperada e explica os passos por regras locais. Acesse pela correção ou pela lista de erros. Não há chat ou serviço externo.
 14. **Flash Anzan** mostra 3 a 10 números sucessivos. Escolha a quantidade de dígitos e o ritmo.
-15. **Tabuada inteligente** usa pares de 2 a 12, com prioridade para erros e respostas lentas. Os últimos dois pares ficam fora do próximo sorteio.
+15. **Tabuada inteligente** usa pares de 1 a 12, com prioridade para erros e respostas lentas. Os últimos dois pares ficam fora do próximo sorteio.
 16. **Índice de evolução** calcula a média das precisões das últimas 10 respostas por habilidade. Com 20 em cada área, compara os dois blocos. As revisões não entram. A pontuação é pessoal e varia com a dificuldade.
 17. **Supere sua marca** compara cinco contas com a última sessão no mesmo nível. O critério principal é a quantidade de acertos, com desempate pelo tempo ativo.
 18. **Matemática financeira** inclui desconto, parcelamento, juros simples, juros compostos e reserva.

@@ -92,7 +92,7 @@ function resetVisual() {
   visualPage();
 }
 function rankInfo() {
-  const xp = totals()[0] * 10,
+  const xp = totals()[0] * 10 + (db.bonus?.length || 0) * 30,
     lvl = Math.floor(xp / 100) + 1,
     r = Math.min(4, Math.floor(xp / 500));
   return { xp, lvl, r };
@@ -134,6 +134,10 @@ function dashboard(n) {
 }
 const categories = ["Tudo", "Cálculo", "Mente", "Rotina"];
 const shelves = [
+  [3, "Desafios rápidos", [81, 83, 82, 70]],
+  [1, "Agilidade e estratégias", [65, 66, 67, 68, 69, 72]],
+  [2, "Lógica e concentração", [71, 73, 74, 75]],
+  [1, "Dinheiro e deslocamento", [76, 77, 78, 79, 80]],
   [1, "Cálculo e tabuada", [31, 15, 64, 2, 17, 43, 21, 22, 35]],
   [2, "Memória e raciocínio", [61, 33, 26, 28, 34, 32, 4, 14]],
   [1, "Matemática no dia a dia", [23, 27, 52, 18]],
@@ -177,7 +181,7 @@ function catalog(items) {
        `<section data-group="${group}" style="--ink:${colors[j % 5]}"><h2>${title}</h2><div class="options">${ids
          .map((n) => {
            const [label, desc, handler] = byId.get(n);
-           return `<button ${n === 14 ? 'id="more"' : n === 21 ? 'id="latest"' : ""} data-n="${n}" onclick="${handler}"><span>${mark(accessory[n] || "target")}</span><div>${label}<small>${desc}</small></div><b aria-hidden="true">${String(n).padStart(2, "0")}　›</b></button>`;
+           return `<button ${n === 14 ? 'id="more"' : n === 21 ? 'id="latest"' : ""} data-n="${n}" onclick="${handler}"><span>${mark(drills[n - 65]?.[2] || accessory[n] || "target")}</span><div>${label}<small>${desc}</small></div><b aria-hidden="true">${String(n).padStart(2, "0")}　›</b></button>`;
          })
          .join("")}</div></section>`,
    )

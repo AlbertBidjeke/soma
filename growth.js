@@ -89,6 +89,7 @@ function addGrowth(q, ok, s, seconds) {
     f.total++;
     f.hits += Number(ok);
     f.streak = ok ? f.streak + 1 : 0;
+    if (f.streak === 3 && !f.mastery) f.firstMastery = day();
     if (f.streak >= 3) f.mastery = true;
     f.ms = Math.round(1000 * seconds);
   }

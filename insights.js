@@ -39,7 +39,7 @@ function rankPage() {
     `<section class="panel ranks"><div class="rankhead"><div class="crest">${mark("crown")}</div><div><span class="tag change">★ ${xp} XP · Nível ${lvl}</span><h2 class="bigscore">${ranks[r]}</h2></div></div>
  <div class="bar"><div style="width:${xp % 100}%"></div></div><p>Mais ${10 - (xp % 100) / 10} ${xp % 100 === 90 ? "acerto" : "acertos"} para o nível ${lvl + 1}.</p>
  ${ranks.map((name, i) => `<div class="line skilltime ${i === r ? "currentRank" : ""}"><b style="color:${colors[i]}">${i <= r ? "✓ " : ""}${name}</b><small>Nv. ${i * 5 + 1} · ${500 * i} XP</small></div>`).join("")}
- <p>Cada acerto vale 10 XP, inclusive os anteriores. Sua patente indica prática acumulada. A dificuldade continua a depender da precisão por habilidade.</p>
+ <p>Cada acerto vale 10 XP, inclusive os anteriores. A missão diária dá mais 30 XP uma vez ao dia. Sua patente indica prática acumulada. A dificuldade continua a depender da precisão por habilidade.</p>
  <button class="cta" onclick="adaptivePage()">Ver plano de hoje →</button></section>`,
   );
 }

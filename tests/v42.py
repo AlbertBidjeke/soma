@@ -33,7 +33,7 @@ with sync_playwright() as p:
             js("advance()")
     page.context.set_offline(True)
     js("hub()")
-    assert page.locator(".options button").count()==27
+    assert page.locator(".options button").count()==46
     for num in [21,22,23,26,27,28,29]:
         js("hub()")
         button=page.locator(f"#catalog [data-n='{num}']")

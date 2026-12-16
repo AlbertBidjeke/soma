@@ -92,6 +92,7 @@ function tick() {
       return;
     }
   }
+  if (drillTick(c)) return;
   if (c.memoryMs && session.qs[session.pos].frames)
     frameAt(session.qs[session.pos], c.ms);
   if (c.memoryMs && c.ms >= c.memoryMs) {

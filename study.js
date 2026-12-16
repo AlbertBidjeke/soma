@@ -316,7 +316,7 @@ function studyPage() {
   const next = dueNow[0];
   page(
     `<div class="wrap library"><div class="line"><h1>Estudar</h1><span class="tag change">${used.length}/${topics.reduce((n, t) => n + t[4].length, 0)} técnicas</span></div>
- ${focusLink()}${coachCard()}${practiceStrip()}${libraryTools()}
+ ${focusLink()}<button class="ghost" onclick="crossLesson()">Multiplicação cruzada · passo a passo →</button>${coachCard()}${practiceStrip()}${libraryTools()}
  ${next ? `<button class="due" onclick="studyLesson(${next.id},${next.part})">${dueNow.length} para revisar · ${topics[next.id][4][next.part][0]} →</button>` : ""}
  <label class="finder">${mark("search")}<input type="search" placeholder="Buscar técnica ou assunto" aria-label="Buscar técnica ou assunto" oninput="findTechnique(this.value)" id="studyFind" autocomplete="off"></label>
  <div id="studyResults" class="options" hidden></div>

@@ -10,6 +10,9 @@ function exerciseKey({
   voice,
   receipt,
   snapshot,
+  sequence,
+  method,
+  pyramid,
   topic,
 }) {
   return JSON.stringify([
@@ -23,6 +26,9 @@ function exerciseKey({
     voice,
     receipt,
     snapshot,
+    sequence,
+    method,
+    pyramid,
     topic,
   ]);
 }
