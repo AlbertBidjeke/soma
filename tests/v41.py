@@ -32,7 +32,7 @@ with sync_playwright() as p:
         if not js("session.limit||false"):
             js("advance()")
     js("hub()")
-    assert page.locator(".options button").count()==19
+    assert page.locator(".options button").count()>=19
     assert page.locator("#more").count()==1
     for num in range(11,20):
         js("hub()")

@@ -3,7 +3,12 @@ function difficulty(i) {
   return db.auto ? db.skills[i].level : db.level;
 }
 function learn(q, ok) {
-  if (!db.auto || session.mode === -2 || session.mode <= -5) return "";
+  if (
+    !db.auto ||
+    session.mode === -2 ||
+    (session.mode <= -5 && ![-14, -19].includes(session.mode))
+  )
+    return "";
   const skill = db.skills[q.i];
   skill.batch.push(Number(ok));
   if (skill.batch.length < 5) return "";
@@ -24,7 +29,7 @@ function priorities() {
 }
 function dailyPanel(n) {
   const focus = priorities()[0];
-  return `<aside><div class="line"><span class="tag">Plano de hoje</span><b>${n}/10</b></div>
+  return `<aside><div class="line"><span class="tag">Meta diária</span><b>${n}/10</b></div>
  <div class="segments">${Array.from({ length: 10 }, (_, i) => `<span class="${i < n ? "done" : ""}"></span>`).join("")}</div>
  <small>${db.errors.length ? "Para revisar" : db.stats[focus][1] ? "Menor precisão" : "Explore uma habilidade"}</small>
  <button class="focus" onclick="start(${db.errors.length ? -2 : focus})">${db.errors.length ? "Revisar erros (" + db.errors.length + ")" : names[focus]} →</button>

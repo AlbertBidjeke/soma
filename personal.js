@@ -161,6 +161,31 @@ function validBackup(raw) {
       check(
         arr(d[key], n) && d[key].every((a) => Array.isArray(a) && a.every(num)),
       );
+  if (d.operations != null)
+    check(
+      arr(d.operations, 3) &&
+        d.operations.every(
+          (rows) =>
+            arr(rows, 4) &&
+            rows.every(
+              (a) => Array.isArray(a) && a.length <= 20 && a.every(num),
+            ),
+        ),
+    );
+  if (d.adaptive != null) {
+    const p = d.adaptive;
+    check(
+      date(p.date) &&
+        arr(p.list, 10) &&
+        p.list.every((i) => [0, 1, 2, 3, 4].includes(i)) &&
+        Number.isInteger(p.done) &&
+        p.done >= 0 &&
+        p.done <= 10 &&
+        Number.isInteger(p.hits) &&
+        p.hits >= 0 &&
+        p.hits <= p.done,
+    );
+  }
   if (d.practice != null)
     check(
       obj(d.practice) &&
@@ -207,6 +232,27 @@ function validBackup(raw) {
       );
     if (q.last != null)
       check(typeof q.last === "string" && /^\d{1,12}$/.test(q.last));
+    if (q.voice != null)
+      check(
+        q.voice === true &&
+          q.i === 0 &&
+          /^\d{1,2} [+−×÷] \d{1,2}$/.test(q.text),
+      );
+    if (q.size != null)
+      check(
+        q.i === 2 &&
+          [3, 4, 5].includes(q.size) &&
+          q.ans.length === q.size * 2 &&
+          new Set(q.ans.match(/../g)).size === q.size &&
+          q.ans.match(/../g).every((x) => +x < q.size * q.size),
+      );
+    if (q.search != null)
+      check(
+        q.i === 3 &&
+          Array.isArray(q.search) &&
+          [16, 25, 36].includes(q.search.length) &&
+          q.search.every((n) => typeof n === "string" && /^\d\d$/.test(n)),
+      );
     if (q.fact != null)
       check(typeof q.fact === "string" && /^\d{1,2}x\d{1,2}$/.test(q.fact));
     if (q.rods != null) check([4, 6].includes(q.rods));

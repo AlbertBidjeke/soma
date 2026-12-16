@@ -1,4 +1,4 @@
-# Soma 4.1
+# Soma 4.2
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -28,6 +28,20 @@ Veja [instalação, atualizações assinadas e compilação](android/README.md).
 17. **Supere sua marca** compara cinco contas com a última sessão no mesmo nível. O critério principal é a quantidade de acertos, com desempate pelo tempo ativo.
 18. **Matemática financeira** inclui desconto, parcelamento, juros simples, juros compostos e reserva.
 19. **Som e vibração** começam desligados. A vibração nativa requer o APK 4.1 e um aparelho compatível.
+
+## Novidades da versão 4.2
+
+21. **Cálculo por áudio** usa voz sintetizada em português brasileiro. Digite a resposta para pontuar ou ouça as soluções após 5, 8 ou 12 segundos. A sessão só de áudio registra tempo sem alterar os acertos. Mantenha o Soma em primeiro plano.
+22. **Modo infinito** alterna as cinco habilidades ou repete a escolhida. Cada resposta fica salva. Toque em Encerrar para ver a precisão e o tempo.
+23. **Compras de mercado** propõe cinco situações com preços, troco, ofertas, preço unitário e entrega em reais inteiros.
+24. **Velocidade por operação** compara o tempo ativo dos últimos 20 acertos por operação e nível desde a versão 4.2. Áudio, revisões, flash e tabuada ficam de fora.
+25. **Níveis e patentes** considera os XP acumulados desde o início. São 100 XP por nível e 500 XP por patente até Mestre.
+26. **Memória espacial** pede que você reproduza posições em grades de 3 × 3 a 5 × 5.
+27. **Estimativa numérica** usa a soma de parcelas arredondadas para dezenas, centenas ou milhares.
+28. **Concentração** treina atenção seletiva ao contar pares de dígitos entre distrações.
+29. **Plano adaptativo** começa com duas questões por habilidade quando não há histórico. Nos outros dias, distribui 4, 3, 1, 1 e 1 questões em ordem de prioridade. A prioridade usa erros recentes e dá algum peso à falta de prática. O plano é separado do treino diário fixo e pode ser retomado no mesmo dia.
+
+Os 104 trechos de voz estão incluídos em `voice.js` e funcionam offline. Para recriá-los no Linux, execute `python android/tools/voice.py` com FFmpeg e espeakng-loader 0.2.4 instalados. O app dispensa o uso de microfone.
 
 ## Tempo de prática
 
@@ -77,6 +91,8 @@ python tests/v3.py
 python tests/time_tracking.py
 python tests/v4.py
 python tests/v41.py
+python tests/v42.py
+python tests/listening.py
 ```
 
 O teste usa uma sessão temporária e verifica o treino em tela de 360 px, revisão de erro, contagem de acertos, persistência e recarga sem rede.

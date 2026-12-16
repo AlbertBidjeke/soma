@@ -39,6 +39,7 @@ function resumeClock() {
     $("paused").hidden = false;
     return;
   }
+  const replay = clock.replay;
   clock.paused = false;
   $("paused").hidden = true;
   $("clockbar").hidden = false;
@@ -46,7 +47,13 @@ function resumeClock() {
   clock.last = performance.now();
   clock.interval = setInterval(tick, 250);
   tick();
-  if ($("num") && !$("answer").hidden) $("num").focus();
+  if (replay) playCurrent();
+  if (
+    $("num") &&
+    !$("answer").hidden &&
+    !document.querySelector(".tiles.search")
+  )
+    $("num").focus();
 }
 function tick() {
   if (!clock || clock.paused) return;
@@ -103,6 +110,8 @@ function pauseClock(flush = true) {
   if (flush) tick();
   if (!clock) return;
   clearInterval(clock.interval);
+  clock.replay = !!$("voiceStatus");
+  stopVoice();
   clock.paused = true;
   $("clockbar").hidden = true;
   $("exercise").hidden = true;
@@ -110,6 +119,7 @@ function pauseClock(flush = true) {
   save();
 }
 function finishClock() {
+  stopVoice();
   if (!clock) return 0;
   tick();
   if (!clock) return 0;

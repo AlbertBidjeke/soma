@@ -318,6 +318,6 @@ function teacherPage(j = 0) {
   area(
     "Professor virtual",
     `<section class="panel"><div class="line"><button class="ghost" onclick="teacherPage(${j - 1})" ${j === 0 ? "disabled" : ""}>‹</button><b>Erro ${j + 1} de ${db.errors.length}</b><button class="ghost" onclick="teacherPage(${j + 1})" ${j + 1 >= db.errors.length ? "disabled" : ""}>›</button></div>
- <h2>${q.text}</h2><p>${q.last ? "Você respondeu " + q.last + " · " : ""}Resposta correta · ${q.ans}</p>${lessonHelp(q)}<button class="cta" onclick="special(-2,[db.errors[${j}]])">Tentar de novo →</button><p>Explicações locais, sem enviar suas respostas à internet.</p></section>`,
+ <h2>${q.text}</h2>${q.search ? searchBoard(q) : ""}${q.size ? spatialResult(q, q.last) : `<p>${q.last ? "Você respondeu " + q.last + " · " : ""}Resposta correta · ${q.ans}</p>`}${lessonHelp(q)}<button class="cta" onclick="special(-2,[db.errors[${j}]])">Tentar de novo →</button><p>Explicações locais, sem enviar suas respostas à internet.</p></section>`,
   );
 }

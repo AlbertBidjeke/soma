@@ -1332,3 +1332,73 @@ textarea {
   font-size: 14px;
   z-index: 3;
 }
+
+.todayPlan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #3a5153;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #193232, #1e292e);
+  color: #94efd9;
+  margin-top: 10px;
+}
+.todayPlan small {
+  display: block;
+  margin-top: 5px;
+  color: #c2d4d5;
+  font-weight: 400;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 6px;
+  max-width: 340px;
+  margin: 14px auto;
+}
+.tiles button,
+.tiles span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid #4d5664;
+  background: #2c323e;
+  font: 700 18px/1 monospace;
+}
+.tiles .lit,
+.tiles button[aria-pressed="true"] {
+  background: var(--l);
+  color: #1c2812;
+}
+.tiles button[aria-pressed="true"]::before {
+  content: "●";
+}
+.resultLine {
+  margin: 12px 0;
+}
+.tiles.search {
+  gap: 4px;
+}
+.tiles.search span {
+  border-radius: 7px;
+  font-size: clamp(15px, 4.6vw, 23px);
+}
+.stop {
+  display: block;
+  margin: 14px auto 0;
+}
+#exercise .choices {
+  justify-content: center;
+  margin-bottom: 18px;
+}
+#answer button:disabled {
+  opacity: 0.55;
+}
+#more,
+#latest {
+  scroll-margin-top: 85px;
+}

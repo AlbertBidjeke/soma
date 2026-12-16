@@ -8,6 +8,14 @@ const specials = {
   [-10]: "Tabuada",
   [-11]: "Minha marca",
   [-12]: "Finanças",
+  [-13]: "Áudio",
+  [-14]: "Infinito",
+  [-15]: "Compras",
+  [-16]: "Memória espacial",
+  [-17]: "Estimativa",
+  [-18]: "Concentração",
+  [-19]: "Plano de hoje",
+  [-20]: "Operações",
 };
 const stages = [
   "Primeiros passos",
@@ -46,7 +54,7 @@ function practiceMenu() {
 }
 function area(title, body, back = "hub") {
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.1</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.2</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
   );
 }
 function hub() {
@@ -72,10 +80,11 @@ function hub() {
       "trail()",
     ],
     ...additions,
+    ...mobileModes,
   ];
   area(
     "Explorar treinos",
-    `<div class="choices"><button class="ghost" onclick="document.getElementById('more').scrollIntoView()">Novidades 11–19 ↓</button><button class="ghost" onclick="teacherPage()">Professor virtual</button></div><div class="options">${items.map(([label, desc, handler], i) => `<button ${i === 10 ? 'id="more"' : ""} onclick="${handler}"><span style="color:${colors[i % 5]}">${String(i + 1).padStart(2, "0")}</span><div>${label}<small>${desc}</small></div>›</button>`).join("")}</div><p>O foco oculta o cabeçalho e o tempo das perguntas durante os exercícios. O limite de tempo continua visível nos desafios.</p>`,
+    `<div class="choices"><button class="ghost" onclick="document.getElementById('latest').scrollIntoView()">Novidades 21–29 ↓</button><button class="ghost" onclick="document.getElementById('more').scrollIntoView()">Novidades 11–19 ↓</button><button class="ghost" onclick="teacherPage()">Professor virtual</button></div><div class="options">${items.map(([label, desc, handler], i) => `<button ${i === 10 ? 'id="more"' : i === 19 ? 'id="latest"' : ""} onclick="${handler}"><span style="color:${colors[i % 5]}">${String(i + (i >= 19 ? 2 : 1)).padStart(2, "0")}</span><div>${label}<small>${desc}</small></div>›</button>`).join("")}</div><p>O foco oculta o cabeçalho e o tempo das perguntas durante os exercícios. O limite de tempo continua visível nos desafios.</p>`,
     "home",
   );
 }
@@ -212,7 +221,16 @@ function trackResult(s, q, ok, seconds) {
   r.current = ok ? (r.current || 0) + 1 : 0;
   r.chain = Math.max(r.chain || 0, r.current);
   s.results ??= [];
-  s.results.push({ i: q.i, ok, seconds });
+  if (s.mode === -14) s.count++;
+  else s.results.push({ i: q.i, ok, seconds });
+  if (
+    s.mode === -19 &&
+    s.date === db.adaptive?.date &&
+    db.adaptive.done === s.offset + s.pos
+  ) {
+    db.adaptive.done++;
+    db.adaptive.hits += Number(ok);
+  }
   if (s.mode === -5 && s.pos === s.qs.length - 1) {
     db.assessment = {
       date: day(),
@@ -286,6 +304,9 @@ function lesson(stage) {
   );
 }
 function specialQuestion(s, i) {
+  if (s.mode === -20)
+    return { ...question(0, s.op ?? s.pos % 4, s.level), level: s.level };
+  if (s.mode <= -13) return mobileQuestion(s, i);
   const level =
     s.mode === -5
       ? Math.floor(s.pos / 5)
