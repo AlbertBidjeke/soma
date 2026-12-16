@@ -1402,3 +1402,827 @@ textarea {
 #latest {
   scroll-margin-top: 85px;
 }
+
+/* Soma 4.3 · themes and phone navigation */
+body {
+  background: var(--bg);
+  --b: color-mix(in srgb, var(--p) 87%, white);
+  --m: #bdc2cf;
+}
+header {
+  background: var(--bg);
+}
+nav {
+  gap: 26px;
+  height: 74px;
+}
+.brand sup,
+nav #rankButton {
+  background: color-mix(in srgb, var(--l) 9%, var(--bg));
+  color: var(--l);
+}
+nav #rankButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 24px;
+  padding: 0 14px;
+  min-height: 44px;
+  height: auto;
+  font-size: 13px;
+}
+nav #rankButton .xp {
+  background: none;
+  border-radius: 0;
+  font-size: 12px;
+  padding: 0;
+}
+#rankTitle {
+  border-right: 1px solid #ffffff40;
+  padding-right: 9px;
+}
+#dock,
+#dock button,
+.heroActions,
+.rankhead,
+.overview button,
+.progressLinks button,
+.switch,
+.finder,
+.filters,
+.domain,
+.reportTitle {
+  display: flex;
+  align-items: center;
+}
+#dock {
+  gap: 16px;
+}
+#dock button {
+  gap: 7px;
+  min-height: 48px;
+  color: var(--m);
+  font-size: 14px;
+  padding: 0 5px;
+}
+#dock button svg {
+  width: 20px;
+}
+#dock .active {
+  box-shadow: none;
+  color: var(--l);
+}
+#updates {
+  min-width: 44px;
+}
+[hidden] {
+  display: none !important;
+}
+.dashboard {
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+}
+.hero,
+#preview {
+  background: linear-gradient(115deg, var(--glow), var(--l));
+  color: #14171b;
+}
+.hero h1 {
+  font-size: clamp(32px, 3.5vw, 42px);
+  letter-spacing: -1.6px;
+}
+.hero p {
+  color: #252932;
+  min-height: 44px;
+}
+.heroActions {
+  gap: 16px;
+  margin-top: 16px;
+  position: relative;
+}
+.heroActions .cta {
+  margin: 0;
+  min-height: 46px;
+}
+.morePlan {
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.shortcuts {
+  padding: 24px;
+  border: 1px solid var(--b);
+  border-radius: 22px;
+  background: var(--p);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.allModes {
+  color: var(--l);
+  font-size: 14px;
+  min-height: 44px;
+}
+.quick,
+.swatches,
+.overview,
+.progressLinks,
+.countPad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.quick {
+  margin-top: 14px;
+}
+.quick button,
+.swatches button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  font-size: 14px;
+}
+.quick span,
+.overview button,
+.progressLinks button,
+.crest {
+  background: color-mix(in srgb, var(--tint) 9%, var(--p));
+  border: 1px solid color-mix(in srgb, var(--tint) 20%, var(--p));
+}
+.quick span,
+.crest {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  color: var(--tint);
+}
+.quick svg {
+  width: 30px;
+  height: 30px;
+}
+.overview {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 18px;
+}
+.overview button,
+.progressLinks button {
+  gap: 12px;
+  justify-content: center;
+  border-radius: 16px;
+  padding: 20px 8px;
+}
+.overview svg,
+.progressLinks svg {
+  color: var(--tint);
+  flex-shrink: 0;
+}
+.progressLinks {
+  margin: 18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.progressLinks button {
+  justify-content: flex-start;
+  padding: 14px;
+  text-align: left;
+}
+.reportTitle {
+  gap: 10px;
+}
+.reportTitle svg {
+  color: var(--l);
+}
+.alternatives {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+.alternatives aside {
+  margin: 0;
+  padding: 14px 18px;
+  display: block;
+  background: var(--p);
+  border-color: var(--b);
+  border-radius: 18px;
+}
+.fixedPlan {
+  width: 100%;
+  text-align: left;
+  min-height: 46px;
+}
+.fixedPlan b {
+  margin-left: auto;
+}
+.fixedPlan small,
+.switch small {
+  display: block;
+  font-weight: 400;
+}
+.extras {
+  margin-top: 10px;
+  border-top: 1px solid var(--b);
+  padding-top: 10px;
+}
+.extras button {
+  font-size: 14px;
+  min-height: 44px;
+  margin: 0;
+}
+.timegoal,
+.clockbar:not([hidden]),
+.options button,
+.note {
+  background: var(--p);
+  border-color: var(--b);
+}
+.note {
+  background: color-mix(in srgb, var(--p) 94%, white);
+}
+.dial svg {
+  background: var(--p);
+}
+.due {
+  margin-top: 12px;
+}
+.ghost,
+select,
+.cta {
+  min-height: 44px;
+}
+#preview {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 20px 24px;
+  min-height: 124px;
+  display: flex;
+  align-items: center;
+}
+#preview .art {
+  width: 36%;
+  right: 3%;
+  top: 2%;
+  height: 96%;
+}
+#preview strong {
+  display: block;
+  font-size: 32px;
+}
+.prefs h2 {
+  margin: 0 0 12px;
+}
+.swatches button span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--swatch);
+  border-radius: 50%;
+  color: #101216;
+}
+.swatches button[aria-pressed="true"] span {
+  outline: 2px solid var(--swatch);
+  outline-offset: 3px;
+}
+.swatches button[aria-pressed="false"] svg {
+  visibility: hidden;
+}
+.swatches {
+  gap: 4px;
+  margin: 22px 0;
+}
+.switch {
+  justify-content: space-between;
+  border-top: 1px solid var(--b);
+  padding: 16px 0;
+  gap: 10px;
+  min-height: 62px;
+}
+.switch input[type="checkbox"] {
+  flex-shrink: 0;
+  appearance: none;
+  border: none;
+  background: #515867;
+  width: 48px;
+  height: 28px;
+  padding: 4px;
+  cursor: pointer;
+}
+.switch input:before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+}
+.switch input:checked {
+  background: var(--l);
+}
+.switch input:checked:before {
+  margin-left: 20px;
+  background: var(--bg);
+}
+.prefs .line .cta {
+  margin-top: 0;
+}
+.finder {
+  background: var(--p);
+  border-radius: 14px;
+  padding: 0 14px;
+  gap: 12px;
+  border: 1px solid #606575;
+  color: var(--m);
+}
+.finder input {
+  background: none;
+  width: 100%;
+  height: 52px;
+  border: none;
+  min-width: 0;
+  color: white;
+}
+.finder input::placeholder {
+  color: var(--m);
+}
+.filters {
+  gap: 6px;
+  margin: 14px 0;
+}
+.filters button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 14px;
+  border-radius: 14px;
+  background: var(--p);
+}
+.filters button[aria-pressed="true"],
+.countPad button[aria-pressed="true"] {
+  background: var(--l);
+  color: #12151b;
+}
+#catalog {
+  margin-top: 10px;
+}
+#catalog svg {
+  color: var(--l);
+}
+#catalog button {
+  gap: 11px;
+  min-height: 72px;
+}
+#catalog button span {
+  font-size: 15px;
+}
+#found {
+  font-size: 13px;
+}
+.domains {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.domain {
+  border: 1px solid var(--b);
+  background: var(--p);
+  padding: 16px 12px;
+  border-radius: 18px;
+  gap: 12px;
+  text-align: left;
+}
+.domain > div {
+  flex: 1;
+}
+.domain svg,
+.infinite svg {
+  width: 40px;
+  height: 40px;
+}
+.domain strong {
+  color: var(--tint);
+}
+.attempts {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin: 9px 0 5px;
+}
+.attempts span {
+  border-radius: 4px;
+  height: 20px;
+  background: #ffffff17;
+  text-align: center;
+  color: #12151b;
+  font-size: 13px;
+}
+.attempts .hit {
+  background: var(--tint);
+}
+.attempts .miss {
+  background: #ffb287;
+}
+.crest {
+  --tint: var(--l);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+}
+.crest svg {
+  width: 50%;
+  height: 50%;
+}
+.rankhead {
+  gap: 14px;
+}
+.panel .rankhead h2 {
+  margin: 3px 0;
+  font-size: clamp(23px, 5.5vw, 32px);
+}
+.ranks .currentRank {
+  background: color-mix(in srgb, var(--l) 9%, var(--p));
+  border-radius: 10px;
+  padding: 12px;
+}
+.liveScore {
+  text-align: center;
+  color: var(--l);
+  margin: 10px 0;
+  font-size: 14px;
+}
+.infinite .options button {
+  min-height: 60px;
+  padding: 8px 14px;
+  background: var(--bg);
+}
+.infinite svg {
+  color: var(--l);
+}
+#exercise .tag {
+  letter-spacing: 1px;
+}
+.receipt {
+  max-width: 380px;
+  margin: 14px auto;
+  background: var(--bg);
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.receipt .line {
+  padding: 8px 0;
+}
+.receipt .line + .line {
+  border-top: 1px dashed #ffffff35;
+}
+.receipt b {
+  color: var(--l);
+}
+#exercise .expression {
+  font-size: clamp(22px, 6vw, 36px);
+  margin-bottom: 8px;
+}
+#exercise .hint {
+  max-width: 38ch;
+  margin: 8px auto 14px;
+}
+#exercise input::placeholder {
+  font-size: 18px;
+  color: var(--m);
+}
+#exercise #answer > .cta {
+  width: min(100%, 320px);
+}
+.countBoard #prompt {
+  font-size: 17px;
+  margin: 4px auto;
+}
+.countBoard #prompt strong {
+  color: var(--l);
+  font-size: 25px;
+}
+.countBoard .search {
+  width: min(100%, 34vh);
+  margin: 8px auto;
+}
+.search .match {
+  outline: 2px solid var(--l);
+  background: var(--l);
+  color: var(--bg) !important;
+}
+.countPad {
+  max-width: 320px;
+  margin: auto;
+  gap: 6px;
+}
+.countPad button {
+  border: 1px solid #565b64;
+  border-radius: 12px;
+  min-height: 44px;
+  font-size: 19px;
+  background: var(--bg);
+}
+#exercise.countBoard .cta {
+  margin-top: 12px;
+}
+.large #preview strong,
+.large #exercise #prompt.task {
+  font-size: 42px !important;
+}
+.large #exercise #num {
+  font-size: 32px;
+}
+.large .search span {
+  font-size: clamp(19px, 5.8vw, 27px);
+}
+.large .countPad button,
+.large .receipt .line {
+  font-size: 19px;
+}
+.large #exercise .expression {
+  font-size: clamp(25px, 7vw, 44px);
+}
+.plain .art,
+.plain .card svg {
+  display: none;
+}
+.plain .hero p {
+  max-width: 100%;
+}
+.plain .search span:not(.match) {
+  color: white !important;
+}
+.plain .quick button,
+.plain .overview button,
+.plain .progressLinks button {
+  --tint: var(--l) !important;
+}
+@media (max-width: 760px) {
+  main {
+    padding: 14px 0 calc(85px + env(safe-area-inset-bottom));
+  }
+  nav,
+  .android nav {
+    height: 60px;
+    gap: 8px;
+    width: 92%;
+  }
+  .brand,
+  .android .brand {
+    font-size: 22px;
+  }
+  .android .brand .logo {
+    display: grid;
+  }
+  .android #updates {
+    min-width: 44px;
+  }
+  nav #rankButton,
+  .android nav #rankButton {
+    padding: 0 11px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  #dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-top: 1px solid var(--b);
+    background: var(--p);
+    padding: 5px 0 calc(5px + env(safe-area-inset-bottom));
+  }
+  #dock button {
+    flex-direction: column;
+    justify-content: center;
+    font-size: 12px;
+    gap: 3px;
+    min-height: 52px;
+  }
+  #dock button svg {
+    width: 22px;
+    height: 22px;
+  }
+  .playing:not(.quiet) header {
+    display: contents;
+  }
+  .playing:not(.quiet) {
+    display: flex;
+    flex-direction: column;
+  }
+  .playing nav {
+    order: 2;
+    height: auto;
+    width: 100%;
+    margin: 0;
+  }
+  .playing nav > button {
+    display: none !important;
+  }
+  .playing #dock {
+    position: static;
+    width: 100%;
+  }
+  .playing main {
+    margin: 0 auto auto;
+    padding-bottom: 14px;
+  }
+  .hero {
+    padding: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 7.8vw, 34px);
+    margin: 9px 0 4px;
+  }
+  .hero .tag {
+    font-size: 11px;
+    letter-spacing: 1.1px;
+  }
+  .heroActions {
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .hero .art {
+    width: 38%;
+    height: 74%;
+    top: 6%;
+    right: 0;
+  }
+  .hero p {
+    max-width: 58%;
+    font-size: 14px;
+  }
+  .shortcuts {
+    display: block;
+    border: 0;
+    padding: 0;
+    background: none;
+    margin: 10px 0 18px;
+  }
+  .shortcuts h2 {
+    font-size: 19px;
+  }
+  .quick {
+    gap: 7px;
+    margin-top: 4px;
+  }
+  .quick span {
+    width: 100%;
+    height: 57px;
+    border-radius: 17px;
+  }
+  .quick button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .overview {
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .overview button {
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 3px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .progressLinks {
+    gap: 8px;
+  }
+  .progressLinks button {
+    gap: 9px;
+    padding: 12px 9px;
+    font-size: 14px;
+  }
+  .alternatives {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .alternatives aside {
+    padding: 10px 14px;
+  }
+  .extras button {
+    font-size: 13px;
+  }
+  .swatches button {
+    font-size: 12px;
+  }
+  .filters button {
+    font-size: 13px;
+  }
+  .area-title {
+    margin: 15px 0;
+  }
+  .clockbar:not([hidden]) {
+    margin: 8px 0;
+    padding: 5px 10px;
+  }
+  .clockbar b {
+    font-size: 17px;
+  }
+  #exercise {
+    margin: 10px auto;
+    padding: 14px;
+  }
+  .countBoard .tag {
+    display: none;
+  }
+  .playing .wrap > .bar {
+    margin: 10px 0;
+    height: 5px;
+  }
+  .practical #prompt {
+    margin: 9px auto 14px;
+  }
+  .countBoard .search {
+    width: min(100%, max(184px, 32vh));
+  }
+  #exercise.countBoard {
+    padding: 10px;
+  }
+  .panel .rankhead .tag {
+    font-size: 10px;
+  }
+  .crest {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (max-width: 380px) {
+  #rankTitle {
+    display: none;
+  }
+  .swatches button {
+    font-size: 11px;
+  }
+  .overview button {
+    font-size: 11px;
+  }
+  .brand,
+  .android .brand {
+    font-size: 20px;
+  }
+  .domain svg {
+    width: 30px;
+  }
+  .domain {
+    gap: 8px;
+  }
+  .filters button {
+    font-size: 12px;
+  }
+  .quick button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  nav {
+    gap: 10px;
+  }
+  #rankTitle,
+  .brand sup {
+    display: none;
+  }
+  #dock {
+    gap: 4px;
+  }
+  #dock button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .hero .art {
+    width: 38%;
+    right: 0;
+    top: 8%;
+    height: 74%;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+  .quick button {
+    font-size: 12px;
+  }
+  .shortcuts {
+    padding: 14px;
+  }
+  .quick span {
+    width: 54px;
+    height: 54px;
+  }
+  .extras button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .hero .art {
+    width: 36%;
+    top: 8%;
+  }
+}

@@ -161,6 +161,9 @@ function validBackup(raw) {
       check(
         arr(d[key], n) && d[key].every((a) => Array.isArray(a) && a.every(num)),
       );
+  if (d.theme != null) check([0, 1, 2, 3].includes(d.theme));
+  for (const key of ["big", "plain"])
+    if (d[key] != null) check(typeof d[key] === "boolean");
   if (d.operations != null)
     check(
       arr(d.operations, 3) &&
@@ -232,6 +235,18 @@ function validBackup(raw) {
       );
     if (q.last != null)
       check(typeof q.last === "string" && /^\d{1,12}$/.test(q.last));
+    if (q.receipt != null)
+      check(
+        q.topic === "Mercado" &&
+          q.i === 4 &&
+          Array.isArray(q.receipt) &&
+          [2, 3].includes(q.receipt.length) &&
+          q.receipt.every(
+            (pair) =>
+              arr(pair, 2) &&
+              pair.every((v) => typeof v === "string" && v.length <= 45),
+          ),
+      );
     if (q.voice != null)
       check(
         q.voice === true &&
@@ -327,6 +342,7 @@ function applyBackup() {
     return;
   }
   db = pendingBackup;
+  applyVisual();
   pendingBackup = null;
   home();
 }

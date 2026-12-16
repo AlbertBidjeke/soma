@@ -51,7 +51,7 @@ function resumeClock() {
   if (
     $("num") &&
     !$("answer").hidden &&
-    !document.querySelector(".tiles.search")
+    !document.querySelector(".tiles.search, .practical")
   )
     $("num").focus();
 }

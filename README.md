@@ -1,10 +1,22 @@
-# Soma 4.2
+# Soma 4.3
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
 ## Android
 
 Veja [instalação, atualizações assinadas e compilação](android/README.md). A sugestão pessoal considera até dez respostas recentes por habilidade fora das revisões.
+
+## Uso no celular
+
+O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo continua disponível com duas questões de cada habilidade. Os dois contam para o tempo de prática e têm contadores de conclusão independentes.
+
+- **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.
+- **Treinos** permite buscar por número ou nome, inclusive sem acentos. Use os filtros Prática, Evolução e Ajustes.
+- **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
+- **Visual (30)** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
+- **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
+
+O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
 
 ## Explorar treinos
 
@@ -73,6 +85,7 @@ O histórico fica no localStorage do navegador, na chave somaV1. A troca de ende
 ## Desenvolvimento
 
 - index.html e style.css definem a estrutura e a apresentação.
+- visual.js define ícones, preferências, navegação, mapa de domínio e controles de resposta.
 - questions.js gera exercícios e explicações por nível.
 - app.js controla navegação, correção, pontuação e progresso.
 - training.js monta as sessões e ajusta a dificuldade.
@@ -92,10 +105,13 @@ python tests/time_tracking.py
 python tests/v4.py
 python tests/v41.py
 python tests/v42.py
+python tests/v43.py
 python tests/listening.py
 ```
 
-O teste usa uma sessão temporária e verifica o treino em tela de 360 px, revisão de erro, contagem de acertos, persistência e recarga sem rede.
+Antes de cada publicação, revise a aparência e a usabilidade no celular. Confira legibilidade, contraste, alvos de toque, rolagem, teclado, retorno à tela anterior e clareza da correção com números normais e ampliados. O teste v43 cobre navegação por toque, busca, mapa, preferências e larguras de 320 a 1280 px.
+
+O primeiro teste usa uma sessão temporária e verifica o treino em tela de 360 px, revisão de erro, contagem de acertos, persistência e recarga sem rede.
 
 O segundo teste simula dados da versão 2, valida o ajuste de nível e o treino personalizado, verifica os controles do soroban e confere 300 exercícios de ábaco.
 

@@ -43,8 +43,8 @@ function miniPage(mode) {
 function endlessPage() {
   area(
     "Modo infinito",
-    `<section class="panel"><h2>Qual é o foco de hoje?</h2><p>Escolha uma habilidade ou alterne entre as cinco. Cada resposta é salva na hora. Toque em Encerrar para ver o resumo.</p>
- <div class="options">${["Todas as habilidades", ...names].map((n, i) => `<button onclick="beginEndless(${i - 1})"><div>${n}<small>${i ? levels[difficulty(i - 1)] : "Uma questão de cada vez"}</small></div>→</button>`).join("")}</div></section>`,
+    `<section class="panel infinite"><p>Escolha um treino. Cada resposta fica salva. Toque em Encerrar para ver o resumo.</p>
+ <div class="options">${["Todas as habilidades", ...names].map((n, i) => `<button onclick="beginEndless(${i - 1})">${i ? icon(i - 1) : mark("infinity")}<div>${n}<small>${i ? levels[difficulty(i - 1)] : "Uma questão de cada vez"}</small></div>→</button>`).join("")}</div></section>`,
   );
 }
 function beginEndless(skill) {
@@ -100,7 +100,33 @@ function market(j, l) {
     `O leite custa ${n} × ${p} = R$ ${n * p}.`,
     `Com o café, são R$ ${total}.`,
   ];
-  const make = (text, a, why) => practical(l, text, a, why, "Mercado");
+  const make = (text, a, why) => ({
+    ...practical(l, text, a, why, "Mercado"),
+    receipt: [
+      [
+        [n + " × Leite", "R$ " + p + " cada"],
+        ["Café", "R$ " + b],
+      ],
+      [
+        [n + " × Leite", "R$ " + p + " cada"],
+        ["Café", "R$ " + b],
+        ["Pagamento", "R$ " + cash],
+      ],
+      [
+        [n + " × Sabonete", "R$ " + p + " cada"],
+        ["Pacote com " + n, "R$ " + n * (p - 1)],
+      ],
+      [
+        ["Bandeja", 2 * n + " frutas"],
+        ["Preço", "R$ " + p * n * 2],
+      ],
+      [
+        ["Carrinho", "R$ " + total],
+        ["Cupom", "− R$ " + p],
+        ["Entrega", "+ R$ " + b],
+      ],
+    ][j % 5],
+  });
   switch (j % 5) {
     case 0:
       return make(`${cart} Qual é o total em reais?`, total, steps);

@@ -47,14 +47,50 @@ function due() {
 }
 function practiceMenu() {
   const count = db.path?.length || 0;
-  return `<div class="launch">
- <button class="route" onclick="trail()"><span class="tag">Trilha de 90 dias</span><strong>${count === 90 ? "Concluída" : "Dia " + (count + 1) + " · " + stages[Math.floor(count / 10)]}</strong><div class="bar"><div style="width:${(100 * count) / 90}%"></div></div></button>
- <button class="ghost" onclick="hub()">Explorar<br>treinos →</button></div>
- ${due().length ? `<button class="due" onclick="reviewPage()">Revisão de hoje · ${due().length} questões →</button>` : ""}`;
+  return `<button class="route" onclick="trail()"><span class="tag">Trilha de 90 dias</span><strong>${count === 90 ? "Concluída" : "Dia " + (count + 1) + " · " + stages[Math.floor(count / 10)]}　→</strong><div class="bar"><div style="width:${(100 * count) / 90}%"></div></div></button>`;
+}
+// Remember where the user entered a detail screen, including any catalog filter.
+let originPage = "home",
+  savedCatalog = null;
+function reopenCatalog() {
+  const saved = savedCatalog;
+  hub();
+  if (saved) {
+    $("find").value = saved.text;
+    filterModes(saved.group);
+    window.scrollTo(0, saved.scroll);
+  }
 }
 function area(title, body, back = "hub") {
+  if ($("catalog")) {
+    savedCatalog = {
+      text: $("find").value,
+      group: [...document.querySelectorAll(".filters button")].findIndex(
+        (b) => b.getAttribute("aria-pressed") === "true",
+      ),
+      scroll: window.scrollY,
+    };
+    originPage = "reopenCatalog";
+  } else if (main.querySelector(".hero")) originPage = "home";
+  else if (main.querySelector(".reportTitle")) originPage = "progress";
+  if (title === "Explorar treinos") back = "home";
+  else if (["hub", "home", "progress"].includes(back)) back = originPage;
+
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.2</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.3</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    title === "Aparência"
+      ? "visual"
+      : [
+            "Níveis e patentes",
+            "Mapa de domínio",
+            "Conquistas",
+            "Evolução mensal",
+            "Velocidade por operação",
+            "Recordes pessoais",
+            "Calendário de atividade",
+          ].includes(title)
+        ? "prog"
+        : "treinos",
   );
 }
 function hub() {
@@ -81,12 +117,10 @@ function hub() {
     ],
     ...additions,
     ...mobileModes,
+    ["Aparência", "Cor, tamanho dos números e ilustrações", "visualPage()"],
+    ["Mapa de domínio", "Precisão nas cinco habilidades", "masteryPage()"],
   ];
-  area(
-    "Explorar treinos",
-    `<div class="choices"><button class="ghost" onclick="document.getElementById('latest').scrollIntoView()">Novidades 21–29 ↓</button><button class="ghost" onclick="document.getElementById('more').scrollIntoView()">Novidades 11–19 ↓</button><button class="ghost" onclick="teacherPage()">Professor virtual</button></div><div class="options">${items.map(([label, desc, handler], i) => `<button ${i === 10 ? 'id="more"' : i === 19 ? 'id="latest"' : ""} onclick="${handler}"><span style="color:${colors[i % 5]}">${String(i + (i >= 19 ? 2 : 1)).padStart(2, "0")}</span><div>${label}<small>${desc}</small></div>›</button>`).join("")}</div><p>O foco oculta o cabeçalho e o tempo das perguntas durante os exercícios. O limite de tempo continua visível nos desafios.</p>`,
-    "home",
-  );
+  area("Explorar treinos", catalog(items), "home");
 }
 function special(mode, qs, extra = {}) {
   session = {

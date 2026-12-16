@@ -59,9 +59,13 @@ function page(html, tab) {
   finishClock();
   document.body.classList.remove("quiet");
   main.innerHTML = html;
-  for (let id of ["inicio", "prog"])
+  document.body.classList.toggle("playing", !!$("exercise"));
+  for (const id of ["inicio", "treinos", "prog", "visual"]) {
     $(id).classList.toggle("active", id === tab);
-  document.querySelector(".xp").textContent = "★ " + totals()[0] * 10 + " XP";
+    if (id === tab) $(id).setAttribute("aria-current", "page");
+    else $(id).removeAttribute("aria-current");
+  }
+  updateRank();
   window.scrollTo(0, 0);
 }
 function stats() {
@@ -103,7 +107,7 @@ function home() {
   finishClock();
   let n = db.days[day()]?.daily || 0;
   page(
-    `<div class="dashboard"><div class="hero">${$("runner").innerHTML}<div class="tag">✦ &nbsp; ${n === 10 ? "Meta concluída" : n ? n + " de 10 concluídos" : "Seu desafio de hoje"}</div><h1>Treino diário</h1><p>10 exercícios para treinar 5 habilidades.</p><button class="cta" onclick="start(-1)">${n === 10 ? "Treinar mais" : n ? "Continuar" : "Começar treino"} <span>→</span></button></div>${dailyPanel(n)}</div>${practiceMenu()}${planLink()}${timeGoal()}${stats()}${personalTip()}<div class="section line"><h2>Treino livre</h2>${level()}</div><div class="grid">${names.map((x, i) => `<button class="card" style="--accent:${colors[i]}" onclick="start(${i})"><span class="arrow">→</span>${icon(i)}<strong>${x}</strong><small>${labels[i]}</small><span class="badge">${levels[difficulty(i)]}</span></button>`).join("")}</div><div class="footrow"><button class="ghost studio" onclick="studio()">Soroban livre · Abrir ábaco →</button><small>${db.auto ? "O nível se ajusta a cada 5 respostas por habilidade." : "O nível fixo vale para todos os treinos."}</small></div>`,
+    `${dashboard(n)}${stats()}${personalTip()}<div class="section line"><h2>Treino livre</h2>${level()}</div><div class="grid">${names.map((x, i) => `<button class="card" style="--accent:${colors[i]}" onclick="start(${i})"><span class="arrow">→</span>${icon(i)}<strong>${x}</strong><small>${labels[i]}</small><span class="badge">${levels[difficulty(i)]}</span></button>`).join("")}</div><div class="footrow"><button class="ghost studio" onclick="studio()">Soroban livre · Abrir ábaco →</button><small>${db.auto ? "O nível se ajusta a cada 5 respostas por habilidade." : "O nível fixo vale para todos os treinos."}</small></div>`,
     "inicio",
   );
 }
@@ -131,7 +135,7 @@ function weekly() {
 function progress() {
   finishClock();
   page(
-    `<div class="wrap"><h1>Seu progresso</h1><div class="choices"><button class="ghost" onclick="speedPage()">Velocidade</button><button class="ghost" onclick="rankPage()">Patente</button><button class="ghost" onclick="records()">Recordes</button><button class="ghost" onclick="monthPage()">Evolução mensal</button><button class="ghost" onclick="backupPage()">Backup</button></div>${timeReport()}${stats()}${weekly()}<div class="panel"><h2>Acertos por habilidade</h2><p>Em modo adaptativo, 4 ou 5 acertos em 5 respostas sobem um nível. Com até 2 acertos, o nível diminui. Revisões ficam fora do ajuste.</p>${names
+    `<div class="wrap"><h1 class="reportTitle">${mark("graph")} Estatísticas</h1>${progressLinks()}${timeReport()}${stats()}${weekly()}<div class="panel"><h2>Acertos por habilidade</h2><p>Em modo adaptativo, 4 ou 5 acertos em 5 respostas sobem um nível. Com até 2 acertos, o nível diminui. Revisões ficam fora do ajuste.</p>${names
       .map((x, i) => {
         let [a, b] = db.stats[i];
         return `<div class="entry"><div class="line"><b>${x} · ${levels[difficulty(i)]}</b><small>${a} de ${b} acertos</small></div><div class="bar"><div style="background:${colors[i]};width:${b ? (a / b) * 100 : 0}%"></div></div></div>`;
@@ -153,14 +157,14 @@ function show() {
   s.lock = false;
 
   if (i === 1) resetBoard(q.rods || 4);
-  page(`<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><b>${specials[s.mode] || (s.mode === -3 ? "Meu treino" : s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre")}</b><small>${s.mode === -14 ? "Nº " + (s.count + 1) : s.limit ? s.score + " pts" : s.pos + s.offset + 1 + " / " + (s.qs.length + s.offset)}</small></div><div class="bar"><div style="width:${s.limit ? (100 * s.activeMs) / s.limit : (100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div>${s.mode === -14 ? '<button class="ghost stop" onclick="endEndless()">Encerrar e ver resumo</button>' : ""}${clockBar()}<div class="panel center" id="exercise"><span class="tag" style="color:${colors[i]}">${names[q.i]} ${q.level != null ? "· " + levels[q.level] : ""} ${q.topic ? "• " + q.topic : ""}</span>
+  page(`<div class="wrap"><div class="line">${s.mode === -14 ? '<button class="ghost" onclick="endEndless()">Encerrar</button>' : '<button class="ghost" onclick="home()">← Início</button>'}<b>${specials[s.mode] || (s.mode === -3 ? "Meu treino" : s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre")}</b><small>${s.mode === -14 ? "Nº " + (s.count + 1) : s.limit ? s.score + " pts" : s.pos + s.offset + 1 + " / " + (s.qs.length + s.offset)}</small></div>${s.mode === -14 ? `<div class="liveScore" id="liveScore">${s.score} acertos em ${s.count} · +${10 * s.score} XP</div>` : `<div class="bar"><div style="width:${s.limit ? (100 * s.activeMs) / s.limit : (100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div>`}${clockBar()}<div class="panel center" id="exercise"><span class="tag" style="color:${colors[i]}">${names[q.i]} ${q.level != null ? "· " + levels[q.level] : ""} ${q.topic ? "• " + q.topic : ""}</span>
 <h2 class="${q.text.length < 28 ? "task" : ""}" id="prompt">${q.voice ? "Cálculo por áudio" : q.size ? "Memorize o padrão" : q.flash ? "Some os números" : q.frames ? "Some as imagens" : i === 2 ? "Memorize os dígitos" : q.text}</h2>
 ${q.search ? searchBoard(q) : ""}
 ${q.voice ? '<p id="voiceStatus"></p>' + voiceButtons() : ""}
 ${q.size ? '<div id="memory"><p>Observe por ' + (q.duration / 1000).toLocaleString("pt-BR") + ' segundos.</p><button class="cta" onclick="reveal()">Mostrar padrão</button></div>' : i === 2 ? '<div id="memory"><p>A sequência ficará visível por ' + (q.duration / 1000).toLocaleString("pt-BR") + ' segundos.</p><button class="cta" onclick="reveal()">Mostrar sequência</button></div>' : ""}
 <form id="answer" ${i === 2 ? "hidden" : ""} onsubmit="check();return false">
-${q.size ? spatialAnswer(q) : i === 1 ? boardMarkup() : '<input required id="num" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]+" placeholder="Sua resposta" aria-label="Sua resposta"><br>'}
-${q.tip ? "<details><summary>Ver explicação</summary>" + q.tip + "</details>" : ""}<button class="cta" ${q.size ? "disabled" : ""}>Conferir →</button></form><div id="feedback" aria-live="polite"></div></div></div>`);
+${q.search ? countPicker() : q.size ? spatialAnswer(q) : i === 1 ? boardMarkup() : '<input required id="num" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]+" placeholder="Sua resposta" aria-label="Sua resposta"><br>'}
+${q.tip ? "<details><summary>Ver explicação</summary>" + q.tip + "</details>" : ""}<button class="cta" ${q.size || q.search ? "disabled" : ""}>Conferir →</button></form><div id="feedback" aria-live="polite"></div></div></div>`);
   document.body.classList.toggle("quiet", !!db.focus);
   if (s.limit) {
     $("clockbar").classList.add("sprint");
@@ -182,6 +186,7 @@ ${q.tip ? "<details><summary>Ver explicação</summary>" + q.tip + "</details>" 
       `<p>Meta anterior · ${mark.hits}/5 em ${(mark.ms / 1000).toFixed(1)} s</p>`,
     );
   }
+  clarifyTask(q);
   if (i === 1) board();
   if (i !== 2) beginClock(i, s);
   if (q.voice) playCurrent();
@@ -198,6 +203,7 @@ function check() {
   if (s.lock || !clock || clock.paused) return;
   tick();
   if (s.ended || clock.paused || clock.memoryMs) return;
+  if (s.qs[s.pos].search && !$("num").value) return;
   if (s.qs[s.pos].size && $("num").value.length !== s.qs[s.pos].ans.length)
     return;
   s.lock = true;
@@ -258,14 +264,29 @@ function check() {
     return show();
   }
   $("answer").hidden = true;
+  if (s.mode === -14)
+    $("liveScore").textContent =
+      `${s.score} acertos em ${s.count} · +${10 * s.score} XP`;
+  if (q.search)
+    document
+      .querySelectorAll(".search span")
+      .forEach((el) =>
+        el.classList.toggle(
+          "match",
+          el.textContent === q.text.match(/\d+/)?.[0],
+        ),
+      );
   if (q.voice) {
     $("voiceStatus").textContent = q.text;
     $("voiceStatus").nextElementSibling.remove();
   }
-  document.querySelector(".xp").textContent = "★ " + totals()[0] * 10 + " XP";
+  updateRank();
   $("feedback").innerHTML =
-    `<div class="note"><b style="color:${ok ? "var(--l)" : "#ffba8c"}">${ok ? "Acertou! +10 XP" : q.size ? "Revise as posições." : "Sua resposta foi " + v + ". Tente de novo na revisão."}</b><div class="resultLine">${q.size ? spatialResult(q, v) : "Resposta correta <b>" + q.ans + "</b>"} · ${seconds.toFixed(1).replace(".", ",")} s</div>${q.why}${!ok ? "<details><summary>Professor · ver passo a passo</summary>" + lessonHelp(q) + "</details>" : ""}${change}</div><button id="next" class="cta" onclick="advance()">${s.mode !== -14 && s.pos + 1 === s.qs.length ? "Ver resultado" : "Próximo"} →</button>`;
-  $("next").focus();
+    `<div class="note"><b style="color:${ok ? "var(--l)" : "#ffba8c"}">${ok ? "Acertou! +10 XP" : q.size ? "Revise as posições." : "Sua resposta foi " + v + ". Tente de novo na revisão."}</b><div class="resultLine">${q.size ? spatialResult(q, v) : "Resposta correta <b>" + (q.topic === "Mercado" ? "R$ " : "") + q.ans + "</b>"} · ${seconds.toFixed(1).replace(".", ",")} s</div>${q.why}${!ok ? "<details><summary>Professor · ver passo a passo</summary>" + lessonHelp(q) + "</details>" : ""}${change}</div><button id="next" class="cta" onclick="advance()">${s.mode !== -14 && s.pos + 1 === s.qs.length ? "Ver resultado" : "Próximo"} →</button>`;
+  if (q.search) {
+    $("next").focus({ preventScroll: true });
+    $("next").scrollIntoView({ block: "nearest" });
+  } else $("next").focus();
 }
 function advance() {
   let s = session;
@@ -283,6 +304,8 @@ if (navigator.userAgent.includes("SomaAndroid/")) {
   document.body.classList.add("android");
   $("updates").hidden = false;
 }
+setupDock();
+applyVisual();
 home();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {

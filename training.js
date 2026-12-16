@@ -29,11 +29,9 @@ function priorities() {
 }
 function dailyPanel(n) {
   const focus = priorities()[0];
-  return `<aside><div class="line"><span class="tag">Meta diária</span><b>${n}/10</b></div>
- <div class="segments">${Array.from({ length: 10 }, (_, i) => `<span class="${i < n ? "done" : ""}"></span>`).join("")}</div>
- <small>${db.errors.length ? "Para revisar" : db.stats[focus][1] ? "Menor precisão" : "Explore uma habilidade"}</small>
- <button class="focus" onclick="start(${db.errors.length ? -2 : focus})">${db.errors.length ? "Revisar erros (" + db.errors.length + ")" : names[focus]} →</button>
- <button class="ghost" onclick="builder()">＋ &nbsp; Montar meu treino</button></aside>`;
+  return `<aside><button class="line fixedPlan" onclick="start(-1)"><span>Treino fixo<small>2 questões por habilidade</small></span><b>${n}/10</b> ›</button>
+ <div class="line extras"><button class="focus" onclick="start(${db.errors.length ? -2 : focus})">${db.errors.length ? "Revisar erros (" + db.errors.length + ")" : "Praticar " + names[focus]}</button>
+ <button class="ghost" onclick="builder()">＋ Montar treino</button></div></aside>`;
 }
 function builder() {
   const plan = db.plan || {

@@ -33,14 +33,12 @@ function speedPage(l = difficulty(0)) {
 }
 const ranks = ["Iniciante", "Aprendiz", "Praticante", "Especialista", "Mestre"];
 function rankPage() {
-  const xp = totals()[0] * 10,
-    lvl = Math.floor(xp / 100) + 1,
-    r = Math.min(4, Math.floor((lvl - 1) / 5));
+  const { xp, lvl, r } = rankInfo();
   area(
     "Níveis e patentes",
-    `<section class="panel"><span class="tag change">★ ${xp} XP · Nível ${lvl}</span><h2 class="bigscore">${ranks[r]}</h2>
- <div class="bar"><div style="width:${xp % 100}%"></div></div><p>Faltam ${100 - (xp % 100)} XP para o nível ${lvl + 1}.</p>
- ${ranks.map((name, i) => `<div class="line skilltime"><b style="color:${colors[i]}">${i <= r ? "✓ " : ""}${name}</b><small>Nv. ${i * 5 + 1} · ${500 * i} XP</small></div>`).join("")}
+    `<section class="panel ranks"><div class="rankhead"><div class="crest">${mark("crown")}</div><div><span class="tag change">★ ${xp} XP · Nível ${lvl}</span><h2 class="bigscore">${ranks[r]}</h2></div></div>
+ <div class="bar"><div style="width:${xp % 100}%"></div></div><p>Mais ${10 - (xp % 100) / 10} ${xp % 100 === 90 ? "acerto" : "acertos"} para o nível ${lvl + 1}.</p>
+ ${ranks.map((name, i) => `<div class="line skilltime ${i === r ? "currentRank" : ""}"><b style="color:${colors[i]}">${i <= r ? "✓ " : ""}${name}</b><small>Nv. ${i * 5 + 1} · ${500 * i} XP</small></div>`).join("")}
  <p>Cada acerto vale 10 XP, inclusive os anteriores. Sua patente indica prática acumulada. A dificuldade continua a depender da precisão por habilidade.</p>
  <button class="cta" onclick="adaptivePage()">Ver plano de hoje →</button></section>`,
   );
@@ -73,10 +71,6 @@ function todayPlan() {
       ];
   return { date: day(), list, done: 0, hits: 0 };
 }
-function planLink() {
-  const plan = todayPlan();
-  return `<button class="todayPlan" onclick="adaptivePage()"><span>Plano adaptativo <small>${plan.done === 10 ? "Concluído" : !totals()[1] ? "Primeira avaliação" : "Foco em " + names[plan.list[0]]}</small></span><b>${plan.done}/10　›</b></button>`;
-}
 function adaptivePage() {
   const p = todayPlan(),
     first = p.list[0];
@@ -85,10 +79,10 @@ function adaptivePage() {
     `<section class="panel"><div class="line"><span class="tag change">Hoje · ${p.done}/10</span><b>${p.hits} acertos</b></div>
  <div class="bar"><div style="width:${10 * p.done}%"></div></div>
  <h2>${p.done === 10 ? "Plano concluído!" : p.list[0] === p.list[3] ? "Foco em " + names[first] : "Conheça as cinco habilidades"}</h2>
- <p>${p.list[0] === p.list[3] ? "Mais questões nas áreas com maior proporção de erros ou pouca prática. Usamos até 10 respostas recentes por habilidade e o histórico quando faltam dados." : "Duas questões por habilidade para formar sua primeira referência."}</p>
+ ${p.done < 10 ? `<p>Próxima questão · ${names[p.list[p.done]]}</p><button class="cta" onclick="startAdaptive()">${p.done ? "Continuar" : "Começar"} plano →</button>` : '<button class="cta" onclick="progress()">Ver progresso →</button>'}
+ <p>${p.list[0] === p.list[3] ? "O plano reserva mais questões para as habilidades com mais erros recentes ou pouca prática." : "Duas questões por habilidade para conhecer seu nível."}</p>
  ${[...new Set(p.list)].map((i) => `<div class="line skilltime"><span><em style="background:${colors[i]}"></em>${names[i]}</span><b>${p.list.slice(0, p.done).filter((k) => k === i).length}/${p.list.filter((k) => k === i).length}</b></div>`).join("")}
- <p>O plano é separado do treino diário fixo. A seleção fica salva ao começar e muda no dia seguinte.</p>
- ${p.done < 10 ? `<button class="cta" onclick="startAdaptive()">${p.done ? "Continuar" : "Começar"} plano →</button>` : '<button class="cta" onclick="progress()">Ver progresso →</button>'}</section>`,
+ <p>O plano fica salvo até o fim do dia. Amanhã, as questões serão redistribuídas com base no seu desempenho.</p></section>`,
     "home",
   );
 }
