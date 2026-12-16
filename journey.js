@@ -78,7 +78,7 @@ function area(title, body, back = "hub") {
   else if (["hub", "home", "progress"].includes(back)) back = originPage;
 
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.4</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.5</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
     title === "Aparência"
       ? "treinos"
       : [
@@ -119,7 +119,13 @@ function hub() {
     ...additions,
     ...mobileModes,
     ["Aparência", "Cor, tamanho dos números e ilustrações", "visualPage()"],
-    ["Mapa de domínio", "Precisão nas cinco habilidades", "masteryPage()"],
+    ["Mapa de domínio", "Precisão nas cinco habilidades", "masteryPage()", 38],
+    [
+      "Atalhos avançados",
+      "Linhas japonesas, Trachtenberg e quadrados",
+      "studyLesson(8)",
+      40,
+    ],
   ];
   area("Explorar treinos", catalog(items), "home");
 }

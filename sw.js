@@ -1,9 +1,10 @@
 const prefix = "soma-" + self.registration.scope + "-";
-const version = prefix + "v4.4.1";
+const version = prefix + "v4.5.0";
 const files = [
   "./",
   "index.html",
   "app.js",
+  "advanced.js",
   "study.js",
   "visual.js",
   "voice.js",

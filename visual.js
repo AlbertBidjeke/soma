@@ -139,8 +139,8 @@ function catalog(items) {
  <div class="filters">${categories.map((name, i) => `<button aria-pressed="${i === 0}" onclick="filterModes(${i})">${name}</button>`).join("")}</div>
  <p id="found" role="status">${items.length} resultados</p>
  <div id="catalog" class="options">${items
-   .map(([label, desc, handler], i) => {
-     const n = i === 29 ? 38 : i + (i >= 19 ? 2 : 1),
+   .map(([label, desc, handler, number], i) => {
+     const n = number ?? i + (i >= 19 ? 2 : 1),
        group = [5, 8, 9, 19, 30].includes(n)
          ? 3
          : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38].includes(n)
@@ -208,6 +208,7 @@ const accessory = {
   25: "crown",
   30: "palette",
   38: "map",
+  40: "book",
 };
 function tilesMenu(items, cls) {
   return `<div class="${cls}">${items.map(([key, label, target], i) => `<button onclick="${target}()" style="--tint:${["#ffcb78", "#74e6ce", "#bcacff", "#95d7ff", "#fda9b6"][i % 5]}">${mark(key)}${label}</button>`).join("")}</div>`;

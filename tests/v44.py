@@ -10,6 +10,26 @@ from playwright.sync_api import sync_playwright
 
 def solution(text):
     values = list(map(int, re.findall(r"\d+", text)))
+    if text.endswith("²"):
+        return values[0] ** 2
+    if text.startswith("Saltos iguais"):
+        a, b, c = values
+        assert b-a == c-b
+        return c+b-a
+    if text.startswith("Dois saltos"):
+        a, b, c, d, e = values
+        assert b-a == d-c and c-b == e-d
+        return e+b-a
+    if text.startswith("Os saltos aumentam"):
+        a, b, c, d = values
+        assert d-2*c+b == c-2*b+a
+        return d + (d-c) + (d-2*c+b)
+    if text.startswith("(?"):
+        a, b, c = values
+        return c/b-a
+    if text.endswith("+ ?"):
+        a, b, c = values
+        return a+b-c
     if text.startswith("Represente"):
         return values[0]
     if "/" in text:
@@ -41,9 +61,9 @@ with sync_playwright() as pw:
     page.tap("#estudar")
     assert page.locator("#dock button").count() == 4
     assert page.locator("#visual").count() == 0
-    assert page.locator(".subjects button").count() == 7
-    page.tap(".subjects button:nth-child(5)")
-    page.tap(".filters button:last-child")
+    assert page.locator(".subjects button").count() == 9
+    page.tap(".subjects [data-topic=\"4\"]")
+    page.tap(".techniques button:nth-child(2)")
     for frame in [27, 37, 35]:
         assert js("Number(digits.join(''))") == frame
         page.tap(".revealStep")
@@ -69,10 +89,18 @@ with sync_playwright() as pw:
             examples = js(f"""Array.from({{length:301}},(_,k)=>teachingExample({i},{j},k%3,k===0))""")
             for example in examples:
                 assert solution(example["text"]) == int(example["ans"])
-                assert len(example["steps"]) == 3
+                assert 3 <= len(example["steps"]) <= 5
+                if "partial" in example:
+                    assert example["partial"][-1] == example["ans"]
+                    assert all(example["ans"].endswith(v) for v in example["partial"])
+                if example.get("frames"):
+                    assert int(example["ans"]) == example["frames"][-1]
+                if "lines" in example:
+                    a, b, c, d = example["lines"]
+                    assert (a*10+b)*(c*10+d) == int(example["ans"])
             js(f"practiceTechnique({i},{j},0)")
             complete()
-    assert js("Object.keys(validBackup(backupText()).studied).length===16")
+    assert js("Object.keys(validBackup(backupText()).studied).length===40")
     assert js("db.studied['2-2'].due===day(-1)")
     for interval in [3, 7]:
         js("db.studied['2-2'].due=day();studyPage()")
@@ -94,4 +122,4 @@ with sync_playwright() as pw:
     complete()
     assert js("session.qs.every(q=>q.topic==='Prática mista')")
     assert not errors, errors
-    print("16 study techniques · 4,816 examples verified · offline drills and 1/3/7-day reviews OK")
+    print("40 study techniques · 12,040 examples verified · offline drills and 1/3/7-day reviews OK")

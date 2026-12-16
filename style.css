@@ -2360,3 +2360,110 @@ select,
     font-size: 11px;
   }
 }
+.library .subjects {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.subjects button[data-topic="8"] {
+  grid-column: 1/-1;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--l) 13%, var(--p)),
+    var(--p)
+  );
+  border-color: color-mix(in srgb, var(--l) 35%, var(--p));
+  --tint: var(--l) !important;
+}
+#studyResults button small {
+  display: block;
+  margin-top: 4px;
+}
+.library .due {
+  margin-bottom: 12px;
+}
+.techniques {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.techniques button:nth-child(odd):last-child {
+  grid-column: 1/-1;
+}
+#walk .lines {
+  display: block;
+  max-width: 285px;
+  width: 100%;
+  margin: 0 auto 8px;
+}
+#walk .longExample,
+.large #walk .longExample {
+  font-size: 21px;
+  line-height: 1.35;
+}
+#walk .stepText {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 560px) {
+  .subjects {
+    gap: 8px;
+  }
+  .subjects button:not([data-topic="8"]) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 7px;
+    padding: 11px;
+    align-items: center;
+    font-size: 0;
+  }
+  .subjects button:not([data-topic="8"]) > div {
+    grid-column: 1/-1;
+    grid-row: 2;
+    font-size: 15px;
+    align-self: start;
+  }
+  .subjects button:not([data-topic="8"]) .subjectCount {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .subjects .mathGlyph {
+    font-size: 24px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .subjects .mathGlyph svg {
+    width: 29px;
+  }
+  .subjects small {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .library > p {
+    font-size: 14px;
+  }
+  .lesson .filters button {
+    padding: 7px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 355px) {
+  .subjects button:not([data-topic="8"]) > div {
+    font-size: 14px;
+  }
+}
+.moreExample {
+  min-height: 44px;
+  color: var(--l);
+  font-size: 14px;
+  margin-top: 8px;
+}
+.partial strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  color: var(--l);
+  letter-spacing: 3px;
+}
+#walk {
+  scroll-margin: 8px 0 76px;
+}

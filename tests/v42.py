@@ -33,7 +33,7 @@ with sync_playwright() as p:
             js("advance()")
     page.context.set_offline(True)
     js("hub()")
-    assert page.locator(".options button").count()==30
+    assert page.locator(".options button").count()==31
     for num in range(21,30):
         js("hub()")
         button=page.locator(".options button").nth(num-2)

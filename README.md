@@ -1,4 +1,4 @@
-# Soma 4.4
+# Soma 4.5
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -15,7 +15,7 @@ O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo con
 - **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.
 - **Treinos** permite buscar por número ou nome, inclusive sem acentos. Use os filtros Prática, Evolução e Ajustes.
 - **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
-- **Estudar** reúne 16 técnicas de cálculo mental, com exemplos resolvidos e séries de cinco exercícios.
+- **Estudar** reúne 40 técnicas de cálculo mental, com exemplos resolvidos e séries de cinco exercícios.
 - **Treinos → Ajustes → Aparência (30)** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
 - **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
 
@@ -23,7 +23,23 @@ O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista d
 
 ## Estudar cálculo mental rápido
 
-Abra um assunto e escolha uma técnica. Experimente resolver a conta antes de avançar pelos três passos. No ábaco, observe as colunas de dezenas e unidades e toque nas peças. Na prática, responda sem consultar o exemplo. O relógio registra o tempo sem impor limite.
+Procure por assunto ou técnica em **Estudar**. Toque em **Outro exemplo** para trocar os números e ver a mesma estratégia no nível selecionado. Experimente calcular antes de avançar pelos passos.
+
+| Assunto | Novas técnicas |
+| --- | --- |
+| Soma | Completar dezena e quase o dobro |
+| Subtração | Manter a distância e subtrair de potências de 10 |
+| Multiplicação | Multiplicar por 99 e usar dobro e metade |
+| Divisão | Dividir por 8 e por 25 |
+| Ábaco | Somar 4 e tirar 9 com complementos |
+| Frações | Três quartos e frações a uma parte do todo |
+| Porcentagem | Calcular 15% e trocar a ordem dos valores |
+| Lógica | Saltos iguais, alternância, saltos crescentes, conta inversa e equilíbrio |
+| Atalhos avançados (40) | Multiplicação por linhas, regras de Trachtenberg para 11 e 12, quadrados de números terminados em 5 e próximos de 100 |
+
+A multiplicação por linhas, também conhecida como multiplicação japonesa, ilustra o valor posicional. Para (10a + b) × (10c + d), os cruzamentos representam 100ac + 10(ad + bc) + bd. No método de Trachtenberg, a conta começa nas unidades e a parte já escrita aparece a cada passo. Para conferir mentalmente um quadrado próximo de 100, use (100 + d)² = 100(100 + 2d) + d².
+
+No ábaco, observe as colunas de dezenas e unidades e toque nas peças. Na prática, responda sem consultar o exemplo. O relógio registra o tempo sem impor limite.
 
 O app guarda a última série por técnica e compara o tempo dos acertos quando o nível coincide. Um acerto rápido não compensa uma queda na precisão. Séries concluídas contam para o indicador de técnicas praticadas. Depois de duas técnicas, **Misturar técnicas** alterna o que você já praticou. Antes disso, oferece uma seleção inicial.
 
@@ -105,6 +121,7 @@ O histórico fica no localStorage do navegador, na chave somaV1. A troca de ende
 ## Desenvolvimento
 
 - index.html e style.css definem a estrutura e a apresentação.
+- advanced.js amplia os assuntos existentes e inclui lógica, atalhos e diagramas. As posições de assuntos e técnicas identificam as revisões nos backups. Acrescente novas opções ao fim das listas para manter a compatibilidade.
 - study.js reúne as técnicas, exemplos, exercícios e revisões de cálculo rápido.
 - visual.js define ícones, preferências, navegação, mapa de domínio e controles de resposta.
 - questions.js gera exercícios e explicações por nível.
@@ -128,6 +145,7 @@ python tests/v41.py
 python tests/v42.py
 python tests/v43.py
 python tests/v44.py
+python tests/v45.py
 python tests/listening.py
 ```
 

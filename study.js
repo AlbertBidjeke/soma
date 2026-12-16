@@ -135,6 +135,8 @@ function teachingExample(id, part, level = 0, sample = false) {
     steps,
     frames,
   });
+  const extra = topics[id][4][part][2];
+  if (extra) return extra({ pick, level, make });
   switch (id) {
     case 0: {
       if (part) {
@@ -271,7 +273,8 @@ function studyQuestion(owner) {
   const mixed = owner.mixed,
     s = mixed ? owner.qs[owner.pos] : owner,
     t = topics[s.lesson];
-  const displayed = teachingExample(s.lesson, s.part, 0, true).text;
+  const displayed =
+    owner.displayed || teachingExample(s.lesson, s.part, 0, true).text;
   let example;
   for (let j = 0; j < 40; j++) {
     example = teachingExample(s.lesson, s.part, s.level);
@@ -287,7 +290,7 @@ function studyQuestion(owner) {
     ans: example.ans,
     level: s.level,
     steps: example.steps,
-    why: example.steps.join(" "),
+    why: example.steps.map((x) => (/[.!?]$/.test(x) ? x : x + ".")).join(" "),
     topic: mixed ? "Prática mista" : t[4][s.part][0],
     ...(t[3] === 1 ? { rods: 4 } : {}),
   };
@@ -314,15 +317,18 @@ function studyPage() {
     `<div class="wrap library"><div class="line"><h1>Estudar</h1><span class="tag change">${used.length}/${topics.reduce((n, t) => n + t[4].length, 0)} técnicas</span></div>
  <p>Aprenda um atalho, resolva de cabeça e depois tente ganhar velocidade.</p>
  ${next ? `<button class="due" onclick="studyLesson(${next.id},${next.part})">${dueNow.length} para revisar · ${topics[next.id][4][next.part][0]} →</button>` : ""}
- <div class="subjects">${topics
-   .map(([title, symbol, desc, i, parts], id) => {
+ <label class="finder">${mark("search")}<input type="search" placeholder="Buscar técnica ou assunto" aria-label="Buscar técnica ou assunto" oninput="findTechnique(this.value)" id="studyFind" autocomplete="off"></label>
+ <div id="studyResults" class="options" hidden></div>
+ <div id="libraryList"><div class="subjects">${[8, 0, 1, 2, 3, 4, 7, 5, 6]
+   .map((id) => {
+     const [title, symbol, desc, , parts] = topics[id];
      const done = used.filter((x) => x.id === id).length;
      const first = parts.findIndex((_, j) => !db.studied?.[studyKey(id, j)]);
-     return `<button style="--tint:${colors[[0, 1, 2, 3, 1, 4, 2][id]]}" onclick="studyLesson(${id},${Math.max(0, first)})"><span class="mathGlyph">${symbol || icon(1)}</span><div><b>${title}</b><small>${desc}</small></div><span class="subjectCount">${done === parts.length ? "✓" : done + "/" + parts.length}</span>›</button>`;
+     return `<button data-topic="${id}" style="--tint:${colors[[0, 1, 2, 3, 1, 4, 2, 3, 4][id]]}" onclick="studyLesson(${id},${Math.max(0, first)})"><span class="mathGlyph">${symbol || icon(1)}</span><div><b>${title}</b><small>${desc}</small></div><span class="subjectCount">${done === parts.length ? "✓" : done + "/" + parts.length}</span>›</button>`;
    })
    .join("")}</div>
  <button class="mix" onclick="mixStudy()">${mark("target")}<div>Misturar técnicas<small>5 exercícios · escolha o atalho</small></div>→</button>
- <details><summary>Como estudar para ganhar rapidez?</summary>
+ </div><details><summary>Como estudar para ganhar rapidez?</summary>
  <p>Faça uma tentativa antes de revelar os passos. Depois pratique sem consultar o exemplo. Quando acertar com consistência, compare o tempo dos acertos no mesmo nível.</p>
  <p>O Soma sugere revisões após 1, 3 e 7 dias. Os intervalos e o critério de 4 acertos em 5 são escolhas do app.</p>
  <p>Fontes de estudo</p><ul>
@@ -339,7 +345,7 @@ function studyLesson(id, part = 0) {
   page(
     `<div class="wrap lesson"><div class="line"><button class="ghost" onclick="studyPage()">← Estudar</button><span class="tag change">Cálculo rápido</span></div>
  <h1>${name}</h1>
- <div class="filters">${parts.map(([label], j) => `<button aria-pressed="${j === part}" onclick="studyLesson(${id},${j})">${label}</button>`).join("")}</div>
+ ${studyTabs(id, part)}
  <p>${tip}</p>
  <div id="walk" class="panel center"></div>
  <div class="drill"><h2>Agora é sua vez</h2><p>Resolva 5 questões sem consultar a dica. Priorize os acertos. O relógio mede seu tempo sem limitar a resposta.</p>
@@ -349,24 +355,43 @@ function studyLesson(id, part = 0) {
  </div>`,
     "estudar",
   );
-  showExample(id, part, 0);
+  showExample(id, part, 0, teachingExample(id, part, 0, true));
 }
-function showExample(id, part, step) {
-  const { text, steps, frames } = teachingExample(id, part, 0, true);
+function anotherExample(id, part) {
+  const prior = $("walk").example.text;
+  let next;
+  for (let n = 0; n < 24; n++) {
+    next = teachingExample(id, part, +$("practiceLevel").value);
+    if (next.text !== prior) break;
+  }
+  showExample(id, part, 0, next);
+  $("walk").scrollIntoView({ block: "nearest" });
+}
+function showExample(id, part, step, example = $("walk").example) {
+  $("walk").example = example;
+  const { text, steps, frames, lines, partial } = example;
   $("walk").innerHTML =
     `<div class="line"><span class="tag change">Exemplo</span><small>${step + 1} de ${steps.length}</small></div>
- <h2>${text}</h2>
+ <h2 class="${text.length > 22 ? "longExample" : ""}">${text}</h2>
+ ${lines ? lineDiagram(lines, step) : ""}
+ ${partial ? `<div class="partial"><small>Resultado da direita para a esquerda</small><strong>${step < partial.length - 1 ? "…" : ""}${partial[step]}</strong></div>` : ""}
  ${frames ? boardMarkup() : ""}
  <div class="stepText" aria-live="polite">${steps[step]}</div>
- <div class="line"><button class="ghost" ${step === 0 ? "disabled" : ""} onclick="showExample(${id},${part},${step - 1})">← Anterior</button><button class="ghost revealStep" onclick="showExample(${id},${part},${(step + 1) % steps.length})">${step === steps.length - 1 ? "Repetir" : "Próximo →"}</button></div>`;
+ <div class="line"><button class="ghost" ${step === 0 ? "disabled" : ""} onclick="showExample(${id},${part},${step - 1})">← Anterior</button><button class="ghost revealStep" onclick="showExample(${id},${part},${(step + 1) % steps.length})">${step === steps.length - 1 ? "Repetir" : "Próximo →"}</button></div><button class="moreExample" onclick="anotherExample(${id},${part})">↻ Outro exemplo</button>`;
   if (frames) {
-    resetBoard(2);
-    digits = String(frames[step]).split("").map(Number);
+    const size = String(Math.max(...frames)).length;
+    resetBoard(size);
+    digits = String(frames[step]).padStart(size, "0").split("").map(Number);
     board();
   }
 }
 function practiceTechnique(id, part, level) {
-  series(-21, topics[id][3], { lesson: id, part, level });
+  series(-21, topics[id][3], {
+    lesson: id,
+    part,
+    level,
+    displayed: $("walk")?.example?.text,
+  });
 }
 function mixStudy() {
   const known = skillsPracticed();
@@ -430,4 +455,44 @@ function studyResult(s) {
     ? ""
     : `<p>Revisão sugerida em ${db.studied[studyKey(s.lesson, s.part)].due.split("-").reverse().join("/")}.</p>`;
   return `<div class="note">${avg == null ? "" : `<b>${time(avg)} por acerto</b>`}${comparison}<p>${s.score < 4 ? "Reveja os passos e pratique sem pressa." : "Mantenha a precisão ao tentar reduzir o tempo."}</p>${review}<div class="choices"><button class="ghost" onclick="studyPage()">Estudar</button>${s.mixed ? "" : `<button class="ghost" onclick="studyLesson(${s.lesson},${s.part})">Rever técnica</button>`}</div></div>`;
+}
+function findTechnique(value) {
+  const clean = (text) =>
+    text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/×/g, "x");
+  const terms = clean(value).trim().split(/\s+/);
+  const active = !!terms[0];
+  $("libraryList").hidden = active;
+  $("studyResults").hidden = !active;
+  if (!active) return;
+  const matches = topics
+    .flatMap(([name, , , i, parts], id) =>
+      parts.map(([title, tip], part) => {
+        const aliases = [
+          "adicao",
+          "subtrair",
+          "vezes",
+          "dividir",
+          "soroban",
+          "fracao",
+          "percentual",
+          "raciocinio",
+          "40",
+        ][id];
+        const key = clean(`${name} ${aliases} ${title} ${tip}`);
+        if (!terms.every((t) => key.includes(t))) return "";
+        return `<button onclick="studyLesson(${id},${part})"><div>${title}<small>${name}</small></div>›</button>`;
+      }),
+    )
+    .filter(Boolean);
+  $("studyResults").innerHTML =
+    matches.join("") ||
+    "<p>Nenhuma técnica encontrada. Tente “dobro” ou “25”.</p>";
+}
+function studyTabs(id, part) {
+  const parts = topics[id][4];
+  return `<div class="filters techniques">${parts.map(([label], j) => `<button aria-pressed="${j === part}" onclick="studyLesson(${id},${j})">${db.studied?.[studyKey(id, j)] ? "✓ " : ""}${label}</button>`).join("")}</div>`;
 }
