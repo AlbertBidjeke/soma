@@ -1,6 +1,10 @@
-# Soma 3.0
+# Soma 3.1
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
+
+## Android
+
+Veja [instalação, atualizações assinadas e compilação](android/README.md). A sugestão pessoal considera até dez respostas recentes por habilidade fora das revisões.
 
 ## Escolha seu treino
 

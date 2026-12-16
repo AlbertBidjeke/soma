@@ -1,5 +1,5 @@
 const prefix = "soma-" + self.registration.scope + "-";
-const version = prefix + "v3.0.0";
+const version = prefix + "v3.1.0";
 const files = [
   "./",
   "index.html",

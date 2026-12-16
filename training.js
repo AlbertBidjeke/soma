@@ -94,3 +94,28 @@ function generate(i) {
       : question(i, i === 0 && plan?.op >= 0 ? plan.op : k, l);
   return { ...q, level: l };
 }
+
+// Each skill retains at most ten unassisted attempts, excluding error reviews.
+function personalTip() {
+  const tips = [
+    "Arredonde um dos números e depois compense a diferença.",
+    "Pratique os complementos de 10. Para somar 8, some 10 e retire 2.",
+    "Separe os dígitos em pares e reconstrua a sequência.",
+    "Anote o que muda de um passo para o próximo.",
+    "Antes de calcular, explique com suas palavras o que precisa descobrir.",
+  ];
+  const ranked = (db.recent || [])
+    .map((log, i) => ({
+      i,
+      total: log.length,
+      hits: log.reduce((sum, value) => sum + value, 0),
+    }))
+    .filter((x) => x.total >= 3)
+    .sort((a, b) => a.hits / a.total - b.hits / b.total);
+  const low = ranked[0];
+  const i = low ? low.i : priorities()[0];
+  const advice = low
+    ? `Você acertou ${low.hits} de ${low.total} em ${names[i]} nos treinos recentes. ${low.hits === low.total ? "Tente manter a precisão em mais cinco exercícios." : tips[i]}`
+    : `Faça uma série de ${names[i]} para começar. ${tips[i]}`;
+  return `<button class="personal" onclick="start(${i})"><span class="tag">Sugestão para você</span><span>${advice}</span><b>Praticar →</b></button>`;
+}

@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><title>Soma 3.0 • Academia de matemática</title>
+  /><title>Soma 3.1 • Academia de matemática</title>
   <link rel="stylesheet" href="style.css" />
   <meta name="theme-color" content="#101216" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -13,11 +13,32 @@
       <nav>
         <button class="brand" onclick="home()">
           <span class="logo"><i></i><i></i><i></i><i></i></span>Soma<sup
-            >3.0</sup
+            >3.1</sup
           ></button
         ><button id="inicio" onclick="home()">Início</button
         ><button id="prog" onclick="progress()">Progresso</button
         ><span class="xp"></span>
+        <button
+          id="updates"
+          hidden
+          aria-label="Atualizações"
+          onclick="alert('soma:updates')"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6"
+            />
+          </svg>
+        </button>
       </nav>
     </header>
     <main></main>

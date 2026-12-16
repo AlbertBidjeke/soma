@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Optional hook for the maintainer's trusted working tree.
+set -euo pipefail
+inputs=(index.html style.css app.js training.js soroban.js questions.js)
+if git diff --cached --quiet -- "${inputs[@]}"; then exit 0; fi
+git diff --quiet -- "${inputs[@]}" || {
+    echo 'Stage all Soma web changes together before signing.' >&2
+    exit 1
+}
+python3 android/tools/channel.py --keys "${SOMA_KEYS:-../soma-keys}"
+python3 android/tools/channel.py --check
+git add -- android/channel.soma

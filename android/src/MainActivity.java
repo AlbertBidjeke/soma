@@ -1,0 +1,219 @@
+package io.github.albertbidjeke.soma;
+
+import android.app.*;
+import android.content.SharedPreferences;
+import android.os.*;
+import android.view.*;
+import android.webkit.*;
+import android.widget.*;
+import java.io.*;
+import java.net.*;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ExecutorService;
+import javax.net.ssl.HttpsURLConnection;
+
+public final class MainActivity extends Activity {
+    private static final String ORIGIN = "https://soma.invalid/";
+    private static final String CHANNEL =
+        "https://raw.githubusercontent.com/AlbertBidjeke/soma/main/android/channel.soma";
+    private static final int MAX = 1024 * 1024;
+    private static final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private SharedPreferences prefs;
+    private WebView web;
+    private Content bundled, active, available;
+    private byte[] key;
+    private File cache;
+    private boolean busy, foreground;
+    private long lastCheck = -1;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        prefs = getSharedPreferences("updates", MODE_PRIVATE);
+        cache = new File(getFilesDir(), "channel.soma");
+        try {
+            key = Content.read(getAssets().open("updates.der"), 2048);
+            bundled = Content.verify(Content.read(getAssets().open("channel.soma"), MAX), key);
+        } catch (Exception e) {
+            toast("Pacote inválido. Reinstale o Soma.");
+            finish();
+            return;
+        }
+        available = bundled;
+        if (cache.isFile()) {
+            try {
+                Content saved = Content.verify(Content.read(new FileInputStream(cache), MAX), key);
+                if (saved.revision > bundled.revision) available = saved;
+            } catch (Exception e) {
+                toast("A cópia local falhou na verificação. Usando a versão do APK.");
+            }
+        }
+        web = new WebView(this);
+        web.setBackgroundColor(0xff101216);
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setBlockNetworkLoads(true);
+        settings.setUseWideViewPort(true);
+        settings.setUserAgentString(settings.getUserAgentString() + " SomaAndroid/1");
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
+                result.confirm();
+                if ("soma:updates".equals(message)) view.post(() -> options());
+                return true;
+            }
+        });
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                return true;
+            }
+            @Override public void onPageFinished(WebView view, String url) {
+                if (active == bundled) return;
+                view.evaluateJavascript("!!document.querySelector('main .hero') || !!document.querySelector('main .wrap')",
+                    ready -> {
+                        if (!"true".equals(ready) && active != bundled && !isDestroyed()) {
+                            prefs.edit().putInt("skip", active.revision).apply();
+                            toast("Voltando à versão do APK.");
+                            render(bundled);
+                        }
+                    });
+            }
+        });
+        FrameLayout root = new FrameLayout(this);
+        root.addView(web);
+        if (Build.VERSION.SDK_INT >= 35) {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.graphics.Insets edges = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(edges.left, edges.top, edges.right, edges.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+        setContentView(root);
+        render(available.revision == prefs.getInt("skip", -1) ? bundled : available);
+    }
+
+    private void render(Content page) {
+        active = page;
+        web.loadDataWithBaseURL(ORIGIN, page.html, "text/html", "UTF-8", null);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        foreground = true;
+        if (web == null) return;
+        web.onResume();
+        if (prefs.getBoolean("auto", true) &&
+                (lastCheck < 0 || SystemClock.elapsedRealtime() - lastCheck >= 900000))
+            check(false);
+    }
+
+    @Override protected void onPause() {
+        foreground = false;
+        if (web != null) web.onPause();
+        super.onPause();
+    }
+
+    @Override protected void onDestroy() {
+        if (web != null) {
+            ((ViewGroup) web.getParent()).removeView(web);
+            web.destroy();
+        }
+        super.onDestroy();
+    }
+
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("!!document.querySelector('main .hero')", home -> {
+            if (isDestroyed()) return;
+            if ("true".equals(home)) moveTaskToBack(true);
+            else web.evaluateJavascript("home()", null);
+        });
+    }
+
+    private void options() {
+        CheckBox toggle = new CheckBox(this);
+        toggle.setText("Atualizações automáticas");
+        toggle.setChecked(prefs.getBoolean("auto", true));
+        toggle.setOnCheckedChangeListener((v,on) -> prefs.edit().putBoolean("auto",on).apply());
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+            .setTitle("Atualizações do Soma")
+            .setMessage("APK 3.1.0  ·  Conteúdo " + active.revision +
+                "\n\nAo abrir o app, procure treinos e melhorias assinados no GitHub. Seu progresso fica neste celular.")
+            .setView(toggle)
+            .setNegativeButton("Fechar", null)
+            .setPositiveButton("Verificar agora", (d,i) -> check(true));
+        if (active != bundled) dialog.setNeutralButton("Restaurar original", (d,i) -> {
+            prefs.edit().putInt("skip", active.revision).apply();
+            render(bundled);
+        });
+        dialog.show();
+    }
+
+    private void check(boolean manual) {
+        if (busy) {
+            if (manual) toast("Verificação em andamento.");
+            return;
+        }
+        busy = true;
+        lastCheck = SystemClock.elapsedRealtime();
+        if (manual) toast("Verificando atualizações…");
+        worker.execute(() -> {
+            try {
+                HttpsURLConnection conn = (HttpsURLConnection) URI.create(CHANNEL).toURL().openConnection();
+                conn.setUseCaches(false);
+                conn.setInstanceFollowRedirects(false);
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(15000);
+                byte[] data;
+                try {
+                    if (conn.getResponseCode() != 200) throw new IOException("GitHub");
+                    data = Content.read(conn.getInputStream(), MAX);
+                } finally {
+                    conn.disconnect();
+                }
+                Content page = Content.verify(data, key);
+                if (page.revision > available.revision && (manual || prefs.getBoolean("auto",true))) {
+                    File temp = new File(getFilesDir(), "pending");
+                    try (FileOutputStream out = new FileOutputStream(temp)) {
+                        out.write(data);
+                        out.getFD().sync();
+                    }
+                    if (!temp.renameTo(cache)) throw new IOException("Storage");
+                    available = page;
+                }
+                runOnUiThread(() -> complete(manual));
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    busy = false;
+                    if (manual && !isDestroyed()) toast("Não foi possível validar a atualização. Sua versão foi mantida.");
+                });
+            }
+        });
+    }
+
+    private void complete(boolean manual) {
+        busy = false;
+        if (isDestroyed()) return;
+        if (available.revision <= active.revision) {
+            if (manual) toast("Você já está com a versão mais recente.");
+            return;
+        }
+        if (!manual && (!prefs.getBoolean("auto", true) || available.revision == prefs.getInt("skip", -1))) return;
+        if (manual) prefs.edit().remove("skip").apply();
+        if (!foreground) return;
+        web.evaluateJavascript("!!document.querySelector('main .hero') && !document.activeElement.matches('select,input')", home -> {
+            if (isDestroyed()) return;
+            if ("true".equals(home)) {
+                render(available);
+                toast("Soma atualizado para o conteúdo " + active.revision + ".");
+            } else {
+                toast("Atualização salva. Ela será usada na próxima abertura do app.");
+            }
+        });
+    }
+
+    private void toast(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+    }
+}
