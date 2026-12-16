@@ -21,8 +21,8 @@ function setupDock() {
   $("dock").innerHTML = [
     ["inicio", "home", "Início", "home"],
     ["treinos", "catalog", "Treinos", "hub"],
-    ["prog", "graph", "Progresso", "progress"],
     ["estudar", "book", "Estudar", "studyPage"],
+    ["prog", "graph", "Progresso", "progress"],
   ]
     .map(
       ([id, key, label, action]) =>

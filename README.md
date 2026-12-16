@@ -8,6 +8,8 @@ Veja [instalação, atualizações assinadas e compilação](android/README.md).
 
 ## Uso no celular
 
+A barra de navegação segue a ordem **Início · Treinos · Estudar · Progresso**.
+
 O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo continua disponível com duas questões de cada habilidade. Os dois contam para o tempo de prática e têm contadores de conclusão independentes.
 
 - **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.

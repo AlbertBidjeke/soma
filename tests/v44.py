@@ -33,6 +33,11 @@ with sync_playwright() as pw:
     page.context.set_offline(True)
     page.set_default_timeout(3000)
     js = page.evaluate
+    assert page.locator("#dock button").all_text_contents() == ["Início", "Treinos", "Estudar", "Progresso"]
+    for j, selector in enumerate([".hero", "#catalog", ".subjects", ".reportTitle"], start=1):
+        page.tap(f"#dock button:nth-child({j})")
+        assert page.is_visible(selector)
+        assert page.get_attribute(f"#dock button:nth-child({j})", "aria-current") == "page"
     page.tap("#estudar")
     assert page.locator("#dock button").count() == 4
     assert page.locator("#visual").count() == 0
@@ -79,6 +84,11 @@ with sync_playwright() as pw:
     complete(3)
     assert js("db.studied['2-2'].due===day(-1)")
     page.reload()
+    assert page.locator("#dock button").all_text_contents() == ["Início", "Treinos", "Estudar", "Progresso"]
+    for j, selector in enumerate([".hero", "#catalog", ".subjects", ".reportTitle"], start=1):
+        page.tap(f"#dock button:nth-child({j})")
+        assert page.is_visible(selector)
+        assert page.get_attribute(f"#dock button:nth-child({j})", "aria-current") == "page"
     page.tap("#estudar")
     page.tap(".mix")
     complete()
