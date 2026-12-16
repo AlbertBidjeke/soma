@@ -1,18 +1,3 @@
-const additions = [
-  [
-    "Calendário de atividade",
-    "Seu ritmo nas últimas 12 semanas",
-    "calendarPage()",
-  ],
-  ["Conquistas e medalhas", "Metas pessoais e marcos", "medalsPage()"],
-  ["Professor virtual", "Entenda e refaça seus erros", "teacherPage()"],
-  ["Flash Anzan", "Some números que aparecem em sequência", "flashPage()"],
-  ["Tabuada inteligente", "Reforce as contas mais difíceis", "tablesPage()"],
-  ["Índice de evolução", "Compare suas duas últimas séries", "indexPage()"],
-  ["Supere sua marca", "Dispute com sua sessão anterior", "duelPage()"],
-  ["Matemática financeira", "Compras, juros e investimentos", "moneyPage()"],
-  ["Som e vibração", "Personalize os sinais de resposta", "effectsPage()"],
-];
 function calendarPage(offset = 0, minutes = false) {
   const end = offset * 84,
     dates = Array.from({ length: 84 }, (_, i) => day(end + 83 - i));

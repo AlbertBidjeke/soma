@@ -132,23 +132,58 @@ function dashboard(n) {
  ${overview()}${timeGoal()}
  <div class="alternatives">${dailyPanel(n)}${practiceMenu()}</div>`;
 }
-const categories = ["Tudo", "Prática", "Evolução", "Ajustes"];
+const categories = ["Tudo", "Cálculo", "Mente", "Rotina"];
+const shelves = [
+  [1, "Cálculo e tabuada", [31, 15, 64, 2, 17, 43, 21, 22, 35]],
+  [2, "Memória e raciocínio", [61, 33, 26, 28, 34, 32, 4, 14]],
+  [1, "Matemática no dia a dia", [23, 27, 52, 18]],
+  [3, "Rotina e revisão", [29, 36, 37, 3, 10, 7]],
+];
+const modeHints = {
+  64: "tabuada multiplicacao vezes x7 x8",
+  15: "multiplicar vezes",
+  2: "tempo cronometro velocidade",
+  3: "rever revisoes",
+  32: "soroban",
+  4: "soroban",
+  23: "dinheiro troco mercado",
+  52: "dinheiro compras orcamento",
+  18: "juros desconto",
+  61: "digitos numeros",
+
+  10: "plano diario",
+  29: "diario",
+  21: "ouvir ouvido",
+  14: "abaco",
+  34: "raciocinio",
+};
 function catalog(items) {
-  return `<label class="finder">${mark("search")}<input type="search" id="find" autocomplete="off" placeholder="Buscar por nome ou número" aria-label="Buscar treino por nome ou número" oninput="filterModes()"></label>
- <div class="filters">${categories.map((name, i) => `<button aria-pressed="${i === 0}" onclick="filterModes(${i})">${name}</button>`).join("")}</div>
- <p id="found" role="status">${items.length} resultados</p>
- <div id="catalog" class="options">${items
-   .map(([label, desc, handler, number], i) => {
-     const n = number ?? i + (i >= 19 ? 2 : 1),
-       group = [5, 8, 9, 19, 30, 62].includes(n)
-         ? 3
-         : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38, 47, 51, 58, 60, 63].includes(n)
-           ? 2
-           : 1;
-     return `<button ${n === 11 ? 'id="more"' : n === 21 ? 'id="latest"' : ""} data-group="${group}" data-n="${n}" onclick="${handler}"><span style="color:${colors[i % 5]}">${String(n).padStart(2, "0")}</span>${accessory[n] ? mark(accessory[n]) : ""}<div>${label}<small>${desc}</small></div>›</button>`;
-   })
+  const byId = new Map(items.map((item) => [item[3], item]));
+  const pending = due().length;
+  const heading = pending ? "Revisão de hoje" : "Tabuadas do 7 e do 8";
+  const details = pending
+    ? pending + (pending === 1 ? " questão pendente" : " questões pendentes")
+    : "Começar · 10 contas mistas";
+  return `<div class="wrap explore">
+ <div class="line"><h1>Treinos</h1><button class="savedLink" onclick="favoritesPage(1)">${mark("star")} Favoritos</button></div>
+ <div class="finder">${mark("search")}<input type="search" id="find" placeholder="Buscar por nome ou número" aria-label="Buscar treino por nome ou número" autocomplete="off" oninput="filterModes()"><button id="clearFind" hidden aria-label="Limpar busca" onclick="$('find').value='';filterModes();$('find').focus()">×</button></div>
+ <div class="filters" role="group" aria-label="Objetivo">${categories.map((name, i) => `<button aria-pressed="${i === 0}" onclick="filterModes(${i})">${name}</button>`).join("")}</div>
+ <div id="suggested"><button class="practiceNow" onclick="${pending ? "reviewPage()" : "startFactors(0)"}"><div><small>${pending ? "REVISAR" : "PARA VOCÊ"}</small><strong>${heading}</strong><span>${details}</span></div><b aria-hidden="true">→</b></button>
+ <div class="fastLinks"><button onclick="${db.errors.length ? "start(-2)" : "notebook()"}">${mark("book")} Erros · ${db.errors.length}</button><button onclick="${pending ? "startFactors(0)" : "startAdaptive()"}">${mark("target")} ${pending ? "×7 e ×8" : "Plano · " + todayPlan().done + "/10"}</button></div></div>
+ <p id="found" role="status"></p>
+ <div id="catalog">${shelves
+   .map(
+     ([group, title, ids], j) =>
+       `<section data-group="${group}" style="--ink:${colors[j % 5]}"><h2>${title}</h2><div class="options">${ids
+         .map((n) => {
+           const [label, desc, handler] = byId.get(n);
+           return `<button ${n === 14 ? 'id="more"' : n === 21 ? 'id="latest"' : ""} data-n="${n}" onclick="${handler}"><span>${mark(accessory[n] || "target")}</span><div>${label}<small>${desc}</small></div><b aria-hidden="true">${String(n).padStart(2, "0")}　›</b></button>`;
+         })
+         .join("")}</div></section>`,
+   )
    .join("")}</div>
- <p id="emptyModes" hidden>Nenhum resultado. <button class="ghost" onclick="$('find').value='';filterModes(0)">Limpar filtros</button></p>`;
+ <div id="emptyModes" class="panel center" hidden><h2>Nenhum treino encontrado</h2><p>Experimente “tabuada”, “ábaco” ou o número do treino.</p><button class="ghost" onclick="$('find').value='';filterModes(0);$('find').focus()">Limpar filtros</button></div>
+ <button class="toSearch" onclick="$('find').focus();window.scrollTo(0,0)">↑ Voltar à busca</button></div>`;
 }
 function filterModes(group) {
   const clean = (s) =>
@@ -156,26 +191,40 @@ function filterModes(group) {
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/×\s*/g, "x")
       .trim();
-  const search = clean($("find").value);
-  const filters = [...document.querySelectorAll(".filters button")];
-  if (group == null)
-    group = filters.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+  const search = clean($("find").value),
+    terms = search.split(/\s+/);
+  const filters = [...document.querySelectorAll(".explore .filters button")];
+  group ??= filters.findIndex((b) => b.getAttribute("aria-pressed") === "true");
   filters.forEach((b, i) => b.setAttribute("aria-pressed", i === group));
+  $("clearFind").hidden = !search;
+  $("suggested").hidden = !!search || group !== 0;
   let count = 0;
-  for (const b of $("catalog").children) {
-    const matches = /^\d+$/.test(search)
-      ? Number(search) === Number(b.dataset.n)
-      : clean(
-          b.textContent +
-            " " +
-            (b.dataset.n === "30" ? "visual tema cores" : ""),
-        ).includes(search);
-    b.hidden = !matches || (!!group && Number(b.dataset.group) !== group);
-    if (!b.hidden) count++;
+  for (const section of $("catalog").children) {
+    let shown = 0;
+    for (const b of section.querySelectorAll("button")) {
+      const id = +b.dataset.n;
+      const hay = clean(
+        b.querySelector("div").firstChild.textContent +
+          " " +
+          b.querySelector("small").textContent +
+          " " +
+          (modeHints[id] || ""),
+      );
+      const matches = /^\d+$/.test(search)
+        ? Number(search) === id
+        : terms.every((t) => hay.includes(t));
+      b.hidden = !matches || (!!group && +section.dataset.group !== group);
+      if (!b.hidden) shown++;
+    }
+    section.hidden = !shown;
+    count += shown;
   }
   $("emptyModes").hidden = !!count;
+  $("found").hidden = !search && !group;
   $("found").textContent = count === 1 ? "1 resultado" : count + " resultados";
+  document.querySelector(".toSearch").hidden = count < 6;
 }
 Object.assign(marks, {
   medal:
@@ -192,42 +241,32 @@ Object.assign(marks, {
   teacher: "M2 9l10-5 10 5-10 5zM6 12v5q6 4 12 0v-5M22 9v7",
 });
 const accessory = {
-  1: "trophy",
-  5: "target",
-  6: "chart",
+  2: "speed",
+  3: "calendar",
+  4: "abacus",
   7: "search",
-  8: "backup",
-  9: "bell",
-  11: "calendar",
-  12: "medal",
-  13: "teacher",
-  16: "graph",
-  19: "audio",
-  24: "speed",
-  25: "crown",
-  30: "palette",
-  38: "map",
-  40: "book",
-  41: "book",
-  42: "catalog",
+  10: "map",
+  14: "abacus",
+  15: "catalog",
+  17: "trophy",
+  18: "wallet",
+  21: "audio",
+  22: "infinity",
+  23: "cart",
+  26: "blocks",
+  27: "estimate",
+  28: "target",
+  29: "calendar",
+  31: "times",
+  32: "abacus",
+  33: "blocks",
+  34: "target",
+  35: "book",
+  36: "catalog",
+  37: "check",
   43: "target",
-  44: "book",
-  45: "book",
-  46: "chart",
-  47: "teacher",
-  49: "star",
-  50: "book",
-  51: "map",
   52: "wallet",
-  54: "blocks",
-  55: "home",
-  56: "star",
-  57: "abacus",
-  58: "calendar",
-  60: "book",
   61: "catalog",
-  62: "palette",
-  63: "speed",
   64: "times",
 };
 function tilesMenu(items, cls) {
@@ -257,7 +296,7 @@ function progressLinks() {
       ["book", "Técnicas", "progressMap"],
       ["book", "Erros", "notebook"],
       ["speed", "Ritmo", "pacePage"],
-      ["times", "7 e 8", "factorPage"],
+      ["chart", "Índice", "indexPage"],
     ],
     "progressLinks",
   );
@@ -364,6 +403,5 @@ function settingsPage() {
   ];
   page(
     `<div class="wrap"><button class="ghost" onclick="home()">← Início</button><h1>Ajustes</h1><div class="options" id="preferences">${options.map(([icon, title, desc, action]) => `<button onclick="${action}">${mark(icon)}<div>${title}<small>${desc}</small></div>›</button>`).join("")}</div></div>`,
-    "treinos",
   );
 }

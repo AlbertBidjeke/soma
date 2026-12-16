@@ -40,7 +40,7 @@ function builder() {
     op: -1,
     kind: -1,
   };
-  page(`<div class="wrap"><button class="ghost" onclick="home()">← Início</button><div class="panel"><span class="tag change">Treino personalizado</span><h2>Monte sua sessão</h2>
+  page(`<div class="wrap">${rememberCatalog() ? '<button class="ghost" onclick="reopenCatalog()">← Treinos</button>' : '<button class="ghost" onclick="home()">← Início</button>'}<div class="panel"><span class="tag change">Treino personalizado</span><h2>Monte sua sessão</h2>
  <p>${db.plan ? "Seu último treino ficou salvo." : "Pré-selecionamos duas habilidades novas ou com menor precisão."} Escolha uma ou mais.</p>
  <form id="plan" onsubmit="runPlan();return false">
  ${names
@@ -84,7 +84,16 @@ function start(mode) {
       : Array.from({ length: count }, (_, j) => ({
           i: list[(j + offset) % list.length],
         }));
-  session = { mode, date, offset, qs, pos: 0, score: 0, activeMs: 0 };
+  session = {
+    mode,
+    fromCatalog: rememberCatalog(),
+    date,
+    offset,
+    qs,
+    pos: 0,
+    score: 0,
+    activeMs: 0,
+  };
   show();
 }
 function generate(i) {

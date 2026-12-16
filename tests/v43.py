@@ -36,13 +36,15 @@ with sync_playwright() as playwright:
     tap("main .ghost")
     assert "Estatísticas" in page.inner_text("h1")
     tap("#treinos")
-    page.fill("#find", "dominio")
+    page.fill("#find", "infinito")
     assert page.locator("#catalog button:visible").count() == 1
     tap("#catalog button:visible")
     tap("main .ghost")
-    assert page.input_value("#find") == "dominio"
+    assert page.input_value("#find") == "infinito"
     page.fill("#find", "30")
-    tap("#catalog button:visible")
+    assert page.is_visible("#emptyModes")
+    tap("#settings")
+    tap("#preferences button:first-child")
     tap(".swatches button:nth-child(3)")
     tap(".switch input")
     tap(".switch:last-of-type input")
@@ -77,7 +79,8 @@ with sync_playwright() as playwright:
     assert "1 de 1" in page.inner_text("main")
     tap("#treinos")
     tap(".filters button:last-child")
-    tap("#catalog [data-n='30']")
+    tap("#settings")
+    tap("#preferences button:first-child")
     tap(".prefs .ghost")
     assert js("!db.theme&&!db.big&&!db.plain")
     for width in (320, 360, 390, 761, 820, 1024, 1280):

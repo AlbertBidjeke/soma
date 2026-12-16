@@ -3548,3 +3548,159 @@ nav #settings {
     display: none;
   }
 }
+.explore h1 {
+  margin: 0;
+  font-size: 32px;
+}
+.explore .finder {
+  margin: 14px 0 0;
+}
+.explore .filters {
+  margin: 10px 0 16px;
+}
+.savedLink,
+.fastLinks button,
+.practiceNow,
+.toSearch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.savedLink,
+.toSearch {
+  color: var(--l);
+}
+.savedLink svg,
+.fastLinks svg {
+  width: 19px;
+}
+.practiceNow {
+  justify-content: space-between;
+  width: 100%;
+  border-radius: 20px;
+  text-align: left;
+  padding: 18px;
+  background: linear-gradient(115deg, var(--glow), var(--l));
+  color: #15181d;
+}
+.practiceNow small {
+  color: inherit;
+  letter-spacing: 1.3px;
+  font-size: 11px;
+}
+.practiceNow strong {
+  display: block;
+  margin: 5px 0;
+  font-size: clamp(18px, 5vw, 24px);
+  letter-spacing: -0.6px;
+}
+.practiceNow span {
+  font-weight: 500;
+  font-size: 13px;
+}
+.practiceNow b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: #161921;
+  color: white;
+  flex-shrink: 0;
+  font-size: 23px;
+}
+.fastLinks {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.fastLinks button {
+  flex: 1;
+  background: var(--p);
+  border: 1px solid var(--b);
+  border-radius: 14px;
+}
+.fastLinks svg {
+  color: var(--l);
+}
+#clearFind {
+  width: 44px;
+  min-height: 44px;
+  font-size: 24px;
+}
+#find::-webkit-search-cancel-button {
+  display: none;
+}
+#catalog h2 {
+  font-size: 19px;
+  letter-spacing: -0.45px;
+  margin: 24px 0 10px;
+}
+#catalog .options {
+  gap: 1px;
+  border-radius: 16px;
+  background: var(--b);
+  overflow: hidden;
+  margin: 0;
+  grid-template-columns: 1fr;
+}
+#catalog button {
+  background: var(--p);
+  border: none;
+  border-radius: 0;
+  padding: 12px;
+  line-height: 1.25;
+  font-size: 16px;
+}
+#catalog button span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 12%, var(--p));
+}
+#catalog button svg {
+  color: var(--ink);
+  width: 21px;
+}
+#catalog button b {
+  font-size: 12px;
+  color: var(--m);
+  font-weight: 500;
+}
+#catalog button small {
+  font-size: 13px;
+  margin-top: 3px;
+  line-height: 1.35;
+}
+#catalog button:focus-visible {
+  outline-offset: -3px;
+}
+#catalog button:active {
+  filter: brightness(1.45);
+}
+.toSearch {
+  margin: 20px auto;
+}
+@media (min-width: 840px) {
+  #catalog .options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 365px) {
+  #catalog button {
+    font-size: 15px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .practiceNow {
+    padding: 14px;
+  }
+  .explore .filters button {
+    font-size: 12px;
+  }
+}

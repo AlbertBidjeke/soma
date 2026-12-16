@@ -58,6 +58,17 @@ function practiceMenu() {
 // Remember where the user entered a detail screen, including any catalog filter.
 let originPage = "home",
   savedCatalog = null;
+function rememberCatalog() {
+  if (!$("catalog")) return false;
+  savedCatalog = {
+    text: $("find").value,
+    group: [...document.querySelectorAll(".filters button")].findIndex(
+      (b) => b.getAttribute("aria-pressed") === "true",
+    ),
+    scroll: window.scrollY,
+  };
+  return true;
+}
 function reopenCatalog() {
   const saved = savedCatalog;
   hub();
@@ -70,21 +81,14 @@ function reopenCatalog() {
 function area(title, body, back = "hub") {
   if ($("preferences")) originPage = "settingsPage";
   else if ($("catalog")) {
-    savedCatalog = {
-      text: $("find").value,
-      group: [...document.querySelectorAll(".filters button")].findIndex(
-        (b) => b.getAttribute("aria-pressed") === "true",
-      ),
-      scroll: window.scrollY,
-    };
+    rememberCatalog();
     originPage = "reopenCatalog";
   } else if (main.querySelector(".hero")) originPage = "home";
   else if (main.querySelector(".reportTitle")) originPage = "progress";
-  if (title === "Explorar treinos") back = "home";
-  else if (["hub", "home", "progress"].includes(back)) back = originPage;
+  if (["hub", "home", "progress"].includes(back)) back = originPage;
 
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.8.1</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.9.0</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
     title === "Aparência"
       ? "treinos"
       : [
@@ -96,6 +100,7 @@ function area(title, body, back = "hub") {
             "Recordes pessoais",
             "Calendário de atividade",
             "Seu calendário",
+            "Índice de evolução",
             "Caderno de erros",
             "Tempo e precisão",
           ].includes(title)
@@ -105,51 +110,62 @@ function area(title, body, back = "hub") {
 }
 function hub() {
   const items = [
-    ["Recordes pessoais", "Veja suas melhores marcas", "records()"],
-    ["Contra o relógio", "30, 60 ou 120 segundos", "racePage()"],
-    ["Revisão espaçada", due().length + " para hoje", "reviewPage()"],
-    ["Ábaco mental", "Some sem tocar nas peças", "mentalPage()"],
+    ["Contra o relógio", "30, 60 ou 120 segundos", "racePage()", 2],
+    ["Revisão espaçada", due().length + " para hoje", "reviewPage()", 3],
+    ["Ábaco mental", "Some sem tocar nas peças", "mentalPage()", 4],
     [
-      "Modo foco",
-      db.focus
-        ? "Ligado · toque para desligar"
-        : "Desligado · toque para ligar",
-      "db.focus=!db.focus;save();hub()",
+      "Diagnóstico",
+      "15 questões para identificar dificuldades",
+      "diagnosis()",
+      7,
     ],
-    ["Evolução mensal", "Precisão e tempo por dia", "monthPage()"],
-    ["Diagnóstico", "Descubra o que reforçar", "diagnosis()"],
-    ["Backup", "Guardar ou restaurar seus dados", "backupPage()"],
-    ["Lembretes", "Escolha os dias e o horário", "reminderPage()"],
     [
       "Trilha de 90 dias",
       (db.path?.length || 0) + " etapas concluídas",
       "trail()",
+      10,
     ],
-    ...additions,
-    ...mobileModes,
-    ["Aparência", "Cor, tamanho dos números e ilustrações", "visualPage()"],
-    ["Mapa de domínio", "Precisão nas cinco habilidades", "masteryPage()", 38],
+    ["Flash Anzan", "Some os números que aparecem", "flashPage()", 14],
     [
-      "Atalhos avançados",
-      "Linhas japonesas, Trachtenberg e quadrados",
-      "studyLesson(8)",
-      40,
+      "Tabuada inteligente",
+      "Escolha uma tabuada de 2 a 12",
+      "tablesPage()",
+      15,
     ],
-    ...newActivities,
     [
-      "Pastas de favoritos",
-      "Organize os exercícios salvos",
-      "favoritesPage(1)",
-      56,
+      "Supere sua marca",
+      "5 contas contra seu tempo anterior",
+      "duelPage()",
+      17,
     ],
-    ["Ábaco animado", "Veja os movimentos das peças", "beadLab()", 57],
     [
-      "Intensidade de estudo",
-      "Calendário por minutos e respostas",
-      "calendarPage(0,true)",
-      58,
+      "Matemática financeira",
+      "Compras, juros e investimentos",
+      "moneyPage()",
+      18,
     ],
-    ["Caderno de erros", "Compare respostas e refaça", "notebook()", 60],
+    ["Cálculo por áudio", "Ouça a conta em português", "listenPage()", 21],
+    ["Modo infinito", "Treine até decidir parar", "endlessPage()", 22],
+    ["Compras de mercado", "Carrinho, ofertas e troco", "miniPage(-15)", 23],
+    ["Memória espacial", "Recrie um padrão de posições", "miniPage(-16)", 26],
+    [
+      "Estimativa numérica",
+      "Aproxime sem fazer a conta inteira",
+      "miniPage(-17)",
+      27,
+    ],
+    ["Concentração", "Encontre o alvo entre distrações", "miniPage(-18)", 28],
+    ["Plano adaptativo", "Uma seleção para o seu dia", "adaptivePage()", 29],
+    ...names.map((name, i) => [
+      name,
+      labels[i] + " · 5 questões",
+      "start(" + i + ")",
+      31 + i,
+    ]),
+    ["Montar treino", "Escolha habilidades e duração", "builder()", 36],
+    ["Treino fixo", "Duas questões por habilidade", "start(-1)", 37],
+    ["Escolha o atalho", "5 contas com alternativas", "startShortcuts()", 43],
+    ["Simulador financeiro", "Casa, viagem e evento", "budgetPage()", 52],
     [
       "Memória visual",
       "Memorize os dígitos em uma grade",
@@ -157,30 +173,19 @@ function hub() {
       61,
     ],
     [
-      "Personalizar atalhos",
-      "Escolha os treinos do início",
-      "customizePage()",
-      62,
-    ],
-    ["Tempo e precisão", "Compare velocidade e acertos", "pacePage()", 63],
-    [
       "Multiplicar por 7 e 8",
-      "Quatro técnicas e treino misto",
-      "factorPage()",
+      "10 contas com as duas tabuadas",
+      "startFactors(0)",
       64,
     ],
-    ["Favoritos", "Técnicas e exercícios salvos", "favoritesPage()", 49],
-    ["Aulas animadas", "Veja as contas passo a passo", "animatedLesson()", 50],
-    ["Mapa de técnicas", "Evolução nas 56 técnicas", "techMap()", 51],
-    ["Simulador financeiro", "Casa, viagem e evento", "budgetPage()", 52],
-    ["Contas em blocos", "Veja as quatro operações", "blockPage()", 54],
-    ["Plano de hoje", "Progresso diário e próximo exercício", "home()", 55],
   ];
-  area("Explorar treinos", catalog(items), "home");
+  page(catalog(items), "treinos");
+  filterModes(0);
 }
 function special(mode, qs, extra = {}) {
   session = {
     mode,
+    fromCatalog: rememberCatalog(),
     qs,
     date: day(),
     offset: 0,

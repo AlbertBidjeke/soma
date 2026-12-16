@@ -57,13 +57,9 @@ with sync_playwright() as pw:
     assert js("session.offset===1 && session.qs[0].i===1")
     js("db.adaptive.done=10; home()")
     assert page.inner_text(".hero .cta").startswith("Ver progresso")
-    for n in (49, 50, 51, 52, 54, 55):
-        js(f"hub();$('find').value='{n}';filterModes()")
-        assert page.locator("#catalog button:visible").count() == 1
-        click("#catalog button:visible")
-        assert js("document.documentElement.scrollWidth<=320")
-        if n == 50:
-            assert page.inner_text("#playSteps") == "Pausar"
+    js("animatedLesson()")
+    assert page.inner_text("#playSteps") == "Pausar"
+    click("#inicio")
     run(8000)
     assert page.locator(".hero").count() == 1
 

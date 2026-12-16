@@ -34,9 +34,9 @@ with sync_playwright() as p:
     js("hub()")
     assert page.locator(".options button").count()>=19
     assert page.locator("#more").count()==1
-    for num in range(11,20):
+    for num in [14,15,17,18]:
         js("hub()")
-        page.locator(".options button").nth(num-1).evaluate("e=>e.click()")
+        page.locator(f"#catalog [data-n='{num}']").evaluate("e=>e.click()")
         assert js("document.documentElement.scrollWidth<=320"),num
     js("db.buzz=true;db.audio=true;cue(true);cue(false);db.buzz=false;db.audio=false")
     assert signals==["soma:tap","soma:miss"]

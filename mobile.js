@@ -1,18 +1,3 @@
-const mobileModes = [
-  ["Cálculo por áudio", "Ouça a conta em português", "listenPage()"],
-  ["Modo infinito", "Treine até decidir parar", "endlessPage()"],
-  ["Compras de mercado", "Carrinho, ofertas e troco", "miniPage(-15)"],
-  ["Velocidade por operação", "Compare o tempo por acerto", "speedPage()"],
-  ["Níveis e patentes", "Seu caminho até Mestre", "rankPage()"],
-  ["Memória espacial", "Recrie um padrão de posições", "miniPage(-16)"],
-  [
-    "Estimativa numérica",
-    "Aproxime sem fazer a conta inteira",
-    "miniPage(-17)",
-  ],
-  ["Concentração", "Encontre o alvo entre distrações", "miniPage(-18)"],
-  ["Plano adaptativo", "Uma seleção para o seu dia", "adaptivePage()"],
-];
 const miniInfo = {
   "-15": [
     4,

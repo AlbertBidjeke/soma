@@ -36,9 +36,8 @@ with sync_playwright() as pw:
         assert old == js("backupText()")
         assert js("validBackup(backupText()).studied['2-2'].due===day(-1)")
         assert js("skillsPracticed().length===1&&topics[2][4][2][0]==='Vezes 25'")
-    page.tap("#treinos")
-    page.fill("#find", "40")
-    page.tap("#catalog button:visible")
+    page.tap("#estudar")
+    page.tap(".subjects [data-topic='8']")
     assert page.inner_text("h1") == "Atalhos avançados"
     for count in [6, 7, 2]:
         assert page.locator('.lines circle[fill="var(--l)"]').count() == count

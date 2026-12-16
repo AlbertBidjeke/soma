@@ -1,4 +1,4 @@
-# Soma 4.8
+# Soma 4.9
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -13,13 +13,17 @@ A barra de navegação segue a ordem **Início · Treinos · Estudar · Progress
 O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo continua disponível com duas questões de cada habilidade. Os dois contam para o tempo de prática e têm contadores de conclusão independentes.
 
 - **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.
-- **Treinos** permite buscar por número ou nome, inclusive sem acentos. Use os filtros Prática, Evolução e Ajustes.
+- **Treinos** permite buscar por número ou nome, inclusive sem acentos. Filtre as 27 atividades por Cálculo, Mente ou Rotina. O destaque abre a revisão quando há questões agendadas para hoje ou inicia dez contas de ×7 e ×8.
 - **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
 - **Estudar** reúne 56 técnicas em 13 assuntos, com exemplos resolvidos e séries de cinco exercícios.
-- **Treinos → Ajustes → Aparência (30)** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
+- **Engrenagem → Aparência** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
 - **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
 
 O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
+
+## Novidades da versão 4.9
+
+Treinos reúne só atividades práticas. Use a engrenagem no topo para configurar o aplicativo, Estudar para consultar técnicas e Progresso para ver os relatórios. O botão de retorno dos treinos iniciados diretamente recupera a busca, o filtro e a posição da lista.
 
 ## Novidades da versão 4.8
 
@@ -40,7 +44,7 @@ Em **Estudar → Tabuadas do 7 e do 8**, escolha uma tabuada ou misture as duas.
 
 ## Novidades da versão 4.7
 
-Em **Treinos**, procure pelo número de cada novidade.
+Os números abaixo identificam as novidades dessa versão. Na aba Treinos, a busca por número se aplica às atividades práticas.
 
 | Atividade | Como usar |
 | --- | --- |
@@ -57,7 +61,7 @@ O backup inclui os favoritos. Repetir uma questão salva registra tempo, acertos
 
 ## Novidades da versão 4.6
 
-Em **Estudar**, use a busca ou o filtro **Novas** para encontrar os quatro assuntos que chegaram nesta versão. Em **Treinos**, também é possível procurar pelo número da atividade.
+Em **Estudar**, use a busca ou o filtro **Novas** para encontrar os quatro assuntos que chegaram nesta versão.
 
 | Atividade | Como praticar |
 | --- | --- |
@@ -104,7 +108,7 @@ Após a primeira série, a revisão é sugerida para o dia seguinte. Pelo menos 
 
 Essas referências orientam o desenho do estudo. A seleção de atalhos, os intervalos e as metas são decisões do Soma. Os estudos não avaliaram o app nem garantem um ganho específico de velocidade individual.
 
-## Explorar treinos
+## Referência de recursos
 
 1. **Recordes pessoais** acompanha acertos consecutivos fora da revisão, melhor dia e pontuação por nível e duração.
 2. **Contra o relógio** propõe contas durante 30, 60 ou 120 segundos ativos. Cada acerto vale um ponto.
@@ -205,6 +209,7 @@ python tests/v45.py
 python tests/v46.py
 python tests/v47.py
 python tests/v48.py
+python tests/v49.py
 python tests/listening.py
 ```
 

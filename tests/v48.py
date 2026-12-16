@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     click("main .ghost")
     assert page.is_visible("#preferences")
     click("#inicio")
-    for n in [56, 57, 58, 60, 61, 62, 63, 64]:
+    for n in [61,64]:
         js(f"hub();$('find').value='{n}';filterModes()")
         assert page.locator("#catalog button:visible").count() == 1
         click("#catalog button:visible")

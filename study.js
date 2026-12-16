@@ -331,7 +331,7 @@ function studyPage() {
    })
    .join("")}</div>
  <button class="mix" onclick="mixStudy()">${mark("target")}<div>Misturar técnicas<small>5 exercícios · escolha o atalho</small></div>→</button>
- </div><details><summary>Como estudar para ganhar rapidez?</summary>
+ </div><button class="mix" onclick="teacherPage()">${mark("teacher")}<div>Professor virtual<small>Veja a explicação dos seus erros</small></div>→</button><button class="mix" onclick="animatedLesson()">${mark("book")}<div>Aula animada<small>Acompanhe o cálculo passo a passo</small></div>→</button><details><summary>Como estudar para ganhar rapidez?</summary>
  <p>Faça uma tentativa antes de revelar os passos. Depois pratique sem consultar o exemplo. Quando acertar com consistência, compare o tempo dos acertos no mesmo nível.</p>
  <p>O Soma sugere revisões após 1, 3 e 7 dias. Os intervalos e o critério de 4 acertos em 5 são escolhas do app.</p>
  <p>Fontes de estudo</p><ul>

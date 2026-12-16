@@ -33,11 +33,11 @@ with sync_playwright() as p:
             js("advance()")
     page.context.set_offline(True)
     js("hub()")
-    assert page.locator(".options button").count()==52
-    for num in range(21,30):
+    assert page.locator(".options button").count()==27
+    for num in [21,22,23,26,27,28,29]:
         js("hub()")
-        button=page.locator(".options button").nth(num-2)
-        assert button.locator('span').inner_text()==str(num)
+        button=page.locator(f"#catalog [data-n='{num}']")
+        assert button.get_attribute("data-n")==str(num)
         button.evaluate("e=>e.click()")
         assert js("document.documentElement.scrollWidth<=320"),num
     assert js("todayPlan().list.join('')==='0123401234'")

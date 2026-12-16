@@ -35,9 +35,9 @@ with sync_playwright() as pw:
     click = lambda sel: page.locator(sel).first.evaluate("b=>b.click()")
 
     for n in range(41,48):
-        js(f"hub();document.getElementById('find').value='{n}';filterModes()")
-        assert page.locator("#catalog button:visible").count() == 1
-        click("#catalog button:visible")
+        js("studyPage()")
+        page.fill("#studyFind",str(n))
+        click("#studyResults button")
         assert page.locator("#estudar.active").count() == 1
         assert js("document.documentElement.scrollWidth<=320")
 
