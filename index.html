@@ -1,102 +1,86 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soma • Academia de matemática</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101216;color:#f6f7fa;font:16px Arial,sans-serif;--l:#cefa68;--b:#30343b;--p:#1b1e24;--m:#abb1bd}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:none;padding:0;font-weight:600}button:hover{filter:brightness(1.13)}button:focus-visible,select:focus-visible,input:focus{outline:3px solid #89aaff;outline-offset:3px}header{border-bottom:1px solid var(--b)}nav,main{width:min(1100px,92%);margin:auto}nav,.row,.line,.brand,.cta{display:flex;align-items:center;gap:12px}.line{justify-content:space-between}nav{height:82px;gap:34px}.brand{font-size:29px;letter-spacing:-1.6px;margin-right:auto;gap:9px;font-weight:900}.logo{display:grid;grid-template-columns:repeat(2,14px);gap:3px;transform:rotate(-10deg)}i{background:var(--l);height:14px;border-radius:5px}i:nth-child(2){border-radius:50%}nav>button:not(.brand){color:var(--m);height:100%;font-size:15px}nav button.active{box-shadow:inset 0 -3px var(--l);color:var(--l)!important}.xp{background:#272c21;border-radius:24px;padding:9px 15px;color:var(--l);font-weight:bold;font-size:14px}main{padding:38px 0 60px}h1,h2,h3,p{margin:0}h1{letter-spacing:-1.6px;font-size:36px}h2{letter-spacing:-.8px;font-size:25px}p,small,.muted{color:var(--m);line-height:1.5}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#d7ff81,#b9ef58);color:#13171a;border-radius:26px;padding:36px 44px}.hero h1{font-size:clamp(40px,5vw,62px);letter-spacing:-3px;margin:13px 0 5px;font-weight:900}.hero p{color:#384426}.tag{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}.cta{display:inline-flex;justify-content:center;background:var(--l);color:#14171b;padding:16px 23px;border-radius:14px;font-weight:bold;gap:22px}.hero .cta{margin-top:27px;background:#14171b;color:white}.art{position:absolute;width:47%;height:98%;top:1%;right:2%;pointer-events:none}.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.stat,.card,.panel{border:1px solid var(--b);background:var(--p);border-radius:20px;padding:22px}.stat{gap:16px}.stat b{font-size:23px;display:block;margin-top:2px}.stat svg{width:35px}.section{margin-top:38px}.grid{grid-template-columns:repeat(5,1fr);gap:14px}.card{text-align:left;padding:20px;transition:.18s;position:relative}.card:hover{transform:translateY(-4px);border-color:var(--accent)}.card svg{width:66px;height:66px;display:block;margin:3px 0 22px}.arrow{transform:rotate(-45deg);position:absolute;right:18px;top:18px;font-size:22px;color:#9299a5}.card strong{display:block;font-size:18px;letter-spacing:-.5px;margin-bottom:6px}.card small{font-weight:400}.ghost,select{border:1px solid #414752;background:#24282f;border-radius:12px;padding:11px 15px;font-size:14px}.wrap{max-width:730px;margin:auto}.panel{padding:32px;margin:22px 0}.center{text-align:center}.panel h2{line-height:1.35;margin:18px auto}.panel p{margin:12px 0}.task{font-size:clamp(27px,4vw,42px)!important;overflow-wrap:anywhere}.panel input{width:min(100%,320px);padding:14px;border:1px solid #565b64;background:#101216;border-radius:14px;text-align:center;font-size:24px}.panel .cta{margin-top:20px}.bar{height:8px;background:#32363e;border-radius:10px;margin:14px 0;overflow:hidden}.bar div{height:100%;background:var(--l)}.note{background:#272c34;padding:16px;border-radius:14px;line-height:1.55;margin-top:18px}.board{display:flex;justify-content:center;margin:18px auto;width:fit-content;border:7px solid #565b65;border-radius:12px;background:#111419}.rod{height:219px;width:clamp(44px,11vw,68px);position:relative;background:linear-gradient(90deg,transparent 46%,#666 46% 54%,transparent 54%)}.rod:after{content:'';position:absolute;top:62px;left:0;right:0;background:#757b85;height:8px}.bead{position:absolute;left:5%;width:90%;height:26px;border-radius:50%;background:#a4aabe;transition:top .15s;box-shadow:inset 0 -5px #0003}.on{background:var(--l)}.entry{margin-top:24px}.entry .line{flex-wrap:wrap}.warn{color:#ffd082}#msg{text-align:center}details{margin:22px auto;line-height:1.6;text-align:left;color:var(--m)}summary{cursor:pointer;color:white}
-@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:30px}.stat{padding:16px;gap:9px}}
-@media(max-width:680px){nav{height:68px;gap:16px}.brand{font-size:23px}.logo{grid-template-columns:repeat(2,11px)}i{height:11px}nav>button:not(.brand){font-size:13px}.xp{padding:7px;font-size:12px}main{padding-top:21px}.grid{grid-template-columns:1fr 1fr;gap:10px}.hero{padding:24px 18px;border-radius:20px}.art{width:41%;right:-1%;top:22%;height:78%}.hero h1{font-size:34px;letter-spacing:-1.7px}.hero p{font-size:14px;max-width:58%}.hero .cta{font-size:14px;gap:10px;padding:14px}.stats{gap:7px;margin-top:12px}.stat{display:block;text-align:center;padding:12px 3px;border-radius:14px}.stat svg{width:25px}.stat b{font-size:18px}.stat small{font-size:12px}.card{padding:15px}.card:last-child{grid-column:1/-1}.card:last-child svg{float:left;margin:0 14px 0 0}.card strong{font-size:16px}.card svg{width:53px;height:53px;margin-bottom:14px}.section{margin-top:26px}h2{font-size:21px}.panel{padding:18px 12px}.ghost,select{padding:10px;font-size:13px}.line{gap:6px}.wrap h1{font-size:29px}}
-</style>
-<header><nav><button class="brand" onclick="home()"><span class="logo"><i></i><i></i><i></i><i></i></span>Soma</button><button id="inicio" onclick="home()">Início</button><button id="prog" onclick="progress()">Progresso</button><span class="xp"></span></nav></header><main></main><p id="msg"></p>
-<template id="runner"><svg class="art" viewBox="0 0 450 300" fill="none" stroke="#15171b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<g stroke-width="2" opacity=".24"><circle cx="245" cy="150" r="142"/><circle cx="245" cy="150" r="122"/><path d="M10 120h126M54 140h90M25 191h120M90 205h110M300 75h112M322 90h63"/></g>
-<ellipse fill="#121417" opacity=".15" stroke="none" cx="238" cy="268" rx="137" ry="10"/>
-<g fill="white"><path d="M97 46q0 20 19 21-19 0-19 20 0-20-19-20 19-1 19-21M380 155q0 20 19 21-19 0-19 20 0-20-19-20 19-1 19-21" stroke-width="3"/></g>
-<path d="M346 28v23m-11-11h22M58 221l14 14m0-14-14 14" stroke-width="6"/>
-<path d="M218 178Q178 250 130 189M231 179Q282 151 310 232M192 107Q154 88 131 143M290 126Q332 165 344 105" stroke-width="17"/>
-<g fill="#fff"><path d="M145 138q13 22-4 26-2 16-20 9-27-3-11-30 7-16 35-5Z"/><path d="M337 111q-23-11-12-20-2-20 16-15 18-8 22 10 8 9-6 26Z"/></g>
-<g fill="#a993ff"><path d="M146 184l-24-16q-28 3-29 43 2 25 28 9Z"/><path d="M284 226l35-14q35-15 41 21l-60 25Z"/></g>
-<path d="M292 251l68-27 4 11-67 28ZM121 167q-26 11-19 57l-11-1q-9-51 22-62Z" fill="white"/>
-<path d="M225 33h94l-60 80h66L184 241l27-92h-65Z" fill="#16181c"/>
-<path d="M215 25h94l-60 80h66L174 233l27-92h-65Z" fill="#fff9df"/>
-<g fill="#15171b" stroke="none" transform="skewX(-10)"><ellipse cx="226" cy="91" rx="6" ry="13"/><ellipse cx="251" cy="91" rx="6" ry="13"/></g><path d="M198 111q9 22 30 4" stroke-width="4"/></svg></template>
-<script>
-const main=document.querySelector('main'),$=id=>document.getElementById(id),names=['Cálculo mental','Ábaco','Memória','Lógica','Matemática'],labels=['Contas rápidas','Soroban virtual','Sequências de dígitos','Padrões e problemas','Frações à derivada'],colors=['#bbabff','#ffad7a','#79d9fc','#ff94c4','#cafa70'];
-const drawings=[
-'<rect x="10" y="4" width="44" height="56" rx="9"/><rect x="17" y="11" width="30" height="12" rx="3" fill="white"/><path d="M18 34h8m-4-4v8m14-4h9M18 45l7 7m0-7-7 7m18-2h9m-9-5h9"/>',
-'<rect x="4" y="6" width="56" height="52" rx="6"/><path fill="#2b2a30" d="M10 12h44v40H10z"/><path stroke="white" d="M19 13v38m13-38v38m13-38v38M10 28h43"/>'+[19,32,45].map((x,i)=>[i?21:17,i?35:40,i?43:48].map(y=>'<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="4"/>').join('')).join(''),
-'<rect x="6" y="10" width="38" height="48" rx="6" transform="rotate(-12 25 34)"/><g transform="rotate(10 39 30)"><rect x="20" y="5" width="38" height="49" rx="6"/><path fill="white" d="M39 15l4 9 10 2-8 7 2 10-8-5-9 5 2-10-7-7 10-2z"/></g>',
-'<path d="M8 18h17C15-1 47-1 38 18h15v15C71 25 65 55 53 45v13H8V43C27 52 26 23 8 31Z"/>',
-'<path d="M5 13q13-6 27 2 14-8 27-2v43q-16-5-27 2-11-7-27-2z"/><path d="M32 15v43M12 25h12m-12 8h12m-12 8h8m20-8 5 6 8-16" fill="none"/>'];
-function icon(i){return '<svg viewBox="0 0 64 64" stroke="#101216" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="'+colors[i]+'">'+drawings[i]+'</svg>'}
-const day=(n=0)=>{let d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('sv-SE')};
-let db={stats:names.map(()=>[0,0]),days:{},level:0,errors:[]},timer,session;
-try{db=JSON.parse(localStorage.getItem('somaV1'))||db}catch{}
-function save(){try{localStorage.setItem('somaV1',JSON.stringify(db))}catch{$('msg').textContent='Armazenamento bloqueado. Seu progresso só vale nesta sessão.'}}
-function totals(){return db.stats.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])}
-function page(html,tab){clearTimeout(timer);main.innerHTML=html;for(let id of ['inicio','prog'])$(id).classList.toggle('active',id===tab);document.querySelector('.xp').textContent='★ '+totals()[0]*10+' XP';window.scrollTo(0,0)}
-function stats(){let [a,b]=totals(),s=0,j=db.days[day()]?0:1;while(db.days[day(j++)])s++;
-return '<div class="stats">'+[['Sequência',s+(s===1?' dia':' dias'),'#ff9a62','<path d="M18 2Q21 13 24 14L27 9C40 32 20 38 12 32Q0 26 9 13L12 18Z"/><path fill="#ffe588" d="M18 18Q30 32 18 33Q8 32 18 18"/>'],['Precisão',b?Math.round(a/b*100)+'%':'—','#cafa70','<circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="4"/>'],['Exercícios',b,'#b6a5ff','<rect x="4" y="17" width="7" height="15" rx="3"/><rect x="15" y="9" width="7" height="23" rx="3"/><rect x="26" y="3" width="7" height="29" rx="3"/>']].map(([l,v,c,g])=>`<div class="stat row"><svg viewBox="0 0 36 36" style="color:${c}" fill="currentColor">${g}</svg><div><small>${l}</small><b>${v}</b></div></div>`).join('')+'</div>'}
-function level(){return '<select aria-label="Dificuldade" onchange="db.level=+this.value;save()">'+['Básico','Intermediário','Avançado'].map((x,i)=>'<option '+(i===db.level?'selected':'')+' value="'+i+'">'+x+'</option>').join('')+'</select>'}
-function home(){let n=db.days[day()]?.daily||0;page(`<div class="hero">${$('runner').innerHTML}<div class="tag">✦ &nbsp; ${n===10?'Meta concluída':n? n+' de 10 concluídos':'Seu desafio de hoje'}</div><h1>Treino diário</h1><p>10 exercícios para treinar 5 habilidades.</p><button class="cta" onclick="start(-1)">${n===10?'Treinar mais':n?'Continuar':'Começar treino'} <span>→</span></button></div>${stats()}<div class="section line"><h2>Treino livre</h2>${level()}</div><div class="grid">${names.map((x,i)=>`<button class="card" style="--accent:${colors[i]}" onclick="start(${i})"><span class="arrow">→</span>${icon(i)}<strong>${x}</strong><small>${labels[i]}</small></button>`).join('')}</div><p style="margin-top:22px"><small>O nível escolhido vale para os dois treinos. Cada acerto soma 10 XP.</small></p>`,'inicio')}
-function progress(){page(`<div class="wrap"><h1>Seu progresso</h1>${stats()}<div class="panel"><h2>Acertos por habilidade</h2>${names.map((x,i)=>{let [a,b]=db.stats[i];return `<div class="entry"><div class="line"><b>${x}</b><small>${a} de ${b} acertos</small></div><div class="bar"><div style="background:${colors[i]};width:${b?a/b*100:0}%"></div></div></div>`}).join('')}<div class="note">Revisão • ${db.errors.length} pendentes<p>${db.errors.length?'Refaça até 10 questões por vez. Cada acerto remove uma questão da lista.':'Quando você errar, a questão aparecerá aqui para tentar de novo.'}</p>${db.errors.length?'<button class="cta" onclick="start(-2)">Revisar erros →</button>':''}</div></div><p>Uma resposta por dia mantém a sequência. Os dados ficam neste navegador.</p></div>`,'prog')}
-const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-function question(i,k,l){
-let a=rand(3,9),b=rand(2,8),c=rand(2,6),q=(text,ans,why,topic='',tip='')=>({i,text,ans:String(ans),why,topic,tip});
-if(i===0){
-let x=rand(11,29)*(1+l*5)+a,y=rand(3,9+l*28),r=Math.ceil(y/10)*10;
-switch(k%5){
-case 0:return q(x+' + '+y,x+y,`Arredonde ${y} para ${r}. Calcule ${x} + ${r} = ${x+r} e desconte ${r-y}.`)
-case 1:return q((x+y)+' − '+y,x,`Subtraia ${r} e devolva ${r-y}. Você chega a ${x}.`)
-case 2:let m=a+10*l;return q(m+' × '+b,m*b,`Multiplique por 10 e desconte ${10-b} grupos de ${m}. Assim, ${m*10} − ${m*(10-b)} = ${m*b}.`)
-case 3:return q(x*b+' ÷ '+b,x,`Confira pela operação inversa. ${x} × ${b} = ${x*b}.`)
-default:return q(a*4*(l+1)+' × 25',a*100*(l+1),`Multiplicar por 25 equivale a dividir por 4 e multiplicar por 100. Aqui fica ${a*(l+1)} × 100.`)
-}}
-if(i===1){let x=rand(12,[99,490,4600][l]),y=rand(2,[8,99,4000][l]),t=l||k%2?x+y:x;return q(t===x?'Represente '+x:x+' + '+y,t,'Da esquerda para a direita, ajuste os dígitos '+String(t).padStart(4,'0').split('').join(' · ')+'. Para 5 ou mais, ative a peça superior e complete com as inferiores.')}
-if(i===2){let n=4+l*2+k%2,s=String(rand(10**(n-1),10**n-1));return {...q('Digite a sequência',s,'Experimente memorizar em blocos. '+s.match(/.{1,2}/g).join(' · ')),duration:n*650}}
-if(i===3){
-let step=b+6*l;
-switch((k+l)%5){
-case 0:return q([0,1,2,3].map(j=>a+j*step).join(', ')+', …',a+4*step,'Some '+step+' a cada termo.')
-case 1:return q(`Há ${a} caixas com ${b} lápis em cada uma. Você doa ${c}. Quantos lápis sobram?`,a*b-c,`Há ${a} × ${b} = ${a*b} lápis. Retire os ${c} doados.`)
-case 2:return q([a,a+b,a+2*b+1,a+3*b+3].join(', ')+', …',a+4*b+6,`Os saltos aumentam de um em um. Some ${b}, depois ${b+1}, ${b+2} e por fim ${b+3}.`)
-case 3:return q(`Em ${a+c} veículos, entre carros e bicicletas, há ${4*a+2*c} rodas. Quantos são carros?`,a,`Se todos fossem bicicletas, haveria ${2*(a+c)} rodas. As ${2*a} restantes representam duas extras por carro. Divida por 2.`)
-default:return q(`Ana tem o dobro da idade de Bia. Daqui a ${c} anos, a soma das idades será ${3*a+2*c}. Quantos anos Bia tem hoje?`,a,`Desconte ${2*c} anos da soma. Hoje, ${3*a} anos equivalem a três vezes a idade de Bia.`)
-}}
-let m=a+1;
-return [
-()=>q(`Quanto é ${b}/10 de ${10*a}?`,a*b,`${10*a} ÷ 10 = ${a}. Multiplique por ${b}.`,'Frações','Divida pelo denominador e multiplique pelo numerador.'),
-()=>q(`Quanto é 25% de ${4*a}?`,a,`25 de cada 100 equivale a 1 de cada 4. Divida ${4*a} por 4.`,'Porcentagem','Converta a porcentagem em uma fração de 100.'),
-()=>q(`Um retângulo mede ${a} cm por ${b} cm. Qual é a área em cm²?`,a*b,`${a} × ${b} = ${a*b} cm².`,'Geometria','A área do retângulo é a base vezes a altura.'),
-()=>q(`${b}x + ${c} = ${b*a+c}. Qual é x?`,a,`Subtraia ${c} dos dois lados e divida ${b*a} por ${b}.`,'Equações','Isole x aplicando a mesma operação aos dois lados.'),
-()=>q(`Se f(x) = x² + ${c}, quanto vale f(${a})?`,a*a+c,`${a}² + ${c} = ${a*a} + ${c}.`,'Funções','Substitua x pelo número entre parênteses.'),
-()=>q(`Catetos de ${3*c} e ${4*c} cm. Quanto mede a hipotenusa em cm?`,5*c,`√(${9*c*c} + ${16*c*c}) = ${5*c}.`,'Pitágoras','A hipotenusa é a raiz quadrada da soma dos quadrados dos catetos.'),
-()=>q(`Qual é a maior raiz de x² − ${a+m}x + ${a*m} = 0?`,m,`Fatorando, (x − ${a})(x − ${m}) = 0. As raízes são ${a} e ${m}.`,'Equação quadrática','Procure dois números cuja soma seja o oposto do coeficiente de x e cujo produto seja o termo constante.'),
-()=>q(`Quanto vale log₂(${2**a})?`,a,`2 elevado a ${a} é ${2**a}.`,'Logaritmos','O logaritmo indica o expoente necessário para a base atingir o valor dado.'),
-()=>q(`Se f(x) = ${b}x² + ${c}x, quanto vale f′(${a})?`,2*b*a+c,`f′(x) = ${2*b}x + ${c}. Substituindo x por ${a}, obtemos ${2*b*a+c}.`,'Derivadas','A derivada mede a taxa de variação instantânea. Para ax² + bx, a derivada é 2ax + b.')
-][3*l+k%3]()}
-function start(mode){
-let date=day(),offset=mode===-1?db.days[date]?.daily||0:0;
-if(offset===10)offset=0;
-let qs=mode===-2?db.errors.slice(0,10):Array.from({length:mode===-1?10-offset:5},(_,j)=>{let z=j+offset,i=mode<0?z%5:mode;return question(i,mode<0?Math.floor(z/5)+new Date().getDate()+(db.days[date]?.round||0)*2:j,db.level)});
-session={mode,date,offset,qs,pos:0,score:0};show()}
-let digits;
-function board(){let v=digits.join('');$('board').innerHTML=digits.map((d,j)=>`<div class="rod">${[0,1,2,3,4].map(n=>{let active=n?n<=d%5:d>=5;return `<button type="button" aria-pressed="${active}" aria-label="${['Milhar','Centena','Dezena','Unidade'][j]} peça ${n||'superior'}" class="bead ${active?'on':''}" style="top:${n?72+(n-1)*27+(active?0:37):active?35:2}px" onclick="move(${j},${n})"></button>`}).join('')}</div>`).join('');$('value').textContent='Valor atual • '+Number(v)}
-function move(j,n){let d=digits[j];digits[j]=n?d-d%5+(n<=d%5?n-1:n):d>=5?d-5:d+5;board()}
-function show(){
-let s=session,q=s.qs[s.pos],i=q.i;s.lock=false;digits=[0,0,0,0];
-page(`<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><b>${s.mode===-2?'Revisão':s.mode===-1?'Treino diário':'Treino livre'}</b><small>${s.pos+s.offset+1} / ${s.qs.length+s.offset}</small></div><div class="bar"><div style="width:${100*(s.offset+s.pos)/(s.offset+s.qs.length)}%"></div></div><div class="panel center"><span class="tag" style="color:${colors[i]}">${names[i]} ${q.topic?'• '+q.topic:''}</span>
-<h2 class="${q.text.length<28?'task':''}" id="prompt">${i===2?'Memorize os dígitos':q.text}</h2>
-${i===2?'<div id="memory"><p>A sequência ficará visível por '+(q.duration/1000).toLocaleString('pt-BR')+' segundos.</p><button class="cta" onclick="reveal()">Mostrar sequência</button></div>':''}
-<form id="answer" ${i===2?'hidden':''} onsubmit="check();return false">
-${i===1?`<p>Toque nas peças para aproximá-las da barra central.</p><div class="board" id="board"></div><div id="value"></div><details><summary>Como usar o soroban</summary>Da direita para a esquerda, as colunas indicam unidade, dezena, centena e milhar. Só contam as peças junto à barra. A superior vale 5 e cada inferior vale 1. Para formar 7, toque na superior e na segunda inferior.</details>`:'<input required id="num" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]+" placeholder="Sua resposta" aria-label="Sua resposta"><br>'}
-${q.tip?'<details><summary>Ver explicação</summary>'+q.tip+'</details>':''}<button class="cta">Conferir →</button></form><div id="feedback" aria-live="polite"></div></div></div>`);
-if(i===1)board();else if(i!==2)$('num').focus()}
-function reveal(){let q=session.qs[session.pos];$('memory').hidden=true;$('prompt').textContent=q.ans.split('').join(' ');timer=setTimeout(()=>{$('prompt').textContent=q.text;$('answer').hidden=false;$('num').focus()},q.duration)}
-function check(){
-let s=session;if(s.lock)return;s.lock=true;
-let q=s.qs[s.pos],v=q.i===1?String(Number(digits.join(''))):$('num').value,ok=v===q.ans;
-let d=db.days[day()]??={daily:0,round:0};if(s.mode===-1&&s.date===day()){if(d.daily<10)d.daily++;if(s.pos===s.qs.length-1)d.round++}
-db.stats[q.i][1]++;if(ok){s.score++;db.stats[q.i][0]++;db.errors=db.errors.filter(x=>x!==q)}else if(!db.errors.includes(q)){db.errors.push(q)}else{db.errors=db.errors.filter(x=>x!==q);db.errors.push(q)}
-save();$('answer').hidden=true;document.querySelector('.xp').textContent='★ '+totals()[0]*10+' XP';
-$('feedback').innerHTML=`<div class="note"><b style="color:${ok?'var(--l)':'#ffba8c'}">${ok?'Acertou! +10 XP':'Sua resposta foi '+v+'. Tente de novo na revisão.'}</b><p>Resposta correta <b>${q.ans}</b></p>${q.why}</div><button id="next" class="cta" onclick="advance()">${s.pos+1===s.qs.length?'Ver resultado':'Próximo'} →</button>`;$('next').focus()}
-function advance(){let s=session;if(++s.pos<s.qs.length)return show();page(`<div class="wrap panel center"><span class="tag" style="color:var(--l)">+${10*s.score} XP</span><h2>Sessão concluída!</h2><p>Você acertou ${s.score} de ${s.qs.length} nesta sessão.</p><button class="cta" onclick="home()">Voltar ao início</button> <button class="ghost" onclick="progress()">Ver progresso</button></div>`)}
-home()
-</script></html>
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Soma • Academia de matemática</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#101216" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <body>
+    <header>
+      <nav>
+        <button class="brand" onclick="home()">
+          <span class="logo"><i></i><i></i><i></i><i></i></span>Soma</button
+        ><button id="inicio" onclick="home()">Início</button
+        ><button id="prog" onclick="progress()">Progresso</button
+        ><span class="xp"></span>
+      </nav>
+    </header>
+    <main></main>
+    <p id="msg"></p>
+    <template id="runner"
+      ><svg
+        class="art"
+        viewBox="0 0 450 300"
+        fill="none"
+        stroke="#15171b"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <g stroke-width="2" opacity=".24">
+          <circle cx="245" cy="150" r="142" />
+          <circle cx="245" cy="150" r="122" />
+          <path
+            d="M10 120h126M54 140h90M25 191h120M90 205h110M300 75h112M322 90h63"
+          />
+        </g>
+        <ellipse
+          fill="#121417"
+          opacity=".15"
+          stroke="none"
+          cx="238"
+          cy="268"
+          rx="137"
+          ry="10"
+        />
+        <g fill="white">
+          <path
+            d="M97 46q0 20 19 21-19 0-19 20 0-20-19-20 19-1 19-21M380 155q0 20 19 21-19 0-19 20 0-20-19-20 19-1 19-21"
+            stroke-width="3"
+          />
+        </g>
+        <path
+          d="M346 28v23m-11-11h22M58 221l14 14m0-14-14 14"
+          stroke-width="6"
+        />
+        <path
+          d="M218 178Q178 250 130 189M231 179Q282 151 310 232M192 107Q154 88 131 143M290 126Q332 165 344 105"
+          stroke-width="17"
+        />
+        <g fill="#fff">
+          <path d="M145 138q13 22-4 26-2 16-20 9-27-3-11-30 7-16 35-5Z" />
+          <path d="M337 111q-23-11-12-20-2-20 16-15 18-8 22 10 8 9-6 26Z" />
+        </g>
+        <g fill="#a993ff">
+          <path d="M146 184l-24-16q-28 3-29 43 2 25 28 9Z" />
+          <path d="M284 226l35-14q35-15 41 21l-60 25Z" />
+        </g>
+        <path
+          d="M292 251l68-27 4 11-67 28ZM121 167q-26 11-19 57l-11-1q-9-51 22-62Z"
+          fill="white"
+        />
+        <path d="M225 33h94l-60 80h66L184 241l27-92h-65Z" fill="#16181c" />
+        <path d="M215 25h94l-60 80h66L174 233l27-92h-65Z" fill="#fff9df" />
+        <g fill="#15171b" stroke="none" transform="skewX(-10)">
+          <ellipse cx="226" cy="91" rx="6" ry="13" />
+          <ellipse cx="251" cy="91" rx="6" ry="13" />
+        </g>
+        <path d="M198 111q9 22 30 4" stroke-width="4" /></svg
+    ></template>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
