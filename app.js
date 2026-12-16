@@ -60,7 +60,7 @@ function page(html, tab) {
   document.body.classList.remove("quiet");
   main.innerHTML = html;
   document.body.classList.toggle("playing", !!$("exercise"));
-  for (const id of ["inicio", "treinos", "prog", "visual"]) {
+  for (const id of ["inicio", "treinos", "prog", "estudar"]) {
     $(id).classList.toggle("active", id === tab);
     if (id === tab) $(id).setAttribute("aria-current", "page");
     else $(id).removeAttribute("aria-current");
@@ -157,7 +157,7 @@ function show() {
   s.lock = false;
 
   if (i === 1) resetBoard(q.rods || 4);
-  page(`<div class="wrap"><div class="line">${s.mode === -14 ? '<button class="ghost" onclick="endEndless()">Encerrar</button>' : '<button class="ghost" onclick="home()">← Início</button>'}<b>${specials[s.mode] || (s.mode === -3 ? "Meu treino" : s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre")}</b><small>${s.mode === -14 ? "Nº " + (s.count + 1) : s.limit ? s.score + " pts" : s.pos + s.offset + 1 + " / " + (s.qs.length + s.offset)}</small></div>${s.mode === -14 ? `<div class="liveScore" id="liveScore">${s.score} acertos em ${s.count} · +${10 * s.score} XP</div>` : `<div class="bar"><div style="width:${s.limit ? (100 * s.activeMs) / s.limit : (100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div>`}${clockBar()}<div class="panel center" id="exercise"><span class="tag" style="color:${colors[i]}">${names[q.i]} ${q.level != null ? "· " + levels[q.level] : ""} ${q.topic ? "• " + q.topic : ""}</span>
+  page(`<div class="wrap"><div class="line">${s.mode === -21 ? '<button class="ghost" onclick="studyPage()">← Estudar</button>' : s.mode === -14 ? '<button class="ghost" onclick="endEndless()">Encerrar</button>' : '<button class="ghost" onclick="home()">← Início</button>'}<b>${specials[s.mode] || (s.mode === -3 ? "Meu treino" : s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre")}</b><small>${s.mode === -14 ? "Nº " + (s.count + 1) : s.limit ? s.score + " pts" : s.pos + s.offset + 1 + " / " + (s.qs.length + s.offset)}</small></div>${s.mode === -14 ? `<div class="liveScore" id="liveScore">${s.score} acertos em ${s.count} · +${10 * s.score} XP</div>` : `<div class="bar"><div style="width:${s.limit ? (100 * s.activeMs) / s.limit : (100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div>`}${clockBar()}<div class="panel center" id="exercise"><span class="tag" style="color:${colors[i]}">${names[q.i]} ${q.level != null ? "· " + levels[q.level] : ""} ${q.topic ? "• " + q.topic : ""}</span>
 <h2 class="${q.text.length < 28 ? "task" : ""}" id="prompt">${q.voice ? "Cálculo por áudio" : q.size ? "Memorize o padrão" : q.flash ? "Some os números" : q.frames ? "Some as imagens" : i === 2 ? "Memorize os dígitos" : q.text}</h2>
 ${q.search ? searchBoard(q) : ""}
 ${q.voice ? '<p id="voiceStatus"></p>' + voiceButtons() : ""}
@@ -255,6 +255,7 @@ function check() {
     db.errors = db.errors.filter((x) => x !== q);
     db.errors.push(q);
   }
+  if (s.mode === -21 && s.pos === s.qs.length - 1) finishStudy(s);
   save();
   cue(ok);
   if (!s.limit && !db.focus) announce(before);
@@ -297,7 +298,7 @@ function advance() {
   if (++s.pos < s.qs.length) return show();
   if (s.mode === -5) return diagnosis();
   page(
-    `<div class="wrap panel center"><span class="tag" style="color:var(--l)">+${10 * s.score} XP</span><h2>${s.mode === -7 ? (s.unlocked ? "Dia concluído!" : s.score < 4 ? "Tente mais uma vez" : "Prática concluída!") : "Sessão concluída!"}</h2>${s.mode === -7 ? '<button class="ghost" onclick="trail()">Voltar à trilha</button>' : ""}${[-2, -8].includes(s.mode) ? '<button class="ghost" onclick="reviewPage()">Ver próximas revisões</button>' : ""}<p>Você acertou ${s.score} de ${s.qs.length} nesta sessão.</p><h2>${duration(s.activeMs)} de treino ativo</h2><p>Média de ${(s.activeMs / 1000 / s.qs.length).toFixed(1).replace(".", ",")} s por questão</p>${s.mode === -19 ? '<button class="ghost" onclick="adaptivePage()">Ver plano de hoje →</button>' : ""}${s.mode === -11 ? duelResult(s) : ""}${timeGoal()}${db.errors.length ? '<button class="ghost" onclick="start(-2)">Revisar erros</button>' : ""} <button class="cta" onclick="home()">Voltar ao início</button> <button class="ghost" onclick="progress()">Ver progresso</button></div>`,
+    `<div class="wrap panel center"><span class="tag" style="color:var(--l)">+${10 * s.score} XP</span><h2>${s.mode === -7 ? (s.unlocked ? "Dia concluído!" : s.score < 4 ? "Tente mais uma vez" : "Prática concluída!") : "Sessão concluída!"}</h2>${s.mode === -7 ? '<button class="ghost" onclick="trail()">Voltar à trilha</button>' : ""}${[-2, -8].includes(s.mode) ? '<button class="ghost" onclick="reviewPage()">Ver próximas revisões</button>' : ""}<p>Você acertou ${s.score} de ${s.qs.length} nesta sessão.</p><h2>${duration(s.activeMs)} de treino ativo</h2><p>Média de ${(s.activeMs / 1000 / s.qs.length).toFixed(1).replace(".", ",")} s por questão</p>${s.mode === -21 ? studyResult(s) : ""}${s.mode === -19 ? '<button class="ghost" onclick="adaptivePage()">Ver plano de hoje →</button>' : ""}${s.mode === -11 ? duelResult(s) : ""}${timeGoal()}${db.errors.length ? '<button class="ghost" onclick="start(-2)">Revisar erros</button>' : ""} <button class="cta" onclick="home()">Voltar ao início</button> <button class="ghost" onclick="progress()">Ver progresso</button></div>`,
   );
 }
 if (navigator.userAgent.includes("SomaAndroid/")) {

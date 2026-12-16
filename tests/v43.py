@@ -75,7 +75,9 @@ with sync_playwright() as playwright:
     assert "+10 XP" in page.inner_text("#liveScore")
     tap("main .ghost")
     assert "1 de 1" in page.inner_text("main")
-    tap("#visual")
+    tap("#treinos")
+    tap(".filters button:last-child")
+    tap("#catalog [data-n='30']")
     tap(".prefs .ghost")
     assert js("!db.theme&&!db.big&&!db.plain")
     for width in (320, 360, 390, 761, 820, 1024, 1280):

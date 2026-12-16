@@ -161,6 +161,25 @@ function validBackup(raw) {
       check(
         arr(d[key], n) && d[key].every((a) => Array.isArray(a) && a.every(num)),
       );
+  if (d.studied != null)
+    check(
+      obj(d.studied) &&
+        Object.entries(d.studied).every(([key, v]) => {
+          if (!/^\d-\d$/.test(key)) return false;
+          const [id, part] = key.split("-").map(Number);
+          return (
+            !!topics[id]?.[4][part] &&
+            obj(v) &&
+            date(v.due) &&
+            lvl(v.interval) &&
+            lvl(v.level) &&
+            Number.isInteger(v.score) &&
+            v.score >= 0 &&
+            v.score <= 5 &&
+            (v.avg === null || num(v.avg))
+          );
+        }),
+    );
   if (d.theme != null) check([0, 1, 2, 3].includes(d.theme));
   for (const key of ["big", "plain"])
     if (d[key] != null) check(typeof d[key] === "boolean");

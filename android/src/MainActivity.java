@@ -247,7 +247,7 @@ public final class MainActivity extends Activity {
         toggle.setOnCheckedChangeListener((v,on) -> prefs.edit().putBoolean("auto",on).apply());
         AlertDialog.Builder dialog = new AlertDialog.Builder(this)
             .setTitle("Atualizações do Soma")
-            .setMessage("APK 4.3.0  ·  Conteúdo " + active.revision +
+            .setMessage("APK 4.4.0  ·  Conteúdo " + active.revision +
                 "\n\nAo abrir o app, procure treinos e melhorias assinados no GitHub. Seu progresso fica neste celular.")
             .setView(toggle)
             .setNegativeButton("Fechar", null)

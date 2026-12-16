@@ -1,4 +1,4 @@
-# Soma 4.3
+# Soma 4.4
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -13,10 +13,28 @@ O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo con
 - **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.
 - **Treinos** permite buscar por número ou nome, inclusive sem acentos. Use os filtros Prática, Evolução e Ajustes.
 - **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
-- **Visual (30)** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
+- **Estudar** reúne 16 técnicas de cálculo mental, com exemplos resolvidos e séries de cinco exercícios.
+- **Treinos → Ajustes → Aparência (30)** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
 - **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
 
 O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
+
+## Estudar cálculo mental rápido
+
+Abra um assunto e escolha uma técnica. Experimente resolver a conta antes de avançar pelos três passos. No ábaco, observe as colunas de dezenas e unidades e toque nas peças. Na prática, responda sem consultar o exemplo. O relógio registra o tempo sem impor limite.
+
+O app guarda a última série por técnica e compara o tempo dos acertos quando o nível coincide. Um acerto rápido não compensa uma queda na precisão. Séries concluídas contam para o indicador de técnicas praticadas. Depois de duas técnicas, **Misturar técnicas** alterna o que você já praticou. Antes disso, oferece uma seleção inicial.
+
+Após a primeira série, a revisão é sugerida para o dia seguinte. Pelo menos quatro acertos em cinco na revisão devida, após uma série com o mesmo desempenho mínimo no mesmo nível, ampliam o intervalo para três dias e depois sete. Abaixo desse limiar ou ao trocar de nível, o intervalo volta a um dia. As revisões ficam no topo de Estudar.
+
+### Referências
+
+- [IES, Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) orienta a alternância entre exemplos e resolução, a recuperação de memória e a distribuição da prática.
+- [EEF, Improving Mathematics in Key Stages 2 and 3](https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/maths-ks-2-3) discute representações concretas e visuais como apoio à compreensão.
+- [Rohrer e Taylor, The shuffling of mathematics problems improves learning](https://doi.org/10.1007/s11251-007-9015-8) compara condições de prática em testes posteriores, incluindo exercícios misturados.
+- [IES, Assisting Students Struggling with Mathematics](https://ies.ed.gov/ncee/wwc/PracticeGuide/26) descreve o uso de atividades cronometradas para desenvolver fluência no contexto escolar.
+
+Essas referências orientam o desenho do estudo. A seleção de atalhos, os intervalos e as metas são decisões do Soma. Os estudos não avaliaram o app nem garantem um ganho específico de velocidade individual.
 
 ## Explorar treinos
 
@@ -85,6 +103,7 @@ O histórico fica no localStorage do navegador, na chave somaV1. A troca de ende
 ## Desenvolvimento
 
 - index.html e style.css definem a estrutura e a apresentação.
+- study.js reúne as técnicas, exemplos, exercícios e revisões de cálculo rápido.
 - visual.js define ícones, preferências, navegação, mapa de domínio e controles de resposta.
 - questions.js gera exercícios e explicações por nível.
 - app.js controla navegação, correção, pontuação e progresso.
@@ -106,6 +125,7 @@ python tests/v4.py
 python tests/v41.py
 python tests/v42.py
 python tests/v43.py
+python tests/v44.py
 python tests/listening.py
 ```
 

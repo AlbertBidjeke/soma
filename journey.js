@@ -16,6 +16,7 @@ const specials = {
   [-18]: "Concentração",
   [-19]: "Plano de hoje",
   [-20]: "Operações",
+  [-21]: "Prática",
 };
 const stages = [
   "Primeiros passos",
@@ -77,9 +78,9 @@ function area(title, body, back = "hub") {
   else if (["hub", "home", "progress"].includes(back)) back = originPage;
 
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.3</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.4</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
     title === "Aparência"
-      ? "visual"
+      ? "treinos"
       : [
             "Níveis e patentes",
             "Mapa de domínio",
@@ -338,6 +339,7 @@ function lesson(stage) {
   );
 }
 function specialQuestion(s, i) {
+  if (s.mode === -21) return studyQuestion(s);
   if (s.mode === -20)
     return { ...question(0, s.op ?? s.pos % 4, s.level), level: s.level };
   if (s.mode <= -13) return mobileQuestion(s, i);

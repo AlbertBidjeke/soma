@@ -22,7 +22,7 @@ function setupDock() {
     ["inicio", "home", "Início", "home"],
     ["treinos", "catalog", "Treinos", "hub"],
     ["prog", "graph", "Progresso", "progress"],
-    ["visual", "palette", "Visual", "visualPage"],
+    ["estudar", "book", "Estudar", "studyPage"],
   ]
     .map(
       ([id, key, label, action]) =>

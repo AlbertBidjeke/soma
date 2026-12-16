@@ -2226,3 +2226,137 @@ select,
     top: 8%;
   }
 }
+
+/* Estudar · leitura em uma coluna e prática sem consulta */
+.library > p,
+.lesson > p,
+.drill p {
+  margin: 10px 0 16px;
+  line-height: 1.55;
+}
+.library .tag {
+  letter-spacing: 0.8px;
+}
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 10px;
+  margin: 15px auto;
+}
+.subjects button,
+.mix {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: 18px;
+  background: var(--p);
+  border: 1px solid var(--b);
+}
+.subjects button > div,
+.mix div {
+  flex: 1;
+}
+.subjects small,
+.mix small {
+  display: block;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.mathGlyph {
+  font-size: 28px;
+  background: color-mix(in srgb, var(--tint) 12%, var(--p));
+  color: var(--tint);
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.mathGlyph svg {
+  width: 38px;
+}
+.subjectCount {
+  font-size: 13px;
+  color: var(--tint);
+}
+.mix {
+  width: 100%;
+  background: color-mix(in srgb, var(--l) 8%, var(--p));
+  color: var(--l);
+}
+.mix svg {
+  margin: 0 10px;
+}
+.lesson h1 {
+  margin: 16px 0;
+}
+.lesson .filters button {
+  padding: 6px;
+}
+.lesson .filters button[aria-pressed="false"] {
+  border: 1px solid var(--b);
+}
+#walk {
+  margin: 16px auto;
+}
+#walk h2 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.large #walk h2 {
+  font-size: 36px;
+}
+.stepText {
+  line-height: 1.5;
+  min-height: 62px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 600;
+  margin: 14px auto;
+}
+#walk .revealStep {
+  border-color: var(--l);
+  color: var(--l);
+}
+#walk button:disabled {
+  opacity: 0.5;
+}
+#walk .instrument .tools,
+#walk .instrument details,
+#walk #value {
+  display: none;
+}
+#walk .board {
+  margin-bottom: 0;
+}
+.drill .cta {
+  width: 100%;
+  margin: 16px auto;
+}
+.drill .line {
+  font-weight: 600;
+}
+@media (max-width: 470px) {
+  .subjects button {
+    padding: 12px;
+    gap: 10px;
+  }
+  .mathGlyph {
+    width: 40px;
+    height: 40px;
+  }
+  .subjects small {
+    font-size: 12px;
+  }
+  .lesson .filters button {
+    font-size: 13px;
+  }
+  .library .tag {
+    font-size: 11px;
+  }
+}
