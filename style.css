@@ -371,7 +371,7 @@ summary {
     gap: 9px;
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   nav {
     height: 68px;
     gap: 16px;
@@ -502,4 +502,307 @@ summary {
 .pillar div {
   background: var(--l);
   width: 100%;
+}
+body {
+  font-family: system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 0, #1e2228, transparent 55%), #101216;
+  min-height: 100vh;
+}
+.brand sup {
+  font-size: 11px;
+  color: var(--l);
+  background: #303725;
+  letter-spacing: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: 2.3fr 1fr;
+  gap: 18px;
+}
+.hero {
+  padding: 32px;
+}
+.hero h1 {
+  font-size: clamp(36px, 4.4vw, 57px);
+}
+.hero p {
+  max-width: 54%;
+  font-size: 15px;
+}
+aside {
+  background: linear-gradient(130deg, #262931, #191c22);
+  border: 1px solid #3a3e47;
+  border-radius: 24px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+aside b,
+.change {
+  color: var(--l);
+}
+.segments {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 24px;
+}
+.segments span {
+  background: #454955;
+  border-radius: 3px;
+  flex: 1;
+  height: 9px;
+}
+.segments .done {
+  background: var(--l);
+}
+.focus {
+  text-align: left;
+  font-size: 19px;
+  margin: 3px 0 22px;
+  letter-spacing: -0.6px;
+}
+aside .ghost {
+  background: #383c47;
+}
+.card {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--accent) 9%, #191b21),
+    #191b21 68%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.card small {
+  margin-bottom: 16px;
+  text-align: left;
+}
+.badge {
+  font-size: 12px;
+  margin-top: auto;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+.footrow,
+.choice,
+.tools,
+.choice label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footrow,
+.choice {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.footrow {
+  margin: 18px 0;
+}
+.choice {
+  padding: 13px 0;
+  border-bottom: 1px solid #383b43;
+}
+.choice label {
+  font-weight: 600;
+  cursor: pointer;
+}
+.choice svg {
+  width: 32px;
+}
+.choice input {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  accent-color: var(--l);
+}
+.tools {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tools button {
+  padding: 10px;
+  font-size: 13px;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#value {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #ffbb8b;
+}
+.rod {
+  width: min(13vw, 66px);
+}
+.rod span {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  font-weight: bold;
+  font-size: 12px;
+  color: #b7bfd1;
+}
+.board {
+  margin-top: 34px;
+  border-color: #474d58;
+}
+.bead.on {
+  background: linear-gradient(#ffd0aa, #f59557);
+}
+.instrument details {
+  margin: 15px auto;
+  text-align: center;
+  max-width: 490px;
+}
+@media (max-width: 960px) {
+  .dashboard {
+    grid-template-columns: 1.9fr 1fr;
+  }
+  .hero,
+  aside {
+    padding: 20px;
+  }
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+  .stat {
+    gap: 6px;
+  }
+  .hero .cta {
+    padding: 14px;
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .dashboard {
+    display: block;
+  }
+  aside {
+    margin-top: 12px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 15px;
+    border-radius: 18px;
+  }
+  aside .line,
+  .segments {
+    grid-column: 1/-1;
+  }
+  aside small {
+    display: none;
+  }
+  .segments,
+  .focus {
+    margin: 0;
+  }
+  .focus {
+    font-size: 15px;
+  }
+  aside .ghost {
+    font-size: 13px;
+    padding: 10px 5px;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .brand sup {
+    display: none;
+  }
+  .footrow {
+    justify-content: center;
+    text-align: center;
+  }
+  .card:last-child {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 10px;
+    align-items: center;
+  }
+  .card:last-child svg {
+    grid-row: 1/3;
+    margin: 0;
+  }
+  .card:last-child small {
+    margin: 0;
+    grid-column: 2;
+  }
+  .card:last-child .badge {
+    grid-column: 3;
+    grid-row: 1/3;
+    margin: auto;
+  }
+  .card:last-child .arrow {
+    display: none;
+  }
+  .card {
+    padding: 13px;
+  }
+  .card strong {
+    font-size: 16px;
+  }
+  .tools button {
+    padding: 8px;
+  }
+  .tag {
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 440px) {
+  nav {
+    gap: 10px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 20px;
+  }
+  .hero {
+    padding: 18px 14px;
+  }
+  .hero h1 {
+    font-size: 30px;
+  }
+  .hero .cta {
+    padding: 12px;
+  }
+  .choice label {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .choice select {
+    max-width: 130px;
+  }
+  .choice svg {
+    width: 24px;
+  }
+  .stat small {
+    font-size: 11px;
+  }
+  .stat {
+    padding: 10px 1px;
+  }
+  .wrap .line {
+    font-size: 14px;
+  }
+  .card:last-child .badge {
+    font-size: 10px;
+  }
+  .panel h2 {
+    font-size: 21px;
+  }
 }

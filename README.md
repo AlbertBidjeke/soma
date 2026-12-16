@@ -1,6 +1,13 @@
-# Soma
+# Soma 3.0
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
+
+## Escolha seu treino
+
+- **Adaptativo** é o padrão. Cada habilidade começa no nível salvo na versão 2 ou no básico. A cada cinco respostas na habilidade, o app sobe um nível com quatro ou cinco acertos, mantém com três e desce com até dois. Há três níveis. Revisões e sessões de nível fixo não alteram essa contagem.
+- **Montar meu treino** combina as habilidades escolhidas em rodízio, com 5, 10, 15 ou 20 questões. Escolha uma operação de cálculo ou uma modalidade de ábaco. O app guarda a última configuração e sugere inicialmente habilidades novas ou de menor precisão.
+- **Soroban livre** permite explorar quatro ou seis colunas, ocultar o valor, desfazer movimentos e acompanhar o exemplo de 27 + 8. Mudar a quantidade de colunas zera o ábaco. Nos treinos pontuados, o nível avançado usa seis colunas.
+- O painel **Plano de hoje** mostra a meta do treino diário e dá prioridade à revisão de erros. A prática livre não conta para essa meta.
 
 ## Executar localmente
 
@@ -20,7 +27,9 @@ O histórico fica no localStorage do navegador, na chave somaV1. A troca de ende
 
 - index.html e style.css definem a estrutura e a apresentação.
 - questions.js gera exercícios e explicações por nível.
-- app.js controla navegação, treino, soroban e progresso.
+- app.js controla navegação, correção, pontuação e progresso.
+- training.js monta as sessões e ajusta a dificuldade.
+- soroban.js implementa o instrumento, os desafios e a demonstração.
 - sw.js armazena os arquivos para uso offline. Atualize a versão do cache ao publicar alterações.
 
 ## Testes
@@ -31,12 +40,11 @@ Em um ambiente virtual Python, na raiz do projeto, execute
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
+python tests/v3.py
 ```
 
 O teste usa uma sessão temporária e verifica o treino em tela de 360 px, revisão de erro, contagem de acertos, persistência e recarga sem rede.
 
-## Próximas etapas propostas
+O segundo teste simula dados da versão 2, valida o ajuste de nível e o treino personalizado, verifica os controles do soroban e confere 300 exercícios de ábaco.
 
-1. Criar aulas guiadas e exemplos visuais para o soroban.
-2. Adaptar a dificuldade por habilidade com base em acertos recentes.
-3. Permitir exportar e restaurar o progresso entre dispositivos.
+Para atualizar uma instalação da versão 2, use o mesmo endereço, abra o app com internet, feche todas as abas do Soma e abra novamente. O novo cache é ativado quando a versão anterior deixa de estar em uso.

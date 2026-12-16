@@ -1,0 +1,96 @@
+const levels = ["Básico", "Intermediário", "Avançado"];
+function difficulty(i) {
+  return db.auto ? db.skills[i].level : db.level;
+}
+function learn(q, ok) {
+  if (!db.auto || session.mode === -2) return "";
+  const skill = db.skills[q.i];
+  skill.batch.push(Number(ok));
+  if (skill.batch.length < 5) return "";
+  const hits = skill.batch.reduce((a, b) => a + b, 0);
+  skill.batch = [];
+  const delta = hits >= 4 ? 1 : hits <= 2 ? -1 : 0;
+  skill.level = Math.max(0, Math.min(2, skill.level + delta));
+  return `<p class="change">${hits}/5 em ${names[q.i]} · ${skill.level === q.level ? "Nível mantido" : "Novo nível"} · ${levels[skill.level]}</p>`;
+}
+function level() {
+  return `<select aria-label="Dificuldade" onchange="db.auto=this.value==='auto';if(!db.auto)db.level=Number(this.value);save();home()"><option value="auto" ${db.auto ? "selected" : ""}>Adaptativo</option>${levels.map((x, i) => `<option value="${i}" ${!db.auto && i === db.level ? "selected" : ""}>${x}</option>`).join("")}</select>`;
+}
+function priorities() {
+  return db.stats
+    .map(([a, b], i) => ({ i, rate: b ? a / b : -1 }))
+    .sort((a, b) => a.rate - b.rate)
+    .map((x) => x.i);
+}
+function dailyPanel(n) {
+  const focus = priorities()[0];
+  return `<aside><div class="line"><span class="tag">Plano de hoje</span><b>${n}/10</b></div>
+ <div class="segments">${Array.from({ length: 10 }, (_, i) => `<span class="${i < n ? "done" : ""}"></span>`).join("")}</div>
+ <small>${db.errors.length ? "Para revisar" : db.stats[focus][1] ? "Menor precisão" : "Explore uma habilidade"}</small>
+ <button class="focus" onclick="start(${db.errors.length ? -2 : focus})">${db.errors.length ? "Revisar erros (" + db.errors.length + ")" : names[focus]} →</button>
+ <button class="ghost" onclick="builder()">＋ &nbsp; Montar meu treino</button></aside>`;
+}
+function builder() {
+  const plan = db.plan || {
+    list: priorities().slice(0, 2),
+    count: 10,
+    op: -1,
+    kind: -1,
+  };
+  page(`<div class="wrap"><button class="ghost" onclick="home()">← Início</button><div class="panel"><span class="tag change">Treino personalizado</span><h2>Monte sua sessão</h2>
+ <p>${db.plan ? "Seu último treino ficou salvo." : "Pré-selecionamos duas habilidades novas ou com menor precisão."} Escolha uma ou mais.</p>
+ <form id="plan" onsubmit="runPlan();return false">
+ ${names
+   .map(
+     (
+       name,
+       i,
+     ) => `<div class="choice"><label><input name="skill" type="checkbox" value="${i}" ${plan.list.includes(i) ? "checked" : ""}>${icon(i)}${name}</label>
+ ${i < 2 ? `<select aria-label="Foco em ${name}" id="pick${i}">${(i ? ["Misto", "Representação", "Adição", "Subtração", "Cadeia"] : ["Misto", "Adição", "Subtração", "Multiplicação", "Divisão", "Vezes 25"]).map((x, j) => `<option value="${j - 1}" ${j - 1 === (i ? plan.kind : plan.op) ? "selected" : ""}>${x}</option>`).join("")}</select>` : ""}</div>`,
+   )
+   .join("")}
+ <label class="line entry">Exercícios<select id="count">${[5, 10, 15, 20].map((v) => `<option ${v === plan.count ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+ <p>${db.auto ? "O nível se ajusta por habilidade." : "Nível fixo · " + levels[db.level]}</p><span id="validation" class="warn" role="alert"></span>
+ <button class="cta">Começar sessão →</button></form></div></div>`);
+}
+function runPlan() {
+  const list = new FormData($("plan")).getAll("skill").map(Number);
+  if (!list.length) {
+    $("validation").textContent = "Escolha pelo menos uma habilidade. ";
+    return;
+  }
+  db.plan = {
+    list,
+    count: +$("count").value,
+    op: +$("pick0").value,
+    kind: +$("pick1").value,
+  };
+  save();
+  start(-3);
+}
+function start(mode) {
+  const date = day(),
+    daily = db.days[date]?.daily || 0;
+  const offset = mode === -1 && daily < 10 ? daily : 0;
+  const list =
+    mode === -3 ? db.plan.list : mode === -1 ? [0, 1, 2, 3, 4] : [mode];
+  const count = mode === -3 ? db.plan.count : mode === -1 ? 10 - offset : 5;
+  const qs =
+    mode === -2
+      ? db.errors.slice(0, 10)
+      : Array.from({ length: count }, (_, j) => ({
+          i: list[(j + offset) % list.length],
+        }));
+  session = { mode, date, offset, qs, pos: 0, score: 0 };
+  show();
+}
+function generate(i) {
+  const l = difficulty(i),
+    plan = session.mode === -3 ? db.plan : null;
+  const k = db.stats[i][1];
+  const q =
+    i === 1
+      ? sorobanQuestion(l, plan?.kind >= 0 ? plan.kind : k % 4)
+      : question(i, i === 0 && plan?.op >= 0 ? plan.op : k, l);
+  return { ...q, level: l };
+}

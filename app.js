@@ -43,6 +43,8 @@ let db = { stats: names.map(() => [0, 0]), days: {}, level: 0, errors: [] },
 try {
   db = JSON.parse(localStorage.getItem("somaV1")) || db;
 } catch {}
+db.auto ??= true;
+db.skills ??= names.map(() => ({ level: db.level, batch: [] }));
 function save() {
   try {
     localStorage.setItem("somaV1", JSON.stringify(db));
@@ -97,33 +99,15 @@ function stats() {
     "</div>"
   );
 }
-function level() {
-  return (
-    '<select aria-label="Dificuldade" onchange="db.level=+this.value;save()">' +
-    ["Básico", "Intermediário", "Avançado"]
-      .map(
-        (x, i) =>
-          "<option " +
-          (i === db.level ? "selected" : "") +
-          ' value="' +
-          i +
-          '">' +
-          x +
-          "</option>",
-      )
-      .join("") +
-    "</select>"
-  );
-}
 function home() {
   let n = db.days[day()]?.daily || 0;
   page(
-    `<div class="hero">${$("runner").innerHTML}<div class="tag">✦ &nbsp; ${n === 10 ? "Meta concluída" : n ? n + " de 10 concluídos" : "Seu desafio de hoje"}</div><h1>Treino diário</h1><p>10 exercícios para treinar 5 habilidades.</p><button class="cta" onclick="start(-1)">${n === 10 ? "Treinar mais" : n ? "Continuar" : "Começar treino"} <span>→</span></button></div>${stats()}<div class="section line"><h2>Treino livre</h2>${level()}</div><div class="grid">${names.map((x, i) => `<button class="card" style="--accent:${colors[i]}" onclick="start(${i})"><span class="arrow">→</span>${icon(i)}<strong>${x}</strong><small>${labels[i]}</small></button>`).join("")}</div><p style="margin-top:22px"><small>O nível escolhido vale para os dois treinos. Cada acerto soma 10 XP.</small></p>`,
+    `<div class="dashboard"><div class="hero">${$("runner").innerHTML}<div class="tag">✦ &nbsp; ${n === 10 ? "Meta concluída" : n ? n + " de 10 concluídos" : "Seu desafio de hoje"}</div><h1>Treino diário</h1><p>10 exercícios para treinar 5 habilidades.</p><button class="cta" onclick="start(-1)">${n === 10 ? "Treinar mais" : n ? "Continuar" : "Começar treino"} <span>→</span></button></div>${dailyPanel(n)}</div>${stats()}<div class="section line"><h2>Treino livre</h2>${level()}</div><div class="grid">${names.map((x, i) => `<button class="card" style="--accent:${colors[i]}" onclick="start(${i})"><span class="arrow">→</span>${icon(i)}<strong>${x}</strong><small>${labels[i]}</small><span class="badge">${levels[difficulty(i)]}</span></button>`).join("")}</div><div class="footrow"><button class="ghost studio" onclick="studio()">Soroban livre · Abrir ábaco →</button><small>${db.auto ? "O nível se ajusta a cada 5 respostas por habilidade." : "O nível fixo vale para todos os treinos."}</small></div>`,
     "inicio",
   );
 }
 function weekly() {
-  const samples = db.speed?.[db.level] || [];
+  const samples = db.speed?.[difficulty(0)] || [];
   const avg = samples.length
     ? (samples.reduce((a, b) => a + b, 0) / samples.length)
         .toFixed(1)
@@ -140,15 +124,15 @@ function weekly() {
       return `<div><small>${date.slice(8)}/${date.slice(5, 7)}</small><div class="pillar"><div style="height:${Math.min(100, answered * 10)}%"></div></div><b>${answered}</b></div>`;
     })
     .join("")}</div><p>Exercícios por dia · barra cheia aos 10</p>
-<div class="note"><b>Cálculo mental · ${["Básico", "Intermediário", "Avançado"][db.level]}</b><p>Tempo médio dos últimos ${samples.length} acertos no nível atual</p><h2>${avg}</h2></div>
+<div class="note"><b>Cálculo mental · ${levels[difficulty(0)]}</b><p>Tempo médio dos últimos ${samples.length} acertos no nível atual</p><h2>${avg}</h2></div>
 <button class="cta" onclick="start(${weakest.i})">${weakest.rate < 0 ? "Experimentar" : "Reforçar"} ${names[weakest.i]} →</button></div>`;
 }
 function progress() {
   page(
-    `<div class="wrap"><h1>Seu progresso</h1>${stats()}${weekly()}<div class="panel"><h2>Acertos por habilidade</h2>${names
+    `<div class="wrap"><h1>Seu progresso</h1>${stats()}${weekly()}<div class="panel"><h2>Acertos por habilidade</h2><p>Em modo adaptativo, 4 ou 5 acertos em 5 respostas sobem um nível. Com até 2 acertos, o nível diminui. Revisões ficam fora do ajuste.</p>${names
       .map((x, i) => {
         let [a, b] = db.stats[i];
-        return `<div class="entry"><div class="line"><b>${x}</b><small>${a} de ${b} acertos</small></div><div class="bar"><div style="background:${colors[i]};width:${b ? (a / b) * 100 : 0}%"></div></div></div>`;
+        return `<div class="entry"><div class="line"><b>${x} · ${levels[difficulty(i)]}</b><small>${a} de ${b} acertos</small></div><div class="bar"><div style="background:${colors[i]};width:${b ? (a / b) * 100 : 0}%"></div></div></div>`;
       })
       .join(
         "",
@@ -156,66 +140,19 @@ function progress() {
     "prog",
   );
 }
-function start(mode) {
-  let date = day(),
-    offset = mode === -1 ? db.days[date]?.daily || 0 : 0;
-  if (offset === 10) offset = 0;
-  let qs =
-    mode === -2
-      ? db.errors.slice(0, 10)
-      : Array.from({ length: mode === -1 ? 10 - offset : 5 }, (_, j) => {
-          let z = j + offset,
-            i = mode < 0 ? z % 5 : mode;
-          return question(
-            i,
-            mode < 0
-              ? Math.floor(z / 5) +
-                  new Date().getDate() +
-                  (db.days[date]?.round || 0) * 2
-              : j,
-            db.level,
-          );
-        });
-  session = { mode, date, offset, qs, pos: 0, score: 0 };
-  show();
-}
-let digits;
-function board() {
-  let v = digits.join("");
-  $("board").innerHTML = digits
-    .map(
-      (d, j) =>
-        `<div class="rod">${[0, 1, 2, 3, 4]
-          .map((n) => {
-            let active = n ? n <= d % 5 : d >= 5;
-            return `<button type="button" aria-pressed="${active}" aria-label="${["Milhar", "Centena", "Dezena", "Unidade"][j]} peça ${n || "superior"}" class="bead ${active ? "on" : ""}" style="top:${n ? 72 + (n - 1) * 27 + (active ? 0 : 37) : active ? 35 : 2}px" onclick="move(${j},${n})"></button>`;
-          })
-          .join("")}</div>`,
-    )
-    .join("");
-  $("value").textContent = "Valor atual • " + Number(v);
-}
-function move(j, n) {
-  let d = digits[j];
-  digits[j] = n
-    ? d - (d % 5) + (n <= d % 5 ? n - 1 : n)
-    : d >= 5
-      ? d - 5
-      : d + 5;
-  board();
-}
 function show() {
-  let s = session,
-    q = s.qs[s.pos],
+  let s = session;
+  if (s.mode !== -2) s.qs[s.pos] = generate(s.qs[s.pos].i);
+  let q = s.qs[s.pos],
     i = q.i;
   s.lock = false;
   s.started = performance.now();
-  digits = [0, 0, 0, 0];
-  page(`<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><b>${s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre"}</b><small>${s.pos + s.offset + 1} / ${s.qs.length + s.offset}</small></div><div class="bar"><div style="width:${(100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div><div class="panel center"><span class="tag" style="color:${colors[i]}">${names[i]} ${q.topic ? "• " + q.topic : ""}</span>
+  if (i === 1) resetBoard(q.rods || 4);
+  page(`<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><b>${s.mode === -3 ? "Meu treino" : s.mode === -2 ? "Revisão" : s.mode === -1 ? "Treino diário" : "Treino livre"}</b><small>${s.pos + s.offset + 1} / ${s.qs.length + s.offset}</small></div><div class="bar"><div style="width:${(100 * (s.offset + s.pos)) / (s.offset + s.qs.length)}%"></div></div><div class="panel center"><span class="tag" style="color:${colors[i]}">${names[i]} ${q.level != null ? "· " + levels[q.level] : ""} ${q.topic ? "• " + q.topic : ""}</span>
 <h2 class="${q.text.length < 28 ? "task" : ""}" id="prompt">${i === 2 ? "Memorize os dígitos" : q.text}</h2>
 ${i === 2 ? '<div id="memory"><p>A sequência ficará visível por ' + (q.duration / 1000).toLocaleString("pt-BR") + ' segundos.</p><button class="cta" onclick="reveal()">Mostrar sequência</button></div>' : ""}
 <form id="answer" ${i === 2 ? "hidden" : ""} onsubmit="check();return false">
-${i === 1 ? `<p>Toque nas peças para aproximá-las da barra central.</p><div class="board" id="board"></div><div id="value"></div><details><summary>Como usar o soroban</summary>Da direita para a esquerda, as colunas indicam unidade, dezena, centena e milhar. Só contam as peças junto à barra. A superior vale 5 e cada inferior vale 1. Para formar 7, toque na superior e na segunda inferior.</details>` : '<input required id="num" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]+" placeholder="Sua resposta" aria-label="Sua resposta"><br>'}
+${i === 1 ? boardMarkup() : '<input required id="num" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]+" placeholder="Sua resposta" aria-label="Sua resposta"><br>'}
 ${q.tip ? "<details><summary>Ver explicação</summary>" + q.tip + "</details>" : ""}<button class="cta">Conferir →</button></form><div id="feedback" aria-live="polite"></div></div></div>`);
   if (i === 1) board();
   else if (i !== 2) $("num").focus();
@@ -248,10 +185,11 @@ function check() {
   d.hits = (d.hits || 0) + Number(ok);
   if (q.i === 0 && ok && s.mode !== -2) {
     db.speed ??= [[], [], []];
-    let samples = db.speed[db.level];
+    let samples = db.speed[q.level];
     samples.push(seconds);
     if (samples.length > 20) samples.shift();
   }
+  const change = learn(q, ok);
   db.stats[q.i][1]++;
   if (ok) {
     s.score++;
@@ -267,14 +205,14 @@ function check() {
   $("answer").hidden = true;
   document.querySelector(".xp").textContent = "★ " + totals()[0] * 10 + " XP";
   $("feedback").innerHTML =
-    `<div class="note"><b style="color:${ok ? "var(--l)" : "#ffba8c"}">${ok ? "Acertou! +10 XP" : "Sua resposta foi " + v + ". Tente de novo na revisão."}</b><p>Resposta correta <b>${q.ans}</b> · ${seconds.toFixed(1).replace(".", ",")} s</p>${q.why}</div><button id="next" class="cta" onclick="advance()">${s.pos + 1 === s.qs.length ? "Ver resultado" : "Próximo"} →</button>`;
+    `<div class="note"><b style="color:${ok ? "var(--l)" : "#ffba8c"}">${ok ? "Acertou! +10 XP" : "Sua resposta foi " + v + ". Tente de novo na revisão."}</b><p>Resposta correta <b>${q.ans}</b> · ${seconds.toFixed(1).replace(".", ",")} s</p>${q.why}${change}</div><button id="next" class="cta" onclick="advance()">${s.pos + 1 === s.qs.length ? "Ver resultado" : "Próximo"} →</button>`;
   $("next").focus();
 }
 function advance() {
   let s = session;
   if (++s.pos < s.qs.length) return show();
   page(
-    `<div class="wrap panel center"><span class="tag" style="color:var(--l)">+${10 * s.score} XP</span><h2>Sessão concluída!</h2><p>Você acertou ${s.score} de ${s.qs.length} nesta sessão.</p><button class="cta" onclick="home()">Voltar ao início</button> <button class="ghost" onclick="progress()">Ver progresso</button></div>`,
+    `<div class="wrap panel center"><span class="tag" style="color:var(--l)">+${10 * s.score} XP</span><h2>Sessão concluída!</h2><p>Você acertou ${s.score} de ${s.qs.length} nesta sessão.</p>${db.errors.length ? '<button class="ghost" onclick="start(-2)">Revisar erros</button>' : ""} <button class="cta" onclick="home()">Voltar ao início</button> <button class="ghost" onclick="progress()">Ver progresso</button></div>`,
   );
 }
 home();

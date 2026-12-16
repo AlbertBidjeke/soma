@@ -49,18 +49,6 @@ function question(i, k, l) {
         );
     }
   }
-  if (i === 1) {
-    let x = rand(12, [99, 490, 4600][l]),
-      y = rand(2, [8, 99, 4000][l]),
-      t = l || k % 2 ? x + y : x;
-    return q(
-      t === x ? "Represente " + x : x + " + " + y,
-      t,
-      "Da esquerda para a direita, ajuste os dígitos " +
-        String(t).padStart(4, "0").split("").join(" · ") +
-        ". Para 5 ou mais, ative a peça superior e complete com as inferiores.",
-    );
-  }
   if (i === 2) {
     let n = 4 + l * 2 + (k % 2),
       s = String(rand(10 ** (n - 1), 10 ** n - 1));
@@ -74,6 +62,8 @@ function question(i, k, l) {
     };
   }
   if (i === 3) {
+    a += l * 8;
+    b += l * 3;
     let step = b + 6 * l;
     switch ((k + l) % 5) {
       case 0:
