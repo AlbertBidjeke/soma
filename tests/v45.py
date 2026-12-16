@@ -61,7 +61,7 @@ with sync_playwright() as pw:
     assert js("session.qs[0].text") != sample["text"]
     page.tap("#estudar")
     page.fill("#studyFind", "logica")
-    assert page.locator("#studyResults button").count() == 5
+    assert page.locator("#studyResults button").count() == 6
     page.tap("#studyResults button:nth-child(4)")
     page.tap(".drill .cta")
     assert js("session.qs[0].i===3")

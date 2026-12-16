@@ -1,4 +1,4 @@
-# Soma 4.5
+# Soma 4.6
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -15,11 +15,27 @@ O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo con
 - **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.
 - **Treinos** permite buscar por número ou nome, inclusive sem acentos. Use os filtros Prática, Evolução e Ajustes.
 - **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
-- **Estudar** reúne 40 técnicas de cálculo mental, com exemplos resolvidos e séries de cinco exercícios.
+- **Estudar** reúne 52 técnicas em 13 assuntos, com exemplos resolvidos e séries de cinco exercícios.
 - **Treinos → Ajustes → Aparência (30)** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
 - **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
 
 O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
+
+## Novidades da versão 4.6
+
+Em **Estudar**, use a busca ou o filtro **Novas** para encontrar os quatro assuntos que chegaram nesta versão. Em **Treinos**, também é possível procurar pelo número da atividade.
+
+| Atividade | Como praticar |
+| --- | --- |
+| 41 · Matemática védica | Calcule produtos acima e abaixo de 100 e use o atalho para dezenas iguais com unidades que somam 10. |
+| 42 · Quadrados e cubos | Escolha bases de 2 a 20, tente lembrar antes de virar o cartão e repasse os esquecidos. Os cartões registram tempo sem dar XP. |
+| 43 · Escolha o atalho | Identifique qual das três expressões preserva o resultado. Confira a explicação e acompanhe o tempo de decisão. |
+| 44 · Raízes quadradas | Use a reta numérica para encontrar a parte inteira, arredondar ao inteiro mais próximo ou determinar o primeiro decimal sem arredondar. |
+| 45 · Três dígitos | Pratique produtos por 101, números próximos de 1.000 e decomposição por valor posicional. |
+| 46 · Escada de lógica | Percorra nove etapas. Acerte pelo menos quatro de cinco para avançar e repita etapas para melhorar sua marca. |
+| 47 · Professor adaptativo | Toque na recomendação para ver o motivo da escolha e abrir a técnica sugerida. |
+
+O professor funciona no aparelho. Considera até dez tentativas recentes por técnica, excluindo correções em revisões de erros. Na falta desses dados, consulta a última série da técnica e, para assuntos novos, o histórico geral da habilidade. A partir de três tentativas, o professor prioriza técnicas com menos de 80% de acertos. Em seguida, considera revisões vencidas, erros isolados e técnicas que você ainda não praticou.
 
 ## Estudar cálculo mental rápido
 
@@ -122,6 +138,9 @@ O histórico fica no localStorage do navegador, na chave somaV1. A troca de ende
 
 - index.html e style.css definem a estrutura e a apresentação.
 - advanced.js amplia os assuntos existentes e inclui lógica, atalhos e diagramas. As posições de assuntos e técnicas identificam as revisões nos backups. Acrescente novas opções ao fim das listas para manter a compatibilidade.
+- mental.js acrescenta doze técnicas, incluindo aproximações de raízes com reta numérica.
+- challenges.js implementa as atividades de cartões, escolha do atalho e lógica progressiva.
+- coach.js registra tentativas recentes por técnica e ordena as recomendações locais.
 - study.js reúne as técnicas, exemplos, exercícios e revisões de cálculo rápido.
 - visual.js define ícones, preferências, navegação, mapa de domínio e controles de resposta.
 - questions.js gera exercícios e explicações por nível.
@@ -146,6 +165,7 @@ python tests/v42.py
 python tests/v43.py
 python tests/v44.py
 python tests/v45.py
+python tests/v46.py
 python tests/listening.py
 ```
 

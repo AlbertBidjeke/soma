@@ -143,7 +143,7 @@ function catalog(items) {
      const n = number ?? i + (i >= 19 ? 2 : 1),
        group = [5, 8, 9, 19, 30].includes(n)
          ? 3
-         : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38].includes(n)
+         : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38, 47].includes(n)
            ? 2
            : 1;
      return `<button ${n === 11 ? 'id="more"' : n === 21 ? 'id="latest"' : ""} data-group="${group}" data-n="${n}" onclick="${handler}"><span style="color:${colors[i % 5]}">${String(n).padStart(2, "0")}</span>${accessory[n] ? mark(accessory[n]) : ""}<div>${label}<small>${desc}</small></div>›</button>`;
@@ -209,6 +209,13 @@ const accessory = {
   30: "palette",
   38: "map",
   40: "book",
+  41: "book",
+  42: "catalog",
+  43: "target",
+  44: "book",
+  45: "book",
+  46: "chart",
+  47: "teacher",
 };
 function tilesMenu(items, cls) {
   return `<div class="${cls}">${items.map(([key, label, target], i) => `<button onclick="${target}()" style="--tint:${["#ffcb78", "#74e6ce", "#bcacff", "#95d7ff", "#fda9b6"][i % 5]}">${mark(key)}${label}</button>`).join("")}</div>`;

@@ -286,6 +286,7 @@ function studyQuestion(owner) {
   }
   return {
     i: t[3],
+    tech: studyKey(s.lesson, s.part),
     text: example.text,
     ans: example.ans,
     level: s.level,
@@ -315,16 +316,18 @@ function studyPage() {
   const next = dueNow[0];
   page(
     `<div class="wrap library"><div class="line"><h1>Estudar</h1><span class="tag change">${used.length}/${topics.reduce((n, t) => n + t[4].length, 0)} técnicas</span></div>
- <p>Aprenda um atalho, resolva de cabeça e depois tente ganhar velocidade.</p>
+ ${coachCard()}${practiceStrip()}
  ${next ? `<button class="due" onclick="studyLesson(${next.id},${next.part})">${dueNow.length} para revisar · ${topics[next.id][4][next.part][0]} →</button>` : ""}
  <label class="finder">${mark("search")}<input type="search" placeholder="Buscar técnica ou assunto" aria-label="Buscar técnica ou assunto" oninput="findTechnique(this.value)" id="studyFind" autocomplete="off"></label>
  <div id="studyResults" class="options" hidden></div>
- <div id="libraryList"><div class="subjects">${[8, 0, 1, 2, 3, 4, 7, 5, 6]
+ <div id="libraryList"><div class="filters libraryTabs">${["Tudo", "Operações", "Avançado", "Novas"].map((title, i) => `<button aria-pressed="${!i}" onclick="filterSubjects(${i})">${title}</button>`).join("")}</div><div class="subjects">${[
+   8, 9, 12, 10, 11, 0, 1, 2, 3, 4, 7, 5, 6,
+ ]
    .map((id) => {
      const [title, symbol, desc, , parts] = topics[id];
      const done = used.filter((x) => x.id === id).length;
      const first = parts.findIndex((_, j) => !db.studied?.[studyKey(id, j)]);
-     return `<button data-topic="${id}" style="--tint:${colors[[0, 1, 2, 3, 1, 4, 2, 3, 4][id]]}" onclick="studyLesson(${id},${Math.max(0, first)})"><span class="mathGlyph">${symbol || icon(1)}</span><div><b>${title}</b><small>${desc}</small></div><span class="subjectCount">${done === parts.length ? "✓" : done + "/" + parts.length}</span>›</button>`;
+     return `<button data-topic="${id}" style="--tint:${colors[[0, 1, 2, 3, 1, 4, 2, 3, 4, 0, 1, 2, 3][id]]}" onclick="studyLesson(${id},${Math.max(0, first)})"><span class="mathGlyph">${symbol || icon(1)}</span><div><b>${title}</b><small>${desc}</small></div><span class="subjectCount">${done === parts.length ? "✓" : done + "/" + parts.length}</span>›</button>`;
    })
    .join("")}</div>
  <button class="mix" onclick="mixStudy()">${mark("target")}<div>Misturar técnicas<small>5 exercícios · escolha o atalho</small></div>→</button>
@@ -347,6 +350,7 @@ function studyLesson(id, part = 0) {
  <h1>${name}</h1>
  ${studyTabs(id, part)}
  <p>${tip}</p>
+ ${id === 10 ? '<button class="ghost" onclick="powersPage()">Abrir cartões de memória</button>' : id === 7 ? '<button class="ghost" onclick="logicPage()">Escada de lógica →</button>' : ""}
  <div id="walk" class="panel center"></div>
  <div class="drill"><h2>Agora é sua vez</h2><p>Resolva 5 questões sem consultar a dica. Priorize os acertos. O relógio mede seu tempo sem limitar a resposta.</p>
  ${previous ? `<p>Última série · ${previous.score}/5 · ${levels[previous.level]}<br>${previous.due <= day() ? "Hora de revisar" : "Revisão em " + previous.due.split("-").reverse().join("/")}</p>` : ""}
@@ -373,7 +377,7 @@ function showExample(id, part, step, example = $("walk").example) {
   $("walk").innerHTML =
     `<div class="line"><span class="tag change">Exemplo</span><small>${step + 1} de ${steps.length}</small></div>
  <h2 class="${text.length > 22 ? "longExample" : ""}">${text}</h2>
- ${lines ? lineDiagram(lines, step) : ""}
+ ${workedVisual(example, step)}${lines ? lineDiagram(lines, step) : ""}
  ${partial ? `<div class="partial"><small>Resultado da direita para a esquerda</small><strong>${step < partial.length - 1 ? "…" : ""}${partial[step]}</strong></div>` : ""}
  ${frames ? boardMarkup() : ""}
  <div class="stepText" aria-live="polite">${steps[step]}</div>
@@ -481,6 +485,10 @@ function findTechnique(value) {
           "percentual",
           "raciocinio",
           "40",
+          "41 vedica",
+          "42 memoria potencias",
+          "44 raiz",
+          "45 multiplicacao tres digitos",
         ][id];
         const key = clean(`${name} ${aliases} ${title} ${tip}`);
         if (!terms.every((t) => key.includes(t))) return "";
@@ -488,6 +496,14 @@ function findTechnique(value) {
       }),
     )
     .filter(Boolean);
+  for (const [name, desc, fn, num] of newActivities.filter((x) =>
+    [42, 43, 46, 47].includes(x[3]),
+  )) {
+    if (terms.every((t) => clean(name + " " + num + " " + desc).includes(t)))
+      matches.push(
+        `<button onclick="${fn}"><div>${name}<small>${desc}</small></div>›</button>`,
+      );
+  }
   $("studyResults").innerHTML =
     matches.join("") ||
     "<p>Nenhuma técnica encontrada. Tente “dobro” ou “25”.</p>";
@@ -495,4 +511,19 @@ function findTechnique(value) {
 function studyTabs(id, part) {
   const parts = topics[id][4];
   return `<div class="filters techniques">${parts.map(([label], j) => `<button aria-pressed="${j === part}" onclick="studyLesson(${id},${j})">${db.studied?.[studyKey(id, j)] ? "✓ " : ""}${label}</button>`).join("")}</div>`;
+}
+
+function filterSubjects(group) {
+  const lists = [
+    null,
+    [0, 1, 2, 3, 4, 5, 6],
+    [7, 8, 9, 10, 11, 12],
+    [9, 10, 11, 12],
+  ];
+  document
+    .querySelectorAll(".libraryTabs button")
+    .forEach((el, j) => el.setAttribute("aria-pressed", j === group));
+  for (const b of document.querySelectorAll(".subjects button")) {
+    b.hidden = group !== 0 && !lists[group].includes(+b.dataset.topic);
+  }
 }

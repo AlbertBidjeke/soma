@@ -10,6 +10,18 @@ from playwright.sync_api import sync_playwright
 
 def solution(text):
     values = list(map(int, re.findall(r"\d+", text)))
+    if text.endswith("³"):
+        return values[0] ** 3
+    if text.startswith("?³"):
+        return round(values[0] ** (1/3))
+    if "√" in text:
+        from math import isqrt
+        v = values[0]
+        if text.startswith("Parte inteira"):
+            return isqrt(v)
+        if text.startswith("Inteiro mais"):
+            return (isqrt(4*v)+1)//2
+        return isqrt(100*v) % 10
     if text.endswith("²"):
         return values[0] ** 2
     if text.startswith("Saltos iguais"):
@@ -61,7 +73,7 @@ with sync_playwright() as pw:
     page.tap("#estudar")
     assert page.locator("#dock button").count() == 4
     assert page.locator("#visual").count() == 0
-    assert page.locator(".subjects button").count() == 9
+    assert page.locator(".subjects button").count() == 13
     page.tap(".subjects [data-topic=\"4\"]")
     page.tap(".techniques button:nth-child(2)")
     for frame in [27, 37, 35]:
@@ -100,7 +112,7 @@ with sync_playwright() as pw:
                     assert (a*10+b)*(c*10+d) == int(example["ans"])
             js(f"practiceTechnique({i},{j},0)")
             complete()
-    assert js("Object.keys(validBackup(backupText()).studied).length===40")
+    assert js("Object.keys(validBackup(backupText()).studied).length===52")
     assert js("db.studied['2-2'].due===day(-1)")
     for interval in [3, 7]:
         js("db.studied['2-2'].due=day();studyPage()")
@@ -122,4 +134,4 @@ with sync_playwright() as pw:
     complete()
     assert js("session.qs.every(q=>q.topic==='Prática mista')")
     assert not errors, errors
-    print("40 study techniques · 12,040 examples verified · offline drills and 1/3/7-day reviews OK")
+    print("52 study techniques · 15,652 examples verified · offline drills and 1/3/7-day reviews OK")

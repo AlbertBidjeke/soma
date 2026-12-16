@@ -2467,3 +2467,278 @@ select,
 #walk {
   scroll-margin: 8px 0 76px;
 }
+
+/* Study practice and guided review */
+.coachCard,
+.recommend {
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--l) 16%, var(--p)),
+    var(--p)
+  );
+  border: 1px solid color-mix(in srgb, var(--l) 32%, var(--p));
+  border-radius: 20px;
+  margin: 16px auto;
+  padding: 18px;
+}
+.coachCard,
+.practiceStrip button,
+.pickList button,
+.ladder button,
+.baseGuide div,
+#rateCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.coachCard {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+}
+.coachCard > span,
+.pickList button span,
+.ladder button span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--bg);
+  border-radius: 13px;
+  flex-shrink: 0;
+  color: var(--l);
+}
+.coachCard > div,
+.ladder b {
+  flex: 1;
+}
+.coachCard small {
+  display: block;
+  color: var(--l);
+  margin-bottom: 3px;
+}
+.coachCard b {
+  font-size: 16px;
+  letter-spacing: -0.25px;
+}
+.practiceStrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 0 0 14px;
+}
+.practiceStrip button {
+  background: var(--p);
+  border-radius: 15px;
+  border: 1px solid var(--b);
+  padding: 14px 6px;
+  justify-content: center;
+  font-size: 14px;
+}
+.practiceStrip svg {
+  color: var(--tint);
+}
+.activity h1 {
+  margin: 18px 0;
+}
+.activity h2 {
+  margin: 12px 0;
+}
+.activity .panel .choices button {
+  flex: 1;
+}
+.activity .panel .cta,
+.activity .recommend button {
+  width: 100%;
+  margin: 14px 0 0;
+}
+.activity .panel .ghost {
+  margin-top: 10px;
+}
+.recommend .tag {
+  color: var(--l);
+}
+#powerCard {
+  width: 100%;
+  display: grid;
+  place-content: center;
+  min-height: 210px;
+  gap: 12px;
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1px solid #525768;
+}
+#powerCard strong {
+  font-size: 56px;
+  color: var(--l);
+}
+#powerCard span {
+  font-weight: 500;
+  color: var(--m);
+}
+#rateCard > * {
+  flex: 1;
+  margin: 12px 0 0 !important;
+}
+.pickList,
+.ladder {
+  display: grid;
+  gap: 10px;
+}
+.pickList button,
+.ladder button {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid #484d55;
+  background: var(--bg);
+  font-size: 19px;
+}
+.pickList button span {
+  background: var(--p);
+  font-size: 15px;
+}
+.ladder {
+  margin-bottom: 20px;
+}
+.ladder button {
+  background: var(--p);
+  text-align: left;
+  font-size: 16px;
+}
+.ladder button[disabled] {
+  opacity: 0.68;
+  border: 1px solid var(--b);
+}
+.ladder button.ready {
+  border-color: var(--l);
+}
+.ladder button.ready span {
+  background: var(--l);
+  color: var(--bg);
+}
+.rootGuide,
+.baseGuide {
+  max-width: 360px;
+  padding: 8px 14px 4px;
+  margin: auto;
+}
+.rootGuide .line,
+.baseGuide div {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+.rootRail {
+  height: 6px;
+  background: linear-gradient(90deg, #86c9ff, #c092ff);
+  border-radius: 9px;
+  position: relative;
+  margin: 12px 0;
+}
+.rootRail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  height: 14px;
+  width: 2px;
+  background: white;
+}
+.rootRail span {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  background: var(--l);
+}
+.baseGuide div {
+  justify-content: space-between;
+  margin: 6px 0;
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 10px 16px;
+}
+.baseGuide div span {
+  color: var(--l);
+}
+.large .pickList button,
+.large .baseGuide div {
+  font-size: 22px;
+}
+.plain .practiceStrip button {
+  --tint: var(--l) !important;
+}
+@media (max-width: 500px) {
+  .practiceStrip button {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+  .activity h1 {
+    font-size: 27px;
+  }
+  .ladder button {
+    gap: 8px;
+    font-size: 14px;
+    padding: 10px;
+  }
+  .ladder button small {
+    font-size: 12px;
+  }
+  .activity .panel .choices button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .coachCard {
+    gap: 9px;
+  }
+  .activity .panel {
+    margin: 14px 0;
+  }
+  .library .subjects button:not([data-topic="8"]) {
+    padding: 10px;
+  }
+}
+#powerCard:disabled {
+  opacity: 1;
+  cursor: default;
+  border-color: var(--l);
+}
+#powerCard:disabled strong {
+  color: var(--l);
+}
+#exercise #rateCard button {
+  padding: 12px 8px;
+}
+.libraryTabs {
+  gap: 5px;
+}
+.libraryTabs button {
+  font-size: 13px;
+  padding: 4px;
+  flex: auto;
+}
+.practiceStrip button {
+  font-size: 13px;
+}
+@media (max-width: 420px) {
+  .practiceStrip button,
+  .libraryTabs button {
+    font-size: 12px;
+  }
+  .practiceStrip button {
+    line-height: 1.25;
+    padding: 10px 2px;
+  }
+  .libraryTabs button {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 350px) {
+  .practiceStrip button {
+    font-size: 11px;
+  }
+}

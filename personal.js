@@ -165,7 +165,7 @@ function validBackup(raw) {
     check(
       obj(d.studied) &&
         Object.entries(d.studied).every(([key, v]) => {
-          if (!/^\d-\d$/.test(key)) return false;
+          if (!validTechnique(key)) return false;
           const [id, part] = key.split("-").map(Number);
           return (
             !!topics[id]?.[4][part] &&
@@ -179,6 +179,29 @@ function validBackup(raw) {
             (v.avg === null || num(v.avg))
           );
         }),
+    );
+  if (d.techLog != null)
+    check(
+      obj(d.techLog) &&
+        Object.entries(d.techLog).every(
+          ([k, v]) =>
+            validTechnique(k) &&
+            Array.isArray(v) &&
+            v.length <= 10 &&
+            v.every((x) => x === 0 || x === 1),
+        ),
+    );
+  if (d.logic != null)
+    check(
+      Array.isArray(d.logic) &&
+        d.logic.length <= logicSteps.length &&
+        d.logic.every(
+          (n, j) =>
+            Number.isInteger(n) &&
+            n >= 0 &&
+            n <= 5 &&
+            (!j || d.logic[j - 1] >= 4),
+        ),
     );
   if (d.theme != null) check([0, 1, 2, 3].includes(d.theme));
   for (const key of ["big", "plain"])
@@ -254,6 +277,17 @@ function validBackup(raw) {
       );
     if (q.last != null)
       check(typeof q.last === "string" && /^\d{1,12}$/.test(q.last));
+    if (q.tech != null) check(validTechnique(q.tech));
+    if (q.picks != null)
+      check(
+        q.i === 0 &&
+          arr(q.picks, 3) &&
+          q.picks.every(
+            (x) => typeof x === "string" && /^[0-9 ×÷+−]{3,40}$/.test(x),
+          ) &&
+          ["1", "2", "3"].includes(q.ans) &&
+          (!q.last || ["1", "2", "3"].includes(q.last)),
+      );
     if (q.receipt != null)
       check(
         q.topic === "Mercado" &&
