@@ -31,7 +31,7 @@ with sync_playwright() as playwright:
     assert js("session.mode===0")
     tap("#inicio")
     tap(".overview button:last-child")
-    assert page.locator(".progressLinks svg").count() == 9
+    assert page.locator(".progressLinks svg").count() == 12
     tap(".progressLinks button:first-child")
     tap("main .ghost")
     assert "Estatísticas" in page.inner_text("h1")

@@ -9,6 +9,7 @@ function exerciseKey({
   size,
   voice,
   receipt,
+  snapshot,
   topic,
 }) {
   return JSON.stringify([
@@ -21,6 +22,7 @@ function exerciseKey({
     size,
     voice,
     receipt,
+    snapshot,
     topic,
   ]);
 }
@@ -61,44 +63,118 @@ function toggleStar(el, key) {
     el.outerHTML = exerciseStar(q);
   }
 }
-function favoritesPage(tab = 0) {
+// Folder names are displayed as text, never used as event handlers.
+const folderName = (s) =>
+  typeof s === "string" &&
+  /^[\p{L}\p{N} ._+×÷−-]{1,28}$/u.test(s) &&
+  s === s.trim();
+function folderOptions(current) {
+  return (db.folders || [])
+    .map(
+      (label, j) =>
+        `<option value="${j}" ${j === current ? "selected" : ""}>${label}</option>`,
+    )
+    .join("");
+}
+function folderTools(folder) {
+  return `<div class="folders"><label class="choice">Pasta<select id="whichFolder" onchange="favoritesPage(1,+this.value)"><option value="-1">Todas</option><option value="-2" ${folder === -2 ? "selected" : ""}>Sem pasta</option>${folderOptions(folder)}</select></label>
+ <details><summary>${folder >= 0 ? "Editar pasta ou criar outra" : "Nova pasta"}</summary>
+ <form onsubmit="editFolder(-1);return false"><input id="folderLabel" placeholder="Nome da pasta" aria-label="Nome da pasta" maxlength="28" autocomplete="off">
+ <p id="folderMsg" role="status"></p><button class="ghost">Criar</button>
+ ${folder >= 0 ? `<button type="button" class="ghost" onclick="editFolder(${folder})">Renomear</button><button type="button" class="ghost" onclick="dropFolder(${folder})">Excluir pasta</button><small>Os exercícios continuam nos favoritos.</small>` : ""}</form></details></div>`;
+}
+function editFolder(index) {
+  const label = $("folderLabel").value.trim(),
+    folders = (db.folders ??= []);
+  if (
+    !folderName(label) ||
+    folders.some((s) => s.toLowerCase() === label.toLowerCase())
+  ) {
+    $("folderMsg").textContent =
+      "Escolha um nome único com letras, espaços ou números.";
+    return;
+  }
+  if (index === -1) {
+    folders.push(label);
+    save();
+    favoritesPage(1);
+    $("folderMsg").parentElement.parentElement.open = true;
+    $("folderMsg").textContent =
+      "Pasta criada. Use a lista abaixo de cada exercício para movê-lo.";
+  } else {
+    for (const q of db.saved || [])
+      if (q.folder === folders[index]) q.folder = label;
+    folders[index] = label;
+    save();
+    favoritesPage(1, index);
+  }
+}
+function dropFolder(index) {
+  for (const q of db.saved || [])
+    if (q.folder === db.folders[index]) delete q.folder;
+  db.folders.splice(index, 1);
+  save();
+  favoritesPage(1);
+}
+function assignFolder(j, value, folder) {
+  const y = window.scrollY;
+  if (value === -1) delete db.saved[j].folder;
+  else db.saved[j].folder = db.folders[value];
+  save();
+  favoritesPage(1, folder);
+  window.scrollTo(0, y);
+}
+function folderItems(folder) {
+  return (db.saved || [])
+    .map((item, j) => ({ item, j }))
+    .filter(
+      ({ item }) =>
+        folder === -1 ||
+        (folder === -2 ? !item.folder : db.folders[folder] === item.folder),
+    );
+}
+function favoritesPage(tab = 0, folder = -1) {
   const tech = db.stars || [],
-    saved = db.saved || [],
-    list = tab ? saved : tech;
+    saved = db.saved || [];
+  const list = tab ? folderItems(folder) : tech.map((item, j) => ({ item, j }));
   const rows = list
-    .map((item, j) => {
+    .map(({ item, j }) => {
       const label = tab
         ? item.i === 2 || item.frames || item.voice
-          ? (item.topic || names[item.i]) + " · " + (list.length - j)
+          ? (item.topic || names[item.i]) + " · " + (saved.length - j)
           : item.text
         : skillName(item);
       const action = tab
-        ? `replay(${j})`
+        ? `replay(${j},${folder})`
         : `studyLesson(${item.split("-").join(",")})`;
       const hint = tab ? `${names[item.i]} · Refazer` : "Abrir técnica";
-      return `<div class="shelf"><button onclick="${action}">${label}<small>${hint} →</small></button>${starButton(true, `removeStar(${tab},${j})`, tab ? "exercício" : "técnica")}</div>`;
+      return `<div class="shelf"><button onclick="${action}">${label}<small>${hint} →</small></button>${starButton(true, `removeStar(${tab},${j},${folder})`, tab ? "exercício" : "técnica")}
+ ${tab && db.folders?.length ? `<label class="moveFolder">Mover para<select onchange="assignFolder(${j},+this.value,${folder})"><option value="-1">Sem pasta</option>${folderOptions(db.folders.indexOf(item.folder))}</select></label>` : ""}</div>`;
     })
     .join("");
   studyScreen(
     "Favoritos",
     `<div class="filters pair">${["Técnicas", "Exercícios"].map((l, i) => `<button aria-pressed="${i === tab}" onclick="favoritesPage(${i})">${l} · ${i ? saved.length : tech.length}</button>`).join("")}</div>
-  ${tab && list.length ? `<button class="cta" onclick="replay()">${list.length === 1 ? "Refazer exercício" : "Praticar todos · " + list.length} →</button>` : ""}
-  ${rows || `<section class="panel center">${mark("star")}<h2>Salve ${tab ? "um exercício" : "uma técnica"}</h2><p>Toque na estrela ${tab ? "ao lado da questão para refazê-la com os mesmos números." : "no alto da aula para voltar a ela depois."}</p><button class="ghost" onclick="${tab ? "hub()" : "studyPage()"}">${tab ? "Explorar treinos" : "Ver técnicas"} →</button></section>`}`,
+ ${tab ? folderTools(folder) : ""}
+ ${tab && list.length ? `<button class="cta" onclick="replay(null,${folder})">${list.length === 1 ? "Refazer exercício" : "Praticar todos · " + list.length} →</button>` : ""}
+ ${rows || (tab && folder !== -1 ? `<p>Esta pasta está vazia.</p><button class="ghost" onclick="favoritesPage(1)">Ver todos os exercícios</button>` : `<section class="panel center">${mark("star")}<h2>Salve ${tab ? "um exercício" : "uma técnica"}</h2><p>Toque na estrela ${tab ? "ao lado da questão para refazê-la com os mesmos números." : "no alto da aula para voltar a ela depois."}</p><button class="ghost" onclick="${tab ? "hub()" : "studyPage()"}">${tab ? "Explorar treinos" : "Ver técnicas"} →</button></section>`)}`,
   );
 }
-function removeStar(tab, j) {
+function removeStar(tab, j, folder = -1) {
   (tab ? db.saved : db.stars).splice(j, 1);
   save();
-  favoritesPage(tab);
+  favoritesPage(tab, folder);
 }
-function replay(j) {
-  const items = j == null ? db.saved : [db.saved[j]];
+function replay(j, folder = -1) {
+  const items =
+    j == null ? folderItems(folder).map((x) => x.item) : [db.saved[j]];
   special(
     -24,
-    items.map(
-      (q) =>
-        db.errors.find((x) => exerciseKey(x) === exerciseKey(q)) || { ...q },
-    ),
+    items.map((q) => {
+      const { folder, ...copy } = q;
+      return db.errors.find((x) => exerciseKey(x) === exerciseKey(q)) || copy;
+    }),
+    { folder },
   );
 }
 function libraryTools() {

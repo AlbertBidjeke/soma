@@ -1,4 +1,4 @@
-# Soma 4.7
+# Soma 4.8
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -15,11 +15,28 @@ O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo con
 - **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.
 - **Treinos** permite buscar por número ou nome, inclusive sem acentos. Use os filtros Prática, Evolução e Ajustes.
 - **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
-- **Estudar** reúne 52 técnicas em 13 assuntos, com exemplos resolvidos e séries de cinco exercícios.
+- **Estudar** reúne 56 técnicas em 13 assuntos, com exemplos resolvidos e séries de cinco exercícios.
 - **Treinos → Ajustes → Aparência (30)** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
 - **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
 
 O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
+
+## Novidades da versão 4.8
+
+O avatar voltou ao plano de hoje e aos ícones da web e do Android. Toque na engrenagem do topo para acessar os ajustes. A versão Android recebe o conteúdo pela revisão 29. Para trocar o ícone do sistema, instale o APK 4.8 por cima da versão anterior.
+
+Em **Estudar → Tabuadas do 7 e do 8**, escolha uma tabuada ou misture as duas. Resolva dez contas e refaça as que errou. Para multiplicar por 7, some o quíntuplo ao dobro ou retire o triplo de dez vezes o número. Para multiplicar por 8, dobre três vezes ou retire o dobro de dez vezes o número.
+
+| Número | Onde encontrar |
+| --- | --- |
+| 56 | Em Favoritos → Exercícios, crie pastas e pratique uma lista por vez. |
+| 57 | Em Estudar → Ábaco, avance ou pause três demonstrações de movimentos. |
+| 58 | Em Progresso → Calendário, alterne entre minutos e respostas nas últimas 12 semanas. |
+| 60 | Em Progresso → Erros, filtre por habilidade e confira a correção antes de refazer. |
+| 61 | Em Treinos → Memória visual, memorize de quatro a oito dígitos em duas linhas. |
+| 62 | Em Ajustes → Atalhos do início, escolha quatro atividades e troque suas posições. |
+| 63 | Em Progresso → Ritmo, compare tempo médio e precisão em grupos de cinco tentativas desde a versão 4.8. Os erros entram na média. Revisões e favoritos ficam fora. |
+| 64 | Em Estudar, abra o treino das tabuadas do 7 e do 8. |
 
 ## Novidades da versão 4.7
 
@@ -187,6 +204,7 @@ python tests/v44.py
 python tests/v45.py
 python tests/v46.py
 python tests/v47.py
+python tests/v48.py
 python tests/listening.py
 ```
 

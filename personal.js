@@ -265,7 +265,37 @@ function validBackup(raw) {
         d.stars.every(validTechnique) &&
         new Set(d.stars).size === d.stars.length,
     );
-  if (d.saved != null) check(Array.isArray(d.saved));
+  if (d.quick != null)
+    check(
+      arr(d.quick, 4) &&
+        new Set(d.quick).size === 4 &&
+        d.quick.every((n) => Number.isInteger(n) && !!quickList[n]),
+    );
+  if (d.folders != null)
+    check(
+      Array.isArray(d.folders) &&
+        d.folders.every(folderName) &&
+        new Set(d.folders).size === d.folders.length,
+    );
+  if (d.saved != null)
+    check(
+      Array.isArray(d.saved) &&
+        d.saved.every((q) => q.folder == null || d.folders?.includes(q.folder)),
+    );
+  if (d.paces != null)
+    check(
+      obj(d.paces) &&
+        Object.entries(d.paces).every(
+          ([key, list]) =>
+            ["pair", "level0", "level1", "level2"].includes(key) &&
+            Array.isArray(list) &&
+            list.length <= 64 &&
+            list.every(
+              (a) =>
+                arr(a, 3) && date(a[0]) && num(a[1]) && [0, 1].includes(a[2]),
+            ),
+        ),
+    );
   for (const q of [...d.errors, ...(d.deck || []), ...(d.saved || [])]) {
     if (q.cash != null)
       check(
@@ -319,6 +349,16 @@ function validBackup(raw) {
         q.voice === true &&
           q.i === 0 &&
           /^\d{1,2} [+−×÷] \d{1,2}$/.test(q.text),
+      );
+    if (q.snapshot != null)
+      check(
+        q.snapshot === true &&
+          q.i === 2 &&
+          lvl(q.level) &&
+          !q.size &&
+          !q.frames &&
+          [1000, 2000, 4000].includes(q.duration) &&
+          q.ans.length === 4 + 2 * q.level,
       );
     if (q.size != null)
       check(

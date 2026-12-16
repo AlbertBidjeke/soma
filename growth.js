@@ -13,29 +13,19 @@ const additions = [
   ["Matemática financeira", "Compras, juros e investimentos", "moneyPage()"],
   ["Som e vibração", "Personalize os sinais de resposta", "effectsPage()"],
 ];
-function calendarPage(offset = 0) {
+function calendarPage(offset = 0, minutes = false) {
   const end = offset * 84,
     dates = Array.from({ length: 84 }, (_, i) => day(end + 83 - i));
-  const count = (d) => db.days[d]?.attempts || 0;
-  const state = (d) =>
-    count(d) >= 20
-      ? 4
-      : count(d) >= 10
-        ? 3
-        : count(d) >= 5
-          ? 2
-          : count(d) || dailyTime(d)
-            ? 1
-            : 0;
+  const state = (d) => intensity(d, minutes);
   const first = new Date(dates[0] + "T12:00:00").getDay();
   area(
     "Seu calendário",
     `<section class="panel"><div class="line">
- <button class="ghost" onclick="calendarPage(${offset + 1})" aria-label="Período anterior">‹</button>
+ <button class="ghost" onclick="calendarPage(${offset + 1},${minutes})" aria-label="Período anterior">‹</button>
  <b>${dates[0].split("-").reverse().join("/")} – ${dates[83].split("-").reverse().join("/")}</b>
- <button class="ghost" onclick="calendarPage(${offset - 1})" aria-label="Próximo período" ${!offset ? "disabled" : ""}>›</button></div>
+ <button class="ghost" onclick="calendarPage(${offset - 1},${minutes})" aria-label="Próximo período" ${!offset ? "disabled" : ""}>›</button></div>
  <h2>${dates.filter((d) => state(d)).length} dias ativos</h2>
- <div class="heat"><div>${Array.from({ length: 7 }, (_, i) => `<small>${"DSTQQSS"[(i + first) % 7]}</small>`).join("")}</div>
+ ${heatControls(offset, minutes, dates)}<div class="heat"><div>${Array.from({ length: 7 }, (_, i) => `<small>${"DSTQQSS"[(i + first) % 7]}</small>`).join("")}</div>
  ${Array.from(
    { length: 12 },
    (_, w) =>
@@ -47,7 +37,7 @@ function calendarPage(offset = 0) {
        )
        .join("")}</div>`,
  ).join("")}</div>
- <small>Colunas de 7 dias. Tons mais claros indicam mais exercícios. Os níveis começam em 1, 5, 10 e 20 respostas. O soroban livre também marca o dia.</small><div id="detailDay" class="note"></div></section>`,
+ <small>Colunas de 7 dias. Toque em um dia para ver os detalhes.</small><div class="heatKey">${["0", ">0", "5+", "10+", "20+"].map((label, i) => `<b><i class="heat${i}"></i>${label}</b>`).join("")}</div><small>${minutes ? "Minutos de prática ativa." : "Respostas. A prática livre também marca o dia."}</small><div id="detailDay" class="note"></div></section>`,
   );
   document.querySelector(".heat div:last-child button:last-child").click();
 }

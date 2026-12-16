@@ -237,7 +237,7 @@ function teachingExample(id, part, level = 0, sample = false) {
           `Na coluna U, encoste a peça superior para somar 5.`,
           `Encoste ${units - 5} ${units === 6 ? "peça inferior" : "peças inferiores"} em U. ${higher + tens * 10} + 5 + ${units - 5} = ${n}`,
         ],
-        [tens * 10, tens * 10 + 5, n],
+        [higher + tens * 10, higher + tens * 10 + 5, n],
       );
     }
     case 5: {
@@ -316,7 +316,7 @@ function studyPage() {
   const next = dueNow[0];
   page(
     `<div class="wrap library"><div class="line"><h1>Estudar</h1><span class="tag change">${used.length}/${topics.reduce((n, t) => n + t[4].length, 0)} técnicas</span></div>
- ${coachCard()}${practiceStrip()}${libraryTools()}
+ ${focusLink()}${coachCard()}${practiceStrip()}${libraryTools()}
  ${next ? `<button class="due" onclick="studyLesson(${next.id},${next.part})">${dueNow.length} para revisar · ${topics[next.id][4][next.part][0]} →</button>` : ""}
  <label class="finder">${mark("search")}<input type="search" placeholder="Buscar técnica ou assunto" aria-label="Buscar técnica ou assunto" oninput="findTechnique(this.value)" id="studyFind" autocomplete="off"></label>
  <div id="studyResults" class="options" hidden></div>
@@ -348,6 +348,7 @@ function studyLesson(id, part = 0) {
   page(
     `<div class="wrap lesson"><div class="line"><button class="ghost" onclick="studyPage()">← Estudar</button>${lessonStar(studyKey(id, part))}</div>
  <h1>${name}</h1>
+ ${id === 4 ? '<button class="ghost" onclick="beadLab()">Ábaco animado →</button>' : id === 2 ? '<button class="ghost" onclick="factorPage()">Treinar ×7 e ×8 →</button>' : ""}
  ${studyTabs(id, part)}
  <p>${tip}</p>
  ${id === 10 ? '<button class="ghost" onclick="powersPage()">Abrir cartões de memória</button>' : id === 7 ? '<button class="ghost" onclick="logicPage()">Escada de lógica →</button>' : ""}
@@ -380,7 +381,7 @@ function showExample(id, part, step, example = $("walk").example) {
     `<div class="line"><span class="tag change">Exemplo</span><small>${step + 1} de ${steps.length}</small></div>
  ${stepControls(id, part, step, steps.length)}
  <h2 class="${text.length > 22 ? "longExample" : ""}">${text}</h2>
- ${example.blocks ? blockDiagram(example.blocks, step) : workedVisual(example, step)}${lines ? lineDiagram(lines, step) : ""}
+ ${example.bridge ? bridgeView(example.bridge, step) : example.blocks ? blockDiagram(example.blocks, step) : workedVisual(example, step)}${lines ? lineDiagram(lines, step) : ""}
  ${partial ? `<div class="partial"><small>Resultado da direita para a esquerda</small><strong>${step < partial.length - 1 ? "…" : ""}${partial[step]}</strong></div>` : ""}
  ${frames ? boardMarkup() : ""}
  <div class="stepText" aria-live="polite"><div>${stepCaption(String(steps[step]))}</div></div>
@@ -493,7 +494,9 @@ function findTechnique(value) {
           "44 raiz",
           "45 multiplicacao tres digitos",
         ][id];
-        const key = clean(`${name} ${aliases} ${title} ${tip}`);
+        const key = clean(
+          `${name} ${aliases} ${title} ${tip} ${id === 2 && part >= 5 ? "tabuada multiplicar por x" + bridges[part - 5][0] : ""}`,
+        );
         if (!terms.every((t) => key.includes(t))) return "";
         return `<button onclick="studyLesson(${id},${part})"><div>${title}<small>${name}</small></div>›</button>`;
       }),

@@ -103,7 +103,7 @@ with sync_playwright() as pw:
     }""")
     js("""db.studied=Object.fromEntries([2,4,5].map((score,j)=>['0-'+j,
        {level:1, score, due:day(j===1?-1:0), interval:0, avg:2}]));techMap()""")
-    assert page.locator(".tile").count() == 52
+    assert page.locator(".tile").count() == 56
     for i in (1, 2, 3):
         assert page.locator(f".tile.state{i}").count() == 1
     click(".tile.state1")
@@ -154,4 +154,4 @@ with sync_playwright() as pw:
             assert js("document.documentElement.scrollWidth<=innerWidth"), (view, width)
             assert js("Array.from(document.querySelectorAll('button')).every(b=>b.scrollWidth<=b.clientWidth+2)"), (view, width)
     assert not errors, errors
-    print("4.7 OK · offline favorites, 52 tiles, 400 block examples, 1,800 budget entries, daily ring")
+    print("4.7 OK · offline favorites, 56 tiles, 400 block examples, 1,800 budget entries, daily ring")

@@ -3139,3 +3139,412 @@ select,
     stroke-dasharray: 0 100;
   }
 }
+
+/* Personal practice and visual feedback */
+.editQuick {
+  color: var(--m);
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 12px;
+  margin-right: auto;
+}
+.custom label,
+.moveFolder,
+.heatKey,
+.answers,
+.factorPath,
+.factSummary,
+.paceLabels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.custom label {
+  margin: 10px 0;
+  color: var(--l);
+}
+.custom select {
+  flex: 1;
+  color: white;
+}
+.folders {
+  margin-bottom: 14px;
+  background: var(--p);
+  border: 1px solid var(--b);
+  border-radius: 16px;
+  padding: 12px;
+}
+.folders select,
+.moveFolder select,
+.panel .choice select {
+  max-width: 63%;
+  min-height: 44px;
+  text-overflow: ellipsis;
+}
+.folders input {
+  font-size: 16px;
+  width: 100%;
+  padding: 10px;
+}
+.folders button {
+  margin: 3px 2px;
+}
+.folders small,
+.mistake summary small,
+.answers b,
+.factSummary small,
+.numberGrid small {
+  display: block;
+}
+.shelf {
+  flex-wrap: wrap;
+}
+.moveFolder {
+  width: 100%;
+  font-size: 13px;
+  color: var(--m);
+  border-top: 1px solid var(--b);
+  padding: 8px 0;
+}
+.moveFolder select {
+  font-size: 14px;
+}
+.factorPath {
+  margin: 14px auto;
+  max-width: 390px;
+  gap: 5px;
+}
+.factorPath div,
+.factSummary b,
+.answers span {
+  flex: 1;
+  border-radius: 12px;
+  border: 1px solid var(--b);
+  background: var(--bg);
+  padding: 10px 3px;
+  text-align: center;
+}
+.factorPath b {
+  display: block;
+  font-size: 21px;
+}
+.factorPath .current {
+  border-color: var(--l);
+  color: var(--l);
+}
+.factorPath strong {
+  color: var(--m);
+}
+.mix.priority {
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--l) 16%, var(--p)),
+    var(--p)
+  );
+  border: 1px solid color-mix(in srgb, var(--l) 30%, var(--b));
+  margin: 10px 0;
+}
+.mix > span {
+  color: var(--l);
+  font-size: 18px;
+  font-weight: bold;
+}
+.focusTable + h2 {
+  margin: 24px 0 14px;
+}
+.focusTable ` .mix {
+  margin-bottom: 8px;
+}
+#pairChoice button,
+.beadTabs button {
+  min-height: 44px;
+}
+.factSummary {
+  margin-top: 8px;
+}
+.numberGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  max-width: 360px;
+  margin: 14px auto;
+  gap: 6px;
+}
+.numberGrid.demo {
+  max-width: 185px;
+}
+.numberGrid b,
+.digitReview b {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  min-height: 62px;
+  background: var(--bg);
+  border-radius: 12px;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.numberGrid small {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.good,
+.answers span + span {
+  color: var(--l);
+}
+.miss,
+.answers span:first-child {
+  color: #ffb58d;
+}
+.digitReview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+}
+.digitReview b {
+  min-width: 24px;
+  font-size: 18px;
+  min-height: 38px;
+}
+.mistake {
+  padding: 15px;
+  border-radius: 18px;
+  background: var(--p);
+  border: 1px solid var(--b);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.mistake summary {
+  font-size: 18px;
+  line-height: 1.4;
+  color: white;
+}
+.mistake summary small {
+  color: var(--m);
+  font-weight: 400;
+  font-size: 14px;
+}
+.answers {
+  margin-top: 14px;
+}
+.answers span {
+  font-size: 13px;
+  min-width: 0;
+}
+.answers b {
+  font-size: 18px;
+}
+.compareBars div {
+  background: #ffb58d;
+  margin: 8px 0;
+  height: 7px;
+  border-radius: 10px;
+}
+.compareBars div + div {
+  background: var(--l);
+}
+#guide .tools,
+#guide details {
+  display: none;
+}
+#guide .board {
+  margin-bottom: 8px;
+}
+#guide .bead {
+  opacity: 1;
+  cursor: default;
+  transition:
+    top 0.55s ease-in-out,
+    background 0.5s;
+}
+#guide .rod {
+  width: 74px;
+}
+#guide .moving span {
+  color: var(--l);
+}
+#guide .moving {
+  box-shadow: inset 0 0 0 2px var(--l);
+}
+#moveNote {
+  font-size: 15px;
+  line-height: 1.35;
+  min-height: 96px;
+  margin-top: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #guide .bead {
+    transition: none;
+  }
+}
+.heatKey {
+  margin: 12px auto;
+  font-size: 12px;
+}
+.heatKey i {
+  display: block;
+  height: 12px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  width: 28px;
+}
+.pacePlot {
+  display: flex;
+  gap: 3px;
+  min-height: 174px;
+  margin-top: 24px;
+  justify-content: center;
+  background: linear-gradient(var(--b) 1px, transparent 1px);
+  background-size: 100% 40px;
+}
+.pacePlot button {
+  flex: 1;
+  max-width: 54px;
+  font-size: 12px;
+  color: var(--m);
+  font-variant-numeric: tabular-nums;
+}
+.pacePlot span {
+  display: block;
+  position: relative;
+  height: 160px;
+  margin-bottom: 10px;
+}
+.pacePlot i,
+.pacePlot b {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74%;
+  background: #8278c5;
+  border-radius: 4px 4px 0 0;
+}
+.pacePlot b {
+  width: 13px;
+  height: 13px;
+  background: var(--l);
+  transform: translate(-50%, 50%);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+.pacePlot button[aria-pressed="true"] i {
+  background: #c1b3ff;
+}
+.pacePlot button[aria-pressed="true"] {
+  color: var(--l);
+}
+.paceLabels {
+  margin-top: 16px;
+  color: #c1b3ff;
+  font-weight: bold;
+  font-size: 14px;
+}
+.paceLabels span + span {
+  color: var(--l);
+}
+#batchRead h2 {
+  margin: 7px 0;
+}
+@media (max-width: 400px) {
+  .lesson .techniques button {
+    padding: 9px 4px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .heat {
+    gap: 3px;
+  }
+  .numberGrid b {
+    font-size: 24px;
+  }
+  .editQuick {
+    font-size: 13px;
+  }
+}
+/* The original runner keeps its own space beside the daily plan. */
+.today .todayTop {
+  gap: 0;
+  position: relative;
+}
+.todayInfo {
+  width: 62%;
+  z-index: 1;
+}
+.today .todayTop .art {
+  position: absolute;
+  width: 49%;
+  height: 100%;
+  top: 0;
+  right: -6%;
+}
+.todayStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.todayStatus .dailyRing {
+  order: -1;
+  flex-basis: clamp(49px, 12vw, 72px);
+}
+.todayStatus .dailyRing strong {
+  font-size: clamp(15px, 3.6vw, 22px);
+}
+.todayStatus .dailyRing span {
+  font-size: 11px;
+}
+.hero.today .todayStatus p {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.todayStatus p b {
+  margin-top: 3px;
+}
+.plain .todayInfo {
+  width: 100%;
+}
+@media (max-width: 400px) {
+  .today .todayTop h1 {
+    font-size: clamp(22px, 6.7vw, 26px);
+  }
+  .hero.today .todayStatus p {
+    font-size: 12px;
+  }
+  .todayStatus p b {
+    font-size: 13px;
+  }
+}
+nav #settings {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--m);
+}
+#preferences svg {
+  color: var(--l);
+  flex-shrink: 0;
+}
+@media (max-width: 380px) {
+  nav,
+  .android nav {
+    gap: 2px;
+  }
+  .android nav #rankButton {
+    padding: 0 6px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  nav,
+  .android nav {
+    gap: 6px;
+  }
+  #dock {
+    gap: 3px;
+  }
+  #rankTitle,
+  .brand sup {
+    display: none;
+  }
+}

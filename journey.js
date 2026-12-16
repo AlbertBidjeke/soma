@@ -1,4 +1,5 @@
 const specials = {
+  [-26]: "Memória visual",
   [-24]: "Favoritos",
   [-25]: "Orçamento",
   [-4]: "Ábaco mental",
@@ -67,7 +68,8 @@ function reopenCatalog() {
   }
 }
 function area(title, body, back = "hub") {
-  if ($("catalog")) {
+  if ($("preferences")) originPage = "settingsPage";
+  else if ($("catalog")) {
     savedCatalog = {
       text: $("find").value,
       group: [...document.querySelectorAll(".filters button")].findIndex(
@@ -82,7 +84,7 @@ function area(title, body, back = "hub") {
   else if (["hub", "home", "progress"].includes(back)) back = originPage;
 
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.7</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.8</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
     title === "Aparência"
       ? "treinos"
       : [
@@ -93,6 +95,9 @@ function area(title, body, back = "hub") {
             "Velocidade por operação",
             "Recordes pessoais",
             "Calendário de atividade",
+            "Seu calendário",
+            "Caderno de erros",
+            "Tempo e precisão",
           ].includes(title)
         ? "prog"
         : "treinos",
@@ -131,9 +136,42 @@ function hub() {
       40,
     ],
     ...newActivities,
+    [
+      "Pastas de favoritos",
+      "Organize os exercícios salvos",
+      "favoritesPage(1)",
+      56,
+    ],
+    ["Ábaco animado", "Veja os movimentos das peças", "beadLab()", 57],
+    [
+      "Intensidade de estudo",
+      "Calendário por minutos e respostas",
+      "calendarPage(0,true)",
+      58,
+    ],
+    ["Caderno de erros", "Compare respostas e refaça", "notebook()", 60],
+    [
+      "Memória visual",
+      "Memorize os dígitos em uma grade",
+      "snapshotPage()",
+      61,
+    ],
+    [
+      "Personalizar atalhos",
+      "Escolha os treinos do início",
+      "customizePage()",
+      62,
+    ],
+    ["Tempo e precisão", "Compare velocidade e acertos", "pacePage()", 63],
+    [
+      "Multiplicar por 7 e 8",
+      "Quatro técnicas e treino misto",
+      "factorPage()",
+      64,
+    ],
     ["Favoritos", "Técnicas e exercícios salvos", "favoritesPage()", 49],
     ["Aulas animadas", "Veja as contas passo a passo", "animatedLesson()", 50],
-    ["Mapa de técnicas", "Evolução nas 52 técnicas", "techMap()", 51],
+    ["Mapa de técnicas", "Evolução nas 56 técnicas", "techMap()", 51],
     ["Simulador financeiro", "Casa, viagem e evento", "budgetPage()", 52],
     ["Contas em blocos", "Veja as quatro operações", "blockPage()", 54],
     ["Plano de hoje", "Progresso diário e próximo exercício", "home()", 55],
@@ -357,6 +395,7 @@ function lesson(stage) {
   );
 }
 function specialQuestion(s, i) {
+  if (s.mode === -26) return snapshotQuestion(s);
   if (s.mode === -22) return shortcutQuestion(s);
   if (s.mode === -21 || s.mode === -23) return studyQuestion(s);
   if (s.mode === -20)

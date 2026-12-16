@@ -1,4 +1,6 @@
 const marks = {
+  times: "M6 6l12 12M6 18L18 6",
+  abacus: "M3 3h18v18H3zM9 3v18M15 3v18M3 10h18M7 7h4M13 7h4M7 14h4M13 17h4",
   star: "M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z",
   blocks: "M3 12h9v9H3zM12 12h9v9h-9zM7.5 3h9v9h-9z",
   wallet: "M20 7H5a2 2 0 0 1 0-4h12v4M3 5v14a2 2 0 0 0 2 2h15V7m0 5h-6v4h6",
@@ -109,20 +111,17 @@ function dashboard(n) {
     k = p.done,
     done = k === 10;
   return `<div class="dashboard"><div class="hero today">
-  <div class="todayTop"><div><div class="tag">Plano adaptativo</div>
+  <div class="todayTop"><div class="todayInfo"><div class="tag">Plano adaptativo</div>
   <h1>${done ? "Concluído!" : "Plano de hoje"}</h1>
-  <p>${done ? `${p.hits} acertos em 10 exercícios` : `${k ? "A seguir" : "Primeiro exercício"}<b>${names[p.list[k]]}</b>`}</p></div>
+  <div class="todayStatus"><p>${done ? `${p.hits} acertos em 10 exercícios` : `${k ? "A seguir" : "Primeiro exercício"}<b>${names[p.list[k]]}</b>`}</p>
   <div class="dailyRing" role="progressbar" aria-label="Exercícios concluídos hoje no plano" aria-valuenow="${k}" aria-valuemin="0" aria-valuemax="10">
   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="${k * 10} 100" transform="rotate(-90 50 50)"/></svg>
-  <strong>${k}<span>/10</span></strong></div></div>
+  <strong>${k}<span>/10</span></strong></div></div></div>
+  ${$("runner").innerHTML}</div>
   <div class="heroActions"><button class="cta" onclick="${done ? "progress()" : "startAdaptive()"}">${done ? "Ver progresso" : k ? "Continuar" : "Começar"} →</button><button class="morePlan" onclick="adaptivePage()">Ver plano</button></div></div>
- <section class="shortcuts"><div class="line"><h2>Atalhos</h2><button class="allModes" onclick="hub()">Ver todos →</button></div>
- <div class="quick">${[
-   ["infinity", "Infinito", "endlessPage()"],
-   ["cart", "Compras", "miniPage(-15)"],
-   ["estimate", "Estimar", "miniPage(-17)"],
-   ["target", "Atenção", "miniPage(-18)"],
- ]
+ <section class="shortcuts"><div class="line"><h2>Atalhos</h2><button class="editQuick" onclick="customizePage()">Editar</button><button class="allModes" onclick="hub()">Ver todos →</button></div>
+ <div class="quick">${quickSlots()
+   .map((i) => quickList[i])
    .map(
      ([key, label, action], i) =>
        `<button onclick="${action}" style="--tint:${colors[i]}"><span>${mark(key)}</span>${label}</button>`,
@@ -141,9 +140,9 @@ function catalog(items) {
  <div id="catalog" class="options">${items
    .map(([label, desc, handler, number], i) => {
      const n = number ?? i + (i >= 19 ? 2 : 1),
-       group = [5, 8, 9, 19, 30].includes(n)
+       group = [5, 8, 9, 19, 30, 62].includes(n)
          ? 3
-         : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38, 47, 51].includes(n)
+         : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38, 47, 51, 58, 60, 63].includes(n)
            ? 2
            : 1;
      return `<button ${n === 11 ? 'id="more"' : n === 21 ? 'id="latest"' : ""} data-group="${group}" data-n="${n}" onclick="${handler}"><span style="color:${colors[i % 5]}">${String(n).padStart(2, "0")}</span>${accessory[n] ? mark(accessory[n]) : ""}<div>${label}<small>${desc}</small></div>›</button>`;
@@ -222,6 +221,14 @@ const accessory = {
   52: "wallet",
   54: "blocks",
   55: "home",
+  56: "star",
+  57: "abacus",
+  58: "calendar",
+  60: "book",
+  61: "catalog",
+  62: "palette",
+  63: "speed",
+  64: "times",
 };
 function tilesMenu(items, cls) {
   return `<div class="${cls}">${items.map(([key, label, target], i) => `<button onclick="${target}()" style="--tint:${["#ffcb78", "#74e6ce", "#bcacff", "#95d7ff", "#fda9b6"][i % 5]}">${mark(key)}${label}</button>`).join("")}</div>`;
@@ -248,6 +255,9 @@ function progressLinks() {
       ["calendar", "Calendário", "calendarPage"],
       ["backup", "Backup", "backupPage"],
       ["book", "Técnicas", "progressMap"],
+      ["book", "Erros", "notebook"],
+      ["speed", "Ritmo", "pacePage"],
+      ["times", "7 e 8", "factorPage"],
     ],
     "progressLinks",
   );
@@ -289,6 +299,11 @@ function chooseCount(el) {
 function clarifyTask(q) {
   const prompt = $("prompt"),
     panel = $("exercise");
+  if (q.snapshot) {
+    $("prompt").textContent = "Memorize as duas linhas";
+    $("num").placeholder = "Dígitos em ordem";
+    $("num").maxLength = q.ans.length;
+  }
   if (q.cash != null) {
     panel.classList.add("practical");
     prompt.textContent = q.text.split(". ").slice(1).join(". ");
@@ -324,4 +339,31 @@ function clarifyTask(q) {
     prompt.classList.remove("task");
     prompt.innerHTML = `Quantas vezes aparece <strong>${q.text.match(/\d+/)?.[0] || ""}</strong>?`;
   }
+}
+
+function settingsPage() {
+  const options = [
+    ["palette", "Aparência", "Cores, números e ilustrações", "visualPage()"],
+    [
+      "catalog",
+      "Atalhos do início",
+      "Escolha seus quatro treinos",
+      "customizePage()",
+    ],
+    ["audio", "Som e vibração", "Volume e sinais de resposta", "effectsPage()"],
+    [
+      "target",
+      "Modo foco",
+      db.focus
+        ? "Ligado · toque para desligar"
+        : "Desligado · toque para ligar",
+      "db.focus=!db.focus;save();settingsPage()",
+    ],
+    ["bell", "Lembretes", "Dias e horários", "reminderPage()"],
+    ["backup", "Backup", "Guardar ou restaurar progresso", "backupPage()"],
+  ];
+  page(
+    `<div class="wrap"><button class="ghost" onclick="home()">← Início</button><h1>Ajustes</h1><div class="options" id="preferences">${options.map(([icon, title, desc, action]) => `<button onclick="${action}">${mark(icon)}<div>${title}<small>${desc}</small></div>›</button>`).join("")}</div></div>`,
+    "treinos",
+  );
 }

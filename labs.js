@@ -55,7 +55,7 @@ function tablesPage(base = 0) {
   area(
     "Tabuada inteligente",
     `<section class="panel"><label class="line">Treinar<select onchange="tablesPage(+this.value)"><option value="0">Todas</option>${Array.from({ length: 11 }, (_, i) => `<option ${base === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>
- <p>Treine de 2 a 12. Damos mais chances aos pares errados e aos que levaram mais de cinco segundos. A ordem dos fatores não muda o histórico.</p>
+ ${focusLink()}<p>Treine de 2 a 12. Damos mais chances aos pares errados e aos que levaram mais de cinco segundos. A ordem dos fatores não muda o histórico.</p>
  <h2>${pairs.filter((p) => p.f?.streak >= 3).length} de ${pairs.length} pares firmes</h2>
  <small>Três acertos seguidos no mesmo par.</small>
  ${hard
@@ -70,9 +70,24 @@ function tablesPage(base = 0) {
 }
 function tableQuestion(s) {
   const last = s.qs.slice(Math.max(0, s.pos - 2), s.pos).map((x) => x.fact);
-  const pairs = tablePairs(s.base).filter((p) => !last.includes(p.key));
+  const base = s.focusPair && !s.base ? (s.pos % 2 ? 8 : 7) : s.base;
+  const pairs = tablePairs(base).filter((p) => !last.includes(p.key));
   let r = Math.random() * pairs.reduce((a, p) => a + p.weight, 0);
   const { a, b, key } = pairs.find((p) => (r -= p.weight) <= 0) || pairs[0];
+  if ([7, 8].includes(a) || [7, 8].includes(b)) {
+    const factor = [7, 8].includes(a) ? a : b;
+    const ex = factorExample(factor === a ? b : a, factor === 7 ? 0 : 2);
+    return {
+      i: 0,
+      fact: key,
+      level: 0,
+      text: `${a} × ${b}`,
+      ans: ex.ans,
+      topic: "Tabuada",
+      steps: ex.steps,
+      why: ex.steps.join(" "),
+    };
+  }
   const pivot = b <= 5 ? 2 : b < 10 ? 5 : 10;
   return {
     i: 0,
@@ -187,6 +202,12 @@ function finance(k, level) {
   }
 }
 function reasoning(q) {
+  if (q.snapshot)
+    return [
+      "Leia a primeira linha. " + q.ans.slice(0, q.ans.length / 2),
+      "Agora a segunda. " + q.ans.slice(q.ans.length / 2),
+      "Junte as linhas sem trocar os dígitos. " + q.ans,
+    ];
   if (q.steps) return q.steps;
   if (q.frames) {
     let total = 0;

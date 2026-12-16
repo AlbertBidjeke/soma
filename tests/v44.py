@@ -112,7 +112,7 @@ with sync_playwright() as pw:
                     assert (a*10+b)*(c*10+d) == int(example["ans"])
             js(f"practiceTechnique({i},{j},0)")
             complete()
-    assert js("Object.keys(validBackup(backupText()).studied).length===52")
+    assert js("Object.keys(validBackup(backupText()).studied).length===56")
     assert js("db.studied['2-2'].due===day(-1)")
     for interval in [3, 7]:
         js("db.studied['2-2'].due=day();studyPage()")
@@ -130,8 +130,8 @@ with sync_playwright() as pw:
         assert page.is_visible(selector)
         assert page.get_attribute(f"#dock button:nth-child({j})", "aria-current") == "page"
     page.tap("#estudar")
-    page.tap(".mix")
+    page.tap("#libraryList .mix")
     complete()
     assert js("session.qs.every(q=>q.topic==='Prática mista')")
     assert not errors, errors
-    print("52 study techniques · 15,652 examples verified · offline drills and 1/3/7-day reviews OK")
+    print("56 study techniques · 16,856 examples verified · offline drills and 1/3/7-day reviews OK")

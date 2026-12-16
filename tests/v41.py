@@ -75,7 +75,7 @@ with sync_playwright() as p:
     assert js("db.moneyHits===5")
     js("calendarPage()")
     assert page.locator(".heat button").count()==84
-    assert page.locator(".heat4").count()==1
+    assert page.locator(".heat button.heat4").count()==1
     js("medalsPage()")
     assert page.locator(".earned").count()>=1
     js("db.trend=names.map(()=>Array(10).fill(0).concat(Array(10).fill(1)));indexPage()")
