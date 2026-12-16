@@ -24,6 +24,7 @@ public final class MainActivity extends Activity {
     private byte[] key;
     private File cache;
     private boolean busy, foreground;
+    private static long lastRendererFailure = -1;
     private long lastCheck = -1;
 
     @Override public void onCreate(Bundle state) {
@@ -68,11 +69,30 @@ public final class MainActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 return true;
             }
+            @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                if (web != view) return true;
+                disposeView();
+                if (isFinishing() || isDestroyed()) return true;
+                long now = SystemClock.elapsedRealtime();
+                boolean retry = lastRendererFailure < 0 || now - lastRendererFailure > 120000;
+                lastRendererFailure = now;
+                if (retry) {
+                    recreate();
+                } else {
+                    new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Não foi possível abrir o treino")
+                        .setMessage("Atualize o Android System WebView no celular e tente novamente. Seus dados continuam salvos.")
+                        .setPositiveButton("Tentar novamente", (d,i) -> recreate())
+                        .setNegativeButton("Fechar", (d,i) -> finish())
+                        .setCancelable(false).show();
+                }
+                return true;
+            }
             @Override public void onPageFinished(WebView view, String url) {
                 if (active == bundled) return;
                 view.evaluateJavascript("!!document.querySelector('main .hero') || !!document.querySelector('main .wrap')",
                     ready -> {
-                        if (!"true".equals(ready) && active != bundled && !isDestroyed()) {
+                        if (!"true".equals(ready) && active != bundled && !isDestroyed() && web == view) {
                             prefs.edit().putInt("skip", active.revision).apply();
                             toast("Voltando à versão do APK.");
                             render(bundled);
@@ -115,17 +135,23 @@ public final class MainActivity extends Activity {
         super.onPause();
     }
 
-    @Override protected void onDestroy() {
+    private void disposeView() {
         if (web != null) {
             ((ViewGroup) web.getParent()).removeView(web);
             web.destroy();
+            web = null;
         }
+    }
+
+    @Override protected void onDestroy() {
+        disposeView();
         super.onDestroy();
     }
 
     @Override public void onBackPressed() {
+        if (web == null) { finish(); return; }
         web.evaluateJavascript("!!document.querySelector('main .hero')", home -> {
-            if (isDestroyed()) return;
+            if (isDestroyed() || web == null) return;
             if ("true".equals(home)) moveTaskToBack(true);
             else web.evaluateJavascript("home()", null);
         });
@@ -194,7 +220,7 @@ public final class MainActivity extends Activity {
 
     private void complete(boolean manual) {
         busy = false;
-        if (isDestroyed()) return;
+        if (isDestroyed() || web == null) return;
         if (available.revision <= active.revision) {
             if (manual) toast("Você já está com a versão mais recente.");
             return;
@@ -203,7 +229,7 @@ public final class MainActivity extends Activity {
         if (manual) prefs.edit().remove("skip").apply();
         if (!foreground) return;
         web.evaluateJavascript("!!document.querySelector('main .hero') && !document.activeElement.matches('select,input')", home -> {
-            if (isDestroyed()) return;
+            if (isDestroyed() || web == null) return;
             if ("true".equals(home)) {
                 render(available);
                 toast("Soma atualizado para o conteúdo " + active.revision + ".");
