@@ -1,39 +1,8 @@
-// The player is shared by the library examples and the four block models.
-let stepTimer;
-function stopLesson() {
-  clearTimeout(stepTimer);
-  const player = $("playSteps");
-  if (player) player.textContent = "Animar";
-}
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stopLesson();
-});
 function stepControls(id, part, step, count) {
   return `<div class="stepTrack" aria-hidden="true">${Array.from({ length: count }, (_, k) => `<i class="${k <= step ? "filled" : ""}"></i>`).join("")}</div>
   <div class="stepNav">
-  <button class="ghost" aria-label="Passo anterior" ${step === 0 ? "disabled" : ""} onclick="showExample(${id},${part},${step - 1})">←</button>
-  <button class="ghost" id="playSteps" onclick="playSteps(${id},${part},${step})">Animar</button>
+  <button class="ghost" aria-label="Passo anterior" ${step === 0 ? "disabled" : ""} onclick="showExample(${id},${part},${step - 1})">← Anterior</button>
   <button class="ghost revealStep" onclick="showExample(${id},${part},${(step + 1) % count})">${step === count - 1 ? "Repetir" : "Próximo"} →</button></div>`;
-}
-function playSteps(id, part, step) {
-  const btn = $("playSteps"),
-    example = $("walk").example;
-  if (btn.textContent === "Pausar") return stopLesson();
-  if (step === example.steps.length - 1) {
-    showExample(id, part, 0);
-    return playSteps(id, part, 0);
-  }
-  if ($("walk").getBoundingClientRect().bottom > innerHeight - 72)
-    $("walk").scrollIntoView({ block: "center" });
-  btn.textContent = "Pausar";
-  stepTimer = setTimeout(
-    () => {
-      if ($("walk")?.example !== example) return;
-      showExample(id, part, step + 1);
-      if (step + 2 < example.steps.length) playSteps(id, part, step + 1);
-    },
-    Math.max(2700, example.steps[step].length * 70),
-  );
 }
 // Draw attention to the successive values, keeping the explanation readable.
 function stepCaption(text) {
@@ -42,11 +11,6 @@ function stepCaption(text) {
     /\d+(?:[.,]\d+)?[%²³]?/g,
     (n) => `<span style="--cue:${Math.min(index++, 6) * 180}ms">${n}</span>`,
   );
-}
-function animatedLesson() {
-  studyLesson(0);
-  $("walk").scrollIntoView({ block: "center" });
-  $("playSteps").click();
 }
 const operationsLab = ["Soma", "Subtração", "Multiplicação", "Divisão"];
 function blockPage(op = 0) {

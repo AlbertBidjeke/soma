@@ -1450,7 +1450,6 @@ nav #rankButton .xp {
 .switch,
 .finder,
 .filters,
-.domain,
 .reportTitle {
   display: flex;
   align-items: center;
@@ -1565,7 +1564,7 @@ nav #rankButton .xp {
   height: 30px;
 }
 .overview {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   margin-top: 18px;
 }
 .overview button,
@@ -1781,49 +1780,9 @@ select,
 #found {
   font-size: 13px;
 }
-.domains {
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-}
-.domain {
-  border: 1px solid var(--b);
-  background: var(--p);
-  padding: 16px 12px;
-  border-radius: 18px;
-  gap: 12px;
-  text-align: left;
-}
-.domain > div {
-  flex: 1;
-}
-.domain svg,
 .infinite svg {
   width: 40px;
   height: 40px;
-}
-.domain strong {
-  color: var(--tint);
-}
-.attempts {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 3px;
-  margin: 9px 0 5px;
-}
-.attempts span {
-  border-radius: 4px;
-  height: 20px;
-  background: #ffffff17;
-  text-align: center;
-  color: #12151b;
-  font-size: 13px;
-}
-.attempts .hit {
-  background: var(--tint);
-}
-.attempts .miss {
-  background: #ffb287;
 }
 .crest {
   --tint: var(--l);
@@ -2168,12 +2127,6 @@ select,
   .brand,
   .android .brand {
     font-size: 20px;
-  }
-  .domain svg {
-    width: 30px;
-  }
-  .domain {
-    gap: 8px;
   }
   .filters button {
     font-size: 12px;
@@ -2854,6 +2807,9 @@ select,
 .overview {
   margin-top: 9px;
 }
+.progressLinks button:last-child {
+  grid-column: span 2;
+}
 .progressLinks {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -3072,7 +3028,7 @@ select,
 /* Worked examples */
 .stepNav {
   display: grid;
-  grid-template-columns: 44px 1fr 1.25fr;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
 .stepNav .ghost {

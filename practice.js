@@ -138,9 +138,9 @@ const beadDemos = [
 ];
 function beadLab(id = 0) {
   studyScreen(
-    "Ábaco animado",
+    "Ábaco passo a passo",
     `<div class="filters beadTabs">${beadDemos.map(([name], i) => `<button aria-pressed="${id === i}" onclick="beadLab(${i})">${name}</button>`).join("")}</div>
- <section id="guide" class="panel center">${boardMarkup()}<div id="moveNote" aria-live="polite"></div><div class="stepNav"><button class="ghost" id="prevBead" aria-label="Anterior" onclick="beadStep(-1)">←</button><button id="playSteps" class="ghost" onclick="autoBeads()">Animar</button><button class="ghost" id="nextBead" onclick="beadStep(1)">Próximo</button></div></section>
+ <section id="guide" class="panel center">${boardMarkup()}<div id="moveNote" aria-live="polite"></div><div class="stepNav"><button class="ghost" id="prevBead" aria-label="Anterior" onclick="beadStep(-1)">← Anterior</button><button class="ghost" id="nextBead" onclick="beadStep(1)">Próximo</button></div></section>
  <button class="mix" onclick="studio(4)">${mark("abacus")}Agora tente no ábaco →</button>`,
   );
   resetBoard(2);
@@ -152,7 +152,6 @@ function beadLab(id = 0) {
   beadStep(0);
 }
 function beadStep(delta) {
-  stopLesson();
   const g = $("guide"),
     frames = g.frames;
   g.step = (g.step + delta) % frames.length;
@@ -169,19 +168,4 @@ function beadStep(delta) {
     g.step === frames.length - 1 ? "Repetir" : "Próximo";
   $("moveNote").innerHTML =
     `<small>Passo ${g.step + 1} de ${frames.length}</small><div>${text}</div>`;
-}
-function autoBeads() {
-  const g = $("guide"),
-    btn = $("playSteps");
-  if (btn.textContent === "Pausar") return stopLesson();
-  if (g.step === g.frames.length - 1) beadStep(1);
-  btn.textContent = "Pausar";
-  stepTimer = setTimeout(
-    () => {
-      if (g !== $("guide")) return;
-      beadStep(1);
-      if (g.step < g.frames.length - 1) autoBeads();
-    },
-    g.step ? 3600 : 900,
-  );
 }

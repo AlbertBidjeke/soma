@@ -57,12 +57,6 @@ with sync_playwright() as pw:
     assert js("session.offset===1 && session.qs[0].i===1")
     js("db.adaptive.done=10; home()")
     assert page.inner_text(".hero .cta").startswith("Ver progresso")
-    js("animatedLesson()")
-    assert page.inner_text("#playSteps") == "Pausar"
-    click("#inicio")
-    run(8000)
-    assert page.locator(".hero").count() == 1
-
     js("studyLesson(12,1)")
     click(".star")
     click(".drill .cta")
@@ -104,24 +98,20 @@ with sync_playwright() as pw:
         assert page.locator(f".tile.state{i}").count() == 1
     click(".tile.state1")
     click(".mapRow section:not([hidden]) button")
-    click("#playSteps")
-    run(3100)
-    click("#playSteps")
-    progress = page.inner_text("#walk small")
-    assert progress.startswith("2 de")
+    assert page.locator(".stepNav button").count()==2
+    click(".revealStep")
     run(10000)
-    assert page.inner_text("#walk small") == progress
-    click("#playSteps")
-    run(20000)
-    assert page.inner_text("#playSteps") == "Animar"
+    assert page.inner_text("#walk small").startswith("2 de")
+    click(".stepNav button:first-child")
+    assert page.inner_text("#walk small").startswith("1 de")
     for op in range(4):
         for example in js(f"Array.from({{length:100}},()=>blockExample({op}))"):
             left, symbol, right = example["text"].split()
             a, b = int(left), int(right)
             assert [a+b, a-b, a*b, a/b][op] == int(example["ans"])
         js(f"blockPage({op})")
-        click("#playSteps")
-        run(16000)
+        click(".revealStep")
+        click(".revealStep")
         assert page.inner_text(".blockTotal").endswith("= " + js("$('walk').example.ans"))
         click(".moreExample")
         assert page.inner_text("#walk small").startswith("1 de")

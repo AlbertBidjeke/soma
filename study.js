@@ -331,7 +331,7 @@ function studyPage() {
    })
    .join("")}</div>
  <button class="mix" onclick="mixStudy()">${mark("target")}<div>Misturar técnicas<small>5 exercícios · escolha o atalho</small></div>→</button>
- </div><button class="mix" onclick="teacherPage()">${mark("teacher")}<div>Professor virtual<small>Veja a explicação dos seus erros</small></div>→</button><button class="mix" onclick="animatedLesson()">${mark("book")}<div>Aula animada<small>Acompanhe o cálculo passo a passo</small></div>→</button><details><summary>Como estudar para ganhar rapidez?</summary>
+ </div><button class="mix" onclick="teacherPage()">${mark("teacher")}<div>Professor virtual<small>Veja a explicação dos seus erros</small></div>→</button><details><summary>Como estudar para ganhar rapidez?</summary>
  <p>Faça uma tentativa antes de revelar os passos. Depois pratique sem consultar o exemplo. Quando acertar com consistência, compare o tempo dos acertos no mesmo nível.</p>
  <p>O Soma sugere revisões após 1, 3 e 7 dias. Os intervalos e o critério de 4 acertos em 5 são escolhas do app.</p>
  <p>Fontes de estudo</p><ul>
@@ -348,7 +348,7 @@ function studyLesson(id, part = 0) {
   page(
     `<div class="wrap lesson"><div class="line"><button class="ghost" onclick="studyPage()">← Estudar</button>${lessonStar(studyKey(id, part))}</div>
  <h1>${name}</h1>
- ${id === 4 ? '<button class="ghost" onclick="beadLab()">Ábaco animado →</button>' : id === 2 ? '<button class="ghost" onclick="factorPage()">Treinar ×7 e ×8 →</button>' : ""}
+ ${id === 4 ? '<button class="ghost" onclick="beadLab()">Ábaco passo a passo →</button>' : id === 2 ? '<button class="ghost" onclick="factorPage()">Treinar ×7 e ×8 →</button>' : ""}
  ${studyTabs(id, part)}
  <p>${tip}</p>
  ${id === 10 ? '<button class="ghost" onclick="powersPage()">Abrir cartões de memória</button>' : id === 7 ? '<button class="ghost" onclick="logicPage()">Escada de lógica →</button>' : ""}
@@ -374,7 +374,6 @@ function anotherExample(id, part) {
   $("walk").scrollIntoView({ block: "nearest" });
 }
 function showExample(id, part, step, example = $("walk").example) {
-  stopLesson();
   $("walk").example = example;
   const { text, steps, frames, lines, partial } = example;
   $("walk").innerHTML =

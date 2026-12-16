@@ -42,8 +42,8 @@ with sync_playwright() as pw:
     for i, base in enumerate([7, 7, 8, 8]):
         js(f"openBridge({i+5})")
         assert js("$('walk').example.ans") == "56"
-        click("#playSteps")
-        run(15000)
+        click(".revealStep")
+        click(".revealStep")
         assert page.inner_text(".factorPath .current b") == "56"
         for n, sample in enumerate(js(f"Array.from({{length:98}},(_,j)=>factorExample(j+2,{i}))"), 2):
             data = sample["bridge"]["values"]
@@ -107,15 +107,14 @@ with sync_playwright() as pw:
     assert "Tabuadas" in page.inner_text("h1")
     for i, target in enumerate([35, 7, 5]):
         js(f"beadLab({i})")
-        click("#playSteps")
-        run(1100)
-        click("#playSteps")
+        assert page.locator("#guide .stepNav button").count()==2
+        click("#nextBead")
         run(5000)
         assert js("$('guide').step===1")
-        click("#playSteps")
-        run(20000)
+        click("#prevBead")
+        for _ in range(js("$('guide').frames.length-1")):
+            click("#nextBead")
         assert js("Number(digits.join(''))") == target
-        assert js("$('playSteps').textContent==='Animar'")
         click("#nextBead")
         assert js("digits.join('')==='00'")
     js("db.practice={[day()]:[900000,0,0,0,0]}; calendarPage(0,true)")

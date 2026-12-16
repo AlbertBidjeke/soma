@@ -276,7 +276,6 @@ function overview() {
   return tilesMenu(
     [
       ["medal", "Conquistas", "medalsPage"],
-      ["map", "Mapa de domínio", "masteryPage"],
       ["graph", "Estatísticas", "progress"],
     ],
     "overview",
@@ -286,7 +285,6 @@ function progressLinks() {
   return tilesMenu(
     [
       ["medal", "Conquistas", "medalsPage"],
-      ["map", "Mapa de domínio", "masteryPage"],
       ["crown", "Patente", "rankPage"],
       ["trophy", "Recordes", "records"],
       ["speed", "Velocidade", "speedPage"],
@@ -299,31 +297,6 @@ function progressLinks() {
       ["chart", "Índice", "indexPage"],
     ],
     "progressLinks",
-  );
-}
-function masteryPage() {
-  const rows = names.map((name, i) => {
-    const log = (db.recent?.[i] || []).slice(-10),
-      n = log.length,
-      hits = log.reduce((a, b) => a + b, 0),
-      pct = n ? Math.round((100 * hits) / n) : 0;
-    const state =
-      n < 5
-        ? "Em avaliação"
-        : pct >= 90
-          ? "Consolidado"
-          : pct >= 70
-            ? "Em progresso"
-            : "Reforçar";
-    return `<button class="domain" onclick="start(${i})" style="--tint:${colors[i]}">${icon(i)}<div><div class="line"><b>${name}</b><strong>${n >= 5 ? pct + "%" : n + "/5"}</strong></div>
- <div class="attempts">${Array.from({ length: 10 }, (_, j) => `<span class="${j >= n ? "" : log[j] ? "hit" : "miss"}">${j >= n ? "" : log[j] ? "✓" : "×"}</span>`).join("")}</div>
- <small>${state} · ${n ? hits + " de " + n + " acertos" : "Começar treino"}</small></div>›</button>`;
-  });
-  area(
-    "Mapa de domínio",
-    `<p>Até 10 respostas recentes por habilidade, sem revisões. Toque em uma área para praticar.</p><div class="domains">${rows.join("")}</div>
- <details><summary>Como interpretar o mapa?</summary>Com 5 respostas, mostramos a precisão. Abaixo de 70% sugerimos reforço. De 70% até menos de 90% indica progresso. A partir de 90%, o desempenho recente está consolidado. A dificuldade pode variar entre as questões.</details>`,
-    "progress",
   );
 }
 function countPicker() {

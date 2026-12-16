@@ -56,7 +56,6 @@ function totals() {
   return db.stats.reduce(([a, b], [x, y]) => [a + x, b + y], [0, 0]);
 }
 function page(html, tab) {
-  stopLesson();
   document.querySelector(".achievement.notice")?.remove();
   finishClock();
   document.body.classList.remove("quiet");

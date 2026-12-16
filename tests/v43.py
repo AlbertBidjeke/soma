@@ -17,21 +17,15 @@ with sync_playwright() as playwright:
     page.goto("https://soma.invalid/")
     page.context.set_offline(True)
     js, tap = page.evaluate, page.tap
-    assert page.locator(".overview svg").count() == 3
+    assert page.locator(".overview svg").count() == 2
     assert page.locator(".quick svg").count() == 4
     tap(".overview button:first-child")
     assert page.inner_text("h1") == "Conquistas"
     tap("main .ghost")
-    tap(".overview button:nth-child(2)")
-    assert page.locator(".domain").count() == 5
-    assert page.locator(".domain strong").first.inner_text() == "0/5"
-    js("db.recent=[[1,1,1,0,1],[1],[1,1,1,1,1],[1,0,0,0,1],[]];masteryPage()")
-    assert page.locator(".domain strong").all_text_contents() == ["80%", "1/5", "100%", "40%", "0/5"]
-    tap(".domain")
-    assert js("session.mode===0")
-    tap("#inicio")
+    assert "Mapa de domínio" not in page.inner_text("main")
     tap(".overview button:last-child")
-    assert page.locator(".progressLinks svg").count() == 12
+    assert page.locator(".progressLinks svg").count() == 11
+    assert "Mapa de domínio" not in page.inner_text("main")
     tap(".progressLinks button:first-child")
     tap("main .ghost")
     assert "Estatísticas" in page.inner_text("h1")
@@ -85,9 +79,9 @@ with sync_playwright() as playwright:
     assert js("!db.theme&&!db.big&&!db.plain")
     for width in (320, 360, 390, 761, 820, 1024, 1280):
         page.set_viewport_size({"width": width, "height": 740})
-        for view in ("home()", "hub()", "visualPage()", "masteryPage()", "progress()",
+        for view in ("home()", "hub()", "visualPage()", "progress()",
                      "series(-18,3,{level:2})", "series(-15,4,{level:2})", "rankPage()"):
             js(view)
             assert js("document.documentElement.scrollWidth<=innerWidth"), (width, view)
     assert not errors, errors
-    print("Soma 4.3 · navigation, icons, mastery, preferences and mobile exercises OK")
+    print("Soma 4.3 · navigation, icons, preferences and mobile exercises OK")

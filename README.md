@@ -12,12 +12,12 @@ A barra de navegação segue a ordem **Início · Treinos · Estudar · Progress
 
 O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo continua disponível com duas questões de cada habilidade. Os dois contam para o tempo de prática e têm contadores de conclusão independentes.
 
-- **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas, Mapa de domínio e Estatísticas. Toque no XP para ver sua patente.
+- **Início** reúne o plano, atalhos para quatro treinos e ícones de Conquistas e Estatísticas. Toque no XP para ver sua patente.
 - **Treinos** permite buscar por número ou nome, inclusive sem acentos. Filtre as 27 atividades por Cálculo, Mente ou Rotina. O destaque abre a revisão quando há questões agendadas para hoje ou inicia dez contas de ×7 e ×8.
 - **Progresso** mostra as estatísticas e os atalhos de acompanhamento.
 - **Estudar** reúne 56 técnicas em 13 assuntos, com exemplos resolvidos e séries de cinco exercícios.
 - **Engrenagem → Aparência** permite escolher Limão, Oceano, Lavanda ou Pêssego, ampliar números e simplificar a tela. O backup inclui essas preferências.
-- **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
+
 
 O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
 
@@ -34,7 +34,7 @@ Em **Estudar → Tabuadas do 7 e do 8**, escolha uma tabuada ou misture as duas.
 | Número | Onde encontrar |
 | --- | --- |
 | 56 | Em Favoritos → Exercícios, crie pastas e pratique uma lista por vez. |
-| 57 | Em Estudar → Ábaco, avance ou pause três demonstrações de movimentos. |
+| 57 | Em Estudar → Ábaco, avance ou volte um passo nas três demonstrações de movimentos. |
 | 58 | Em Progresso → Calendário, alterne entre minutos e respostas nas últimas 12 semanas. |
 | 60 | Em Progresso → Erros, filtre por habilidade e confira a correção antes de refazer. |
 | 61 | Em Treinos → Memória visual, memorize de quatro a oito dígitos em duas linhas. |
@@ -49,7 +49,7 @@ Os números abaixo identificam as novidades dessa versão. Na aba Treinos, a bus
 | Atividade | Como usar |
 | --- | --- |
 | 49 · Favoritos | Toque na estrela de uma aula ou de uma questão. Em **Início → Favoritos**, abra uma técnica, refaça um exercício com os mesmos números ou pratique a lista inteira. Toque na estrela preenchida para remover. |
-| 50 · Aulas animadas | Em uma aula, toque em **Animar** para avançar com destaques nos números. Pause, avance ou volte um passo. A reprodução para ao sair da página ou ocultar o app. |
+| 50 · Exemplos guiados | Use Anterior e Próximo para avançar no seu ritmo. |
 | 51 · Mapa de técnicas | Em **Estudar → Mapa** ou **Progresso → Técnicas**, toque em uma das 52 técnicas para consultar sua última série e abrir a aula. |
 | 52 · Simulador financeiro | Escolha casa, viagem ou evento e um orçamento de R$ 1.000 a R$ 5.000. Calcule o saldo após cada gasto ou entrada. A próxima questão sempre usa o saldo correto. Confira o extrato no fim. |
 | 54 · Contas em blocos | Em **Estudar → Blocos**, acompanhe uma dezena se formando, retire unidades, monte linhas iguais ou distribua blocos entre grupos. |
@@ -177,13 +177,13 @@ O histórico fica no localStorage do navegador, na chave somaV1. A troca de ende
 - index.html e style.css definem a estrutura e a apresentação.
 - advanced.js amplia os assuntos existentes e inclui lógica, atalhos e diagramas. As posições de assuntos e técnicas identificam as revisões nos backups. Acrescente novas opções ao fim das listas para manter a compatibilidade.
 - library.js gerencia os favoritos de técnicas e exercícios e o mapa de séries.
-- motion.js controla a reprodução dos exemplos e a representação das quatro operações com blocos.
+- motion.js controla as etapas dos exemplos e a representação das quatro operações com blocos.
 - budget.js gera cenários de orçamento com saldos sucessivos em reais inteiros.
 - mental.js acrescenta doze técnicas, incluindo aproximações de raízes com reta numérica.
 - challenges.js implementa as atividades de cartões, escolha do atalho e lógica progressiva.
 - coach.js registra tentativas recentes por técnica e ordena as recomendações locais.
 - study.js reúne as técnicas, exemplos, exercícios e revisões de cálculo rápido.
-- visual.js define ícones, preferências, navegação, mapa de domínio e controles de resposta.
+- visual.js define ícones, preferências, navegação e controles de resposta.
 - questions.js gera exercícios e explicações por nível.
 - app.js controla navegação, correção, pontuação e progresso.
 - training.js monta as sessões e ajusta a dificuldade.
