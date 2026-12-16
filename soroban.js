@@ -86,9 +86,10 @@ function move(j, n) {
 function studio(n = 6) {
   resetBoard(n);
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><select aria-label="Colunas" onchange="studio(+this.value)"><option value="4" ${n === 4 ? "selected" : ""}>4 colunas</option><option value="6" ${n === 6 ? "selected" : ""}>6 colunas</option></select></div><div class="panel center"><span class="tag" style="color:#ffad7a">Prática livre · sem pontuação</span><h2>Soroban</h2>${boardMarkup()}<div class="note"><b>Exemplo guiado · 27 + 8</b><p id="lesson"></p><button class="ghost" id="demo" onclick="example()">Mostrar 27 →</button></div></div></div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="home()">← Início</button><select aria-label="Colunas" onchange="studio(+this.value)"><option value="4" ${n === 4 ? "selected" : ""}>4 colunas</option><option value="6" ${n === 6 ? "selected" : ""}>6 colunas</option></select></div>${clockBar()}<div id="exercise" class="panel center"><span class="tag" style="color:#ffad7a">Prática livre · sem pontuação</span><h2>Soroban</h2>${boardMarkup()}<div class="note"><b>Exemplo guiado · 27 + 8</b><p id="lesson"></p><button class="ghost" id="demo" onclick="example()">Mostrar 27 →</button></div></div></div>`,
   );
   board();
+  beginClock(1, null);
   lessonStep = 0;
   $("lesson").textContent =
     "Treine livremente ou acompanhe o exemplo no ábaco.";

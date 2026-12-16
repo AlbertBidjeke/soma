@@ -81,7 +81,7 @@ function start(mode) {
       : Array.from({ length: count }, (_, j) => ({
           i: list[(j + offset) % list.length],
         }));
-  session = { mode, date, offset, qs, pos: 0, score: 0 };
+  session = { mode, date, offset, qs, pos: 0, score: 0, activeMs: 0 };
   show();
 }
 function generate(i) {
