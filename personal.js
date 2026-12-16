@@ -259,7 +259,21 @@ function validBackup(raw) {
         [-1, 0, 1, 2, 3].includes(d.plan.kind),
     );
   check(Array.isArray(d.errors) && Array.isArray(d.deck ?? []));
-  for (const q of [...d.errors, ...(d.deck || [])]) {
+  if (d.stars != null)
+    check(
+      Array.isArray(d.stars) &&
+        d.stars.every(validTechnique) &&
+        new Set(d.stars).size === d.stars.length,
+    );
+  if (d.saved != null) check(Array.isArray(d.saved));
+  for (const q of [...d.errors, ...(d.deck || []), ...(d.saved || [])]) {
+    if (q.cash != null)
+      check(
+        Number.isInteger(q.cash) &&
+          q.cash >= 0 &&
+          q.i === 4 &&
+          q.money === true,
+      );
     check(
       [0, 1, 2, 3, 4].includes(q.i) &&
         typeof q.text === "string" &&

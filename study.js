@@ -316,7 +316,7 @@ function studyPage() {
   const next = dueNow[0];
   page(
     `<div class="wrap library"><div class="line"><h1>Estudar</h1><span class="tag change">${used.length}/${topics.reduce((n, t) => n + t[4].length, 0)} técnicas</span></div>
- ${coachCard()}${practiceStrip()}
+ ${coachCard()}${practiceStrip()}${libraryTools()}
  ${next ? `<button class="due" onclick="studyLesson(${next.id},${next.part})">${dueNow.length} para revisar · ${topics[next.id][4][next.part][0]} →</button>` : ""}
  <label class="finder">${mark("search")}<input type="search" placeholder="Buscar técnica ou assunto" aria-label="Buscar técnica ou assunto" oninput="findTechnique(this.value)" id="studyFind" autocomplete="off"></label>
  <div id="studyResults" class="options" hidden></div>
@@ -346,7 +346,7 @@ function studyLesson(id, part = 0) {
     [, tip] = parts[part];
   const previous = db.studied?.[studyKey(id, part)];
   page(
-    `<div class="wrap lesson"><div class="line"><button class="ghost" onclick="studyPage()">← Estudar</button><span class="tag change">Cálculo rápido</span></div>
+    `<div class="wrap lesson"><div class="line"><button class="ghost" onclick="studyPage()">← Estudar</button>${lessonStar(studyKey(id, part))}</div>
  <h1>${name}</h1>
  ${studyTabs(id, part)}
  <p>${tip}</p>
@@ -362,6 +362,7 @@ function studyLesson(id, part = 0) {
   showExample(id, part, 0, teachingExample(id, part, 0, true));
 }
 function anotherExample(id, part) {
+  if (id === -1) return showExample(id, part, 0, blockExample(part));
   const prior = $("walk").example.text;
   let next;
   for (let n = 0; n < 24; n++) {
@@ -372,16 +373,18 @@ function anotherExample(id, part) {
   $("walk").scrollIntoView({ block: "nearest" });
 }
 function showExample(id, part, step, example = $("walk").example) {
+  stopLesson();
   $("walk").example = example;
   const { text, steps, frames, lines, partial } = example;
   $("walk").innerHTML =
     `<div class="line"><span class="tag change">Exemplo</span><small>${step + 1} de ${steps.length}</small></div>
+ ${stepControls(id, part, step, steps.length)}
  <h2 class="${text.length > 22 ? "longExample" : ""}">${text}</h2>
- ${workedVisual(example, step)}${lines ? lineDiagram(lines, step) : ""}
+ ${example.blocks ? blockDiagram(example.blocks, step) : workedVisual(example, step)}${lines ? lineDiagram(lines, step) : ""}
  ${partial ? `<div class="partial"><small>Resultado da direita para a esquerda</small><strong>${step < partial.length - 1 ? "…" : ""}${partial[step]}</strong></div>` : ""}
  ${frames ? boardMarkup() : ""}
- <div class="stepText" aria-live="polite">${steps[step]}</div>
- <div class="line"><button class="ghost" ${step === 0 ? "disabled" : ""} onclick="showExample(${id},${part},${step - 1})">← Anterior</button><button class="ghost revealStep" onclick="showExample(${id},${part},${(step + 1) % steps.length})">${step === steps.length - 1 ? "Repetir" : "Próximo →"}</button></div><button class="moreExample" onclick="anotherExample(${id},${part})">↻ Outro exemplo</button>`;
+ <div class="stepText" aria-live="polite"><div>${stepCaption(String(steps[step]))}</div></div>
+ <button class="moreExample" onclick="anotherExample(${id},${part})">↻ Outro exemplo</button>`;
   if (frames) {
     const size = String(Math.max(...frames)).length;
     resetBoard(size);

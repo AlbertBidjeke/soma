@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Optional hook for the maintainer's trusted working tree.
 set -euo pipefail
-inputs=(index.html style.css app.js mental.js challenges.js coach.js advanced.js study.js visual.js voice.js listen.js mobile.js insights.js growth.js labs.js journey.js personal.js time.js training.js soroban.js questions.js)
+inputs=(index.html style.css app.js library.js motion.js budget.js mental.js challenges.js coach.js advanced.js study.js visual.js voice.js listen.js mobile.js insights.js growth.js labs.js journey.js personal.js time.js training.js soroban.js questions.js)
 if git diff --cached --quiet -- "${inputs[@]}"; then exit 0; fi
 git diff --quiet -- "${inputs[@]}" || {
     echo 'Stage all Soma web changes together before signing.' >&2

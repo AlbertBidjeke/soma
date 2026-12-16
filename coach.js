@@ -9,7 +9,7 @@ function skillName(key) {
   return topics[id][0] + " · " + topics[id][4][part][0];
 }
 function recordTechnique(s, q, ok) {
-  if (!q.tech || [-2, -8].includes(s.mode)) return;
+  if (!q.tech || [-2, -8, -24].includes(s.mode)) return;
   db.techLog ??= {};
   const row = (db.techLog[q.tech] ??= []);
   row.push(Number(ok));

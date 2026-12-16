@@ -105,7 +105,7 @@ function medalsPage() {
 }
 function addGrowth(q, ok, s, seconds) {
   const before = badges().map(([, v, n]) => v >= n);
-  if ([-2, -8].includes(s.mode)) return before;
+  if ([-2, -8, -24].includes(s.mode)) return before;
   if (q.flash && ok) db.flashHits = (db.flashHits || 0) + 1;
   if (q.money && ok) db.moneyHits = (db.moneyHits || 0) + 1;
   if (q.fact) {

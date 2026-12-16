@@ -1,4 +1,6 @@
 const specials = {
+  [-24]: "Favoritos",
+  [-25]: "Orçamento",
   [-4]: "Ábaco mental",
   [-5]: "Diagnóstico",
   [-6]: "Contra o relógio",
@@ -80,7 +82,7 @@ function area(title, body, back = "hub") {
   else if (["hub", "home", "progress"].includes(back)) back = originPage;
 
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.6</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.7</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
     title === "Aparência"
       ? "treinos"
       : [
@@ -129,6 +131,12 @@ function hub() {
       40,
     ],
     ...newActivities,
+    ["Favoritos", "Técnicas e exercícios salvos", "favoritesPage()", 49],
+    ["Aulas animadas", "Veja as contas passo a passo", "animatedLesson()", 50],
+    ["Mapa de técnicas", "Evolução nas 52 técnicas", "techMap()", 51],
+    ["Simulador financeiro", "Casa, viagem e evento", "budgetPage()", 52],
+    ["Contas em blocos", "Veja as quatro operações", "blockPage()", 54],
+    ["Plano de hoje", "Progresso diário e próximo exercício", "home()", 55],
   ];
   area("Explorar treinos", catalog(items), "home");
 }
@@ -249,6 +257,7 @@ function reviewPage() {
   );
 }
 function trackResult(s, q, ok, seconds) {
+  if (s.mode === -24) return;
   const review = s.mode === -2 || s.mode === -8;
   if (review) {
     db.deck ??= [];

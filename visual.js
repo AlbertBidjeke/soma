@@ -1,4 +1,7 @@
 const marks = {
+  star: "M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z",
+  blocks: "M3 12h9v9H3zM12 12h9v9h-9zM7.5 3h9v9h-9z",
+  wallet: "M20 7H5a2 2 0 0 1 0-4h12v4M3 5v14a2 2 0 0 0 2 2h15V7m0 5h-6v4h6",
   home: "M3 10 12 3l9 7v10H15v-7H9v7H3z",
   catalog: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   graph: "M4 20v-6m7 6V9m7 11V4M3 8l6-5 4 2",
@@ -104,19 +107,15 @@ function updateRank() {
 function dashboard(n) {
   const p = todayPlan(),
     k = p.done,
-    baseline = p.list[0] !== p.list[3];
-  const title = k === 10 ? "Concluído!" : "Plano de hoje";
-  const subtitle =
-    k === 10
-      ? `${p.hits} acertos em 10 exercícios`
-      : k
-        ? "A seguir · " + names[p.list[k]]
-        : baseline
-          ? "10 exercícios para conhecer seu nível."
-          : "10 exercícios com foco em " + names[p.list[0]] + ".";
-  return `<div class="dashboard"><div class="hero">${$("runner").innerHTML}<div class="tag">✦　Adaptativo　·　${k}/10</div>
- <h1>${title}</h1><p>${subtitle}</p>
- <div class="heroActions"><button class="cta" onclick="${k === 10 ? "progress()" : "startAdaptive()"}">${k === 10 ? "Ver progresso" : k ? "Continuar" : "Começar"}　→</button><button class="morePlan" onclick="adaptivePage()">Ver plano</button></div></div>
+    done = k === 10;
+  return `<div class="dashboard"><div class="hero today">
+  <div class="todayTop"><div><div class="tag">Plano adaptativo</div>
+  <h1>${done ? "Concluído!" : "Plano de hoje"}</h1>
+  <p>${done ? `${p.hits} acertos em 10 exercícios` : `${k ? "A seguir" : "Primeiro exercício"}<b>${names[p.list[k]]}</b>`}</p></div>
+  <div class="dailyRing" role="progressbar" aria-label="Exercícios concluídos hoje no plano" aria-valuenow="${k}" aria-valuemin="0" aria-valuemax="10">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="${k * 10} 100" transform="rotate(-90 50 50)"/></svg>
+  <strong>${k}<span>/10</span></strong></div></div>
+  <div class="heroActions"><button class="cta" onclick="${done ? "progress()" : "startAdaptive()"}">${done ? "Ver progresso" : k ? "Continuar" : "Começar"} →</button><button class="morePlan" onclick="adaptivePage()">Ver plano</button></div></div>
  <section class="shortcuts"><div class="line"><h2>Atalhos</h2><button class="allModes" onclick="hub()">Ver todos →</button></div>
  <div class="quick">${[
    ["infinity", "Infinito", "endlessPage()"],
@@ -130,6 +129,7 @@ function dashboard(n) {
    )
    .join("")}</div></section></div>
  ${due().length ? `<button class="due" onclick="reviewPage()">Revisão de hoje · ${due().length} questões →</button>` : ""}
+ <div class="homeTools"><button onclick="favoritesPage()">${mark("star")} Favoritos</button><button onclick="budgetPage()">${mark("wallet")} Simulador</button></div>
  ${overview()}${timeGoal()}
  <div class="alternatives">${dailyPanel(n)}${practiceMenu()}</div>`;
 }
@@ -143,7 +143,7 @@ function catalog(items) {
      const n = number ?? i + (i >= 19 ? 2 : 1),
        group = [5, 8, 9, 19, 30].includes(n)
          ? 3
-         : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38, 47].includes(n)
+         : [1, 6, 7, 11, 12, 13, 16, 24, 25, 38, 47, 51].includes(n)
            ? 2
            : 1;
      return `<button ${n === 11 ? 'id="more"' : n === 21 ? 'id="latest"' : ""} data-group="${group}" data-n="${n}" onclick="${handler}"><span style="color:${colors[i % 5]}">${String(n).padStart(2, "0")}</span>${accessory[n] ? mark(accessory[n]) : ""}<div>${label}<small>${desc}</small></div>›</button>`;
@@ -216,6 +216,12 @@ const accessory = {
   45: "book",
   46: "chart",
   47: "teacher",
+  49: "star",
+  50: "book",
+  51: "map",
+  52: "wallet",
+  54: "blocks",
+  55: "home",
 };
 function tilesMenu(items, cls) {
   return `<div class="${cls}">${items.map(([key, label, target], i) => `<button onclick="${target}()" style="--tint:${["#ffcb78", "#74e6ce", "#bcacff", "#95d7ff", "#fda9b6"][i % 5]}">${mark(key)}${label}</button>`).join("")}</div>`;
@@ -241,6 +247,7 @@ function progressLinks() {
       ["chart", "Evolução mensal", "monthPage"],
       ["calendar", "Calendário", "calendarPage"],
       ["backup", "Backup", "backupPage"],
+      ["book", "Técnicas", "progressMap"],
     ],
     "progressLinks",
   );
@@ -282,6 +289,15 @@ function chooseCount(el) {
 function clarifyTask(q) {
   const prompt = $("prompt"),
     panel = $("exercise");
+  if (q.cash != null) {
+    panel.classList.add("practical");
+    prompt.textContent = q.text.split(". ").slice(1).join(". ");
+    prompt.insertAdjacentHTML(
+      "beforebegin",
+      `<div class="cashLine">${mark("wallet")} Saldo atual <strong>R$ ${q.cash.toLocaleString("pt-BR")}</strong></div>`,
+    );
+    $("num").placeholder = "Novo saldo em reais";
+  }
   if (q.receipt) {
     panel.classList.add("practical");
     prompt.textContent = q.text.split(". ").pop();

@@ -2742,3 +2742,400 @@ select,
     font-size: 11px;
   }
 }
+
+/* Daily plan */
+.hero.today {
+  padding: clamp(18px, 3vw, 32px);
+  background:
+    radial-gradient(ellipse at 82% 5%, #ffffff4a, transparent 55%),
+    linear-gradient(120deg, var(--glow), var(--l));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.todayTop,
+.homeTools,
+.libraryTools,
+.stepNav,
+.cashLine,
+.taskHeader,
+.shelf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.todayTop,
+.taskHeader,
+.shelf {
+  justify-content: space-between;
+}
+.todayTop h1 {
+  margin: 8px 0;
+  line-height: 1.05;
+}
+.hero.today p {
+  margin: 0;
+  min-height: 0;
+  max-width: none;
+  font-size: 14px;
+}
+.todayTop p b {
+  display: block;
+  font-size: 16px;
+}
+.dailyRing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 clamp(84px, 26vw, 122px);
+  aspect-ratio: 1;
+}
+.dailyRing svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #14171b24;
+  stroke-width: 8;
+}
+.dailyRing circle + circle {
+  stroke: #14171b;
+  stroke-linecap: round;
+}
+.dailyRing strong {
+  font-weight: 900;
+  font-size: clamp(26px, 7vw, 38px);
+  letter-spacing: -1px;
+}
+.dailyRing span {
+  font-size: 16px;
+  opacity: 0.8;
+}
+.today .heroActions {
+  margin-top: 18px;
+  gap: 22px;
+}
+.today .cta {
+  flex: 1;
+  max-width: 285px;
+  font-size: 16px;
+  padding: 12px 8px;
+}
+.homeTools,
+.libraryTools {
+  margin-top: 12px;
+  gap: 8px;
+}
+.homeTools button,
+.libraryTools button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 46px;
+  border: 1px solid var(--b);
+  border-radius: 14px;
+  background: var(--p);
+  font-size: 14px;
+}
+.homeTools svg,
+.libraryTools svg {
+  width: 20px;
+  color: var(--l);
+}
+.libraryTools button {
+  color: var(--m);
+  font-size: 13px;
+}
+.libraryTools svg {
+  color: var(--tint);
+}
+.overview {
+  margin-top: 9px;
+}
+.progressLinks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 380px) {
+  .today .todayTop h1 {
+    font-size: 24px;
+    letter-spacing: -1px;
+  }
+  .today .tag {
+    letter-spacing: 0.6px;
+    font-size: 10px;
+  }
+  .todayTop p b {
+    font-size: 14px;
+  }
+  .libraryTools button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .libraryTools svg {
+    width: 17px;
+  }
+}
+/* Saved work and technique map */
+.star {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--m);
+  background: var(--bg);
+  border: 1px solid var(--b);
+}
+.star[aria-pressed="true"] {
+  color: #ffd374;
+}
+.star[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.taskHeader {
+  text-align: left;
+  min-height: 36px;
+  margin: -6px 0 4px;
+}
+.quiet .taskHeader .tag {
+  visibility: hidden;
+}
+.countBoard {
+  position: relative;
+}
+.countBoard .taskHeader {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+}
+.countBoard .taskHeader .tag {
+  display: none;
+}
+#exercise.countBoard #prompt {
+  padding: 0 36px;
+}
+.filters.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+}
+.filters.pair button {
+  min-height: 44px;
+}
+.shelf {
+  margin: 10px 0;
+  border-radius: 14px;
+  padding: 6px 10px;
+  background: var(--p);
+}
+.shelf button:first-child {
+  text-align: left;
+  padding: 10px 6px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.shelf small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  color: var(--l);
+}
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 14px 0;
+}
+.legend span,
+.tile span {
+  color: var(--shade);
+  border-radius: 9px;
+  font-size: 13px;
+  padding: 8px;
+  text-align: center;
+  display: block;
+  background: color-mix(in srgb, var(--shade) 12%, var(--p));
+  border: 1px solid color-mix(in srgb, var(--shade) 32%, var(--p));
+}
+.state0 {
+  --shade: #bcc4ce;
+}
+.state1 {
+  --shade: #ffae81;
+}
+.state2 {
+  --shade: #bfee73;
+}
+.state3 {
+  --shade: #8bd9ff;
+}
+.mapRow {
+  margin: 18px 0;
+}
+.mapRow > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 48%), 1fr));
+  gap: 7px;
+  margin-top: 5px;
+}
+.tile {
+  min-height: 44px;
+}
+.tile span {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  text-align: left;
+  gap: 6px;
+  padding: 10px;
+  font-size: 14px;
+}
+.tile small {
+  color: var(--shade);
+  font-weight: 400;
+}
+.libraryTools {
+  margin-bottom: 12px;
+}
+.simulation .mix {
+  margin: 8px 0;
+}
+.dailyRing[aria-valuenow="0"] circle + circle {
+  visibility: hidden;
+}
+@media (max-width: 560px) {
+  .progressLinks button {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    padding: 12px 2px;
+    font-size: 13px;
+  }
+}
+#walk .stepTrack {
+  margin: 12px 0 10px;
+}
+#walk .stepNav {
+  margin-bottom: 18px;
+}
+.stepText span {
+  color: var(--l);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stepText span {
+    animation: highlightNumber 0.55s ease var(--cue) both;
+  }
+}
+@keyframes highlightNumber {
+  0% {
+    color: inherit;
+  }
+  45% {
+    background: var(--l);
+    color: var(--bg);
+  }
+  100% {
+    color: var(--l);
+  }
+}
+.tile[aria-pressed="true"] span {
+  outline: 2px solid var(--shade);
+}
+.mapRow section {
+  background: var(--p);
+  border-radius: 14px;
+  margin: 8px 0;
+  padding: 16px;
+  scroll-margin-bottom: 85px;
+}
+.mapRow p {
+  margin: 6px 0 12px;
+}
+.cashLine {
+  padding: 10px;
+  background: var(--bg);
+  border-radius: 12px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.cashLine strong {
+  margin-left: auto;
+  color: var(--l);
+}
+/* Worked examples */
+.stepNav {
+  display: grid;
+  grid-template-columns: 44px 1fr 1.25fr;
+  gap: 6px;
+}
+.stepNav .ghost {
+  padding: 6px 2px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.stepTrack {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.stepTrack i {
+  height: 4px;
+  background: var(--b);
+  border-radius: 4px;
+  flex: 1;
+}
+.stepTrack .filled {
+  background: var(--l);
+}
+.blocks {
+  display: block;
+  width: 100%;
+  max-width: 355px;
+  margin: 16px auto 8px;
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 8px;
+}
+.blockTotal {
+  color: var(--l);
+  font-size: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .unit {
+    animation: placeBlock 0.55s cubic-bezier(0.18, 0.69, 0.22, 1) var(--delay)
+      backwards;
+  }
+  .stepText,
+  #walk .partial,
+  #walk .lines,
+  .blockTotal {
+    animation: showMath 0.36s ease-out both;
+  }
+  .dailyRing circle + circle {
+    animation: progressFill 0.6s ease-out both;
+  }
+}
+@keyframes placeBlock {
+  from {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0.35;
+  }
+}
+@keyframes showMath {
+  from {
+    opacity: 0.25;
+    transform: translateY(7px);
+  }
+}
+@keyframes progressFill {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}

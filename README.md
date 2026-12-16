@@ -1,4 +1,4 @@
-# Soma 4.6
+# Soma 4.7
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -20,6 +20,23 @@ O botão principal inicia ou retoma o plano adaptativo do dia. O treino fixo con
 - **Mapa de domínio (38)** usa até dez respostas recentes por habilidade, sem revisões. O percentual aparece a partir de cinco respostas. O mapa indica reforço abaixo de 70%, progresso de 70% até menos de 90% e desempenho consolidado a partir de 90%. O indicador é uma referência de prática recente. Toque em uma habilidade para treiná-la.
 
 O modo infinito exibe o placar durante a sessão. Em Compras, consulte a lista de preços e responda em reais. Em Estimativa, leia a regra abaixo da expressão. Em Concentração, escolha a quantidade na tela e confira as ocorrências destacadas na correção.
+
+## Novidades da versão 4.7
+
+Em **Treinos**, procure pelo número de cada novidade.
+
+| Atividade | Como usar |
+| --- | --- |
+| 49 · Favoritos | Toque na estrela de uma aula ou de uma questão. Em **Início → Favoritos**, abra uma técnica, refaça um exercício com os mesmos números ou pratique a lista inteira. Toque na estrela preenchida para remover. |
+| 50 · Aulas animadas | Em uma aula, toque em **Animar** para avançar com destaques nos números. Pause, avance ou volte um passo. A reprodução para ao sair da página ou ocultar o app. |
+| 51 · Mapa de técnicas | Em **Estudar → Mapa** ou **Progresso → Técnicas**, toque em uma das 52 técnicas para consultar sua última série e abrir a aula. |
+| 52 · Simulador financeiro | Escolha casa, viagem ou evento e um orçamento de R$ 1.000 a R$ 5.000. Calcule o saldo após cada gasto ou entrada. A próxima questão sempre usa o saldo correto. Confira o extrato no fim. |
+| 54 · Contas em blocos | Em **Estudar → Blocos**, acompanhe uma dezena se formando, retire unidades, monte linhas iguais ou distribua blocos entre grupos. |
+| 55 · Plano de hoje | O círculo mostra quantas das dez questões do plano adaptativo você já respondeu. Toque em **Continuar** para ir à próxima habilidade. O treino fixo e a meta de tempo têm contadores próprios. |
+
+O mapa considera a última série completa de cada técnica. Com menos de quatro acertos em cinco, o mapa indica **Reforçar**. Com quatro ou cinco, indica **Em dia** até a data da próxima revisão e **Revisar** a partir dessa data.
+
+O backup inclui os favoritos. Repetir uma questão salva registra tempo, acertos e XP. Essas repetições ficam fora do cálculo de velocidade, do ajuste de nível e do histórico recente usado pelo professor.
 
 ## Novidades da versão 4.6
 
@@ -138,6 +155,9 @@ O histórico fica no localStorage do navegador, na chave somaV1. A troca de ende
 
 - index.html e style.css definem a estrutura e a apresentação.
 - advanced.js amplia os assuntos existentes e inclui lógica, atalhos e diagramas. As posições de assuntos e técnicas identificam as revisões nos backups. Acrescente novas opções ao fim das listas para manter a compatibilidade.
+- library.js gerencia os favoritos de técnicas e exercícios e o mapa de séries.
+- motion.js controla a reprodução dos exemplos e a representação das quatro operações com blocos.
+- budget.js gera cenários de orçamento com saldos sucessivos em reais inteiros.
 - mental.js acrescenta doze técnicas, incluindo aproximações de raízes com reta numérica.
 - challenges.js implementa as atividades de cartões, escolha do atalho e lógica progressiva.
 - coach.js registra tentativas recentes por técnica e ordena as recomendações locais.
@@ -166,6 +186,7 @@ python tests/v43.py
 python tests/v44.py
 python tests/v45.py
 python tests/v46.py
+python tests/v47.py
 python tests/listening.py
 ```
 
