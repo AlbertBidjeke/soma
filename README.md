@@ -1,4 +1,4 @@
-# Soma 4.0
+# Soma 4.1
 
 Aplicativo de treino matemático em português com cálculo mental, soroban, memória, lógica e matemática. Cada treino diário distribui dez exercícios entre as cinco habilidades. O treino livre oferece cinco exercícios da mesma categoria.
 
@@ -18,6 +18,16 @@ Veja [instalação, atualizações assinadas e compilação](android/README.md).
 8. **Backup** exporta e importa um JSON local. Confira o número de exercícios antes de confirmar a substituição. Guarde o arquivo em local privado.
 9. **Lembretes** permitem escolher dias, horário e objetivo. Ative novamente após restaurar dados.
 10. **Trilha de 90 dias** oferece nove unidades de dez etapas. Acerte pelo menos quatro das cinco questões para avançar. É possível repetir dias concluídos. Cada grupo de 30 etapas aumenta o nível e cada décima etapa mistura as cinco habilidades.
+
+11. **Calendário de atividade** mostra períodos de 12 semanas. Toque em um dia para ver tempo e acertos.
+12. **Conquistas** oferece dez medalhas, incluindo metas de precisão, consistência e tabuada.
+13. **Professor virtual** compara sua resposta com a esperada e explica os passos por regras locais. Acesse pela correção ou pela lista de erros. Não há chat ou serviço externo.
+14. **Flash Anzan** mostra 3 a 10 números sucessivos. Escolha a quantidade de dígitos e o ritmo.
+15. **Tabuada inteligente** usa pares de 2 a 12, com prioridade para erros e respostas lentas. Os últimos dois pares ficam fora do próximo sorteio.
+16. **Índice de evolução** calcula a média das precisões das últimas 10 respostas por habilidade. Com 20 em cada área, compara os dois blocos. As revisões não entram. A pontuação é pessoal e varia com a dificuldade.
+17. **Supere sua marca** compara cinco contas com a última sessão no mesmo nível. O critério principal é a quantidade de acertos, com desempate pelo tempo ativo.
+18. **Matemática financeira** inclui desconto, parcelamento, juros simples, juros compostos e reserva.
+19. **Som e vibração** começam desligados. A vibração nativa requer o APK 4.1 e um aparelho compatível.
 
 ## Tempo de prática
 
@@ -66,6 +76,7 @@ python tests/browser.py
 python tests/v3.py
 python tests/time_tracking.py
 python tests/v4.py
+python tests/v41.py
 ```
 
 O teste usa uma sessão temporária e verifica o treino em tela de 360 px, revisão de erro, contagem de acertos, persistência e recarga sem rede.

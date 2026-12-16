@@ -59,7 +59,7 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setBlockNetworkLoads(true);
         settings.setUseWideViewPort(true);
-        settings.setUserAgentString(settings.getUserAgentString() + " SomaAndroid/2");
+        settings.setUserAgentString(settings.getUserAgentString() + " SomaAndroid/2 SomaHaptics");
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
                 result.confirm();
@@ -161,7 +161,13 @@ public final class MainActivity extends Activity {
 
     private void tools(String command) {
         if (isDestroyed() || web == null) return;
-        if (command.equals("soma:updates")) {
+        if (command.equals("soma:tap") || command.equals("soma:miss")) {
+            android.os.Vibrator motor = getSystemService(android.os.Vibrator.class);
+            if (motor != null && motor.hasVibrator()) {
+                int ms = command.equals("soma:tap") ? 25 : 65;
+                motor.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE));
+            }
+        } else if (command.equals("soma:updates")) {
             options();
         } else if (command.equals("soma:export") || command.equals("soma:import")) {
             boolean write = command.equals("soma:export");
@@ -241,7 +247,7 @@ public final class MainActivity extends Activity {
         toggle.setOnCheckedChangeListener((v,on) -> prefs.edit().putBoolean("auto",on).apply());
         AlertDialog.Builder dialog = new AlertDialog.Builder(this)
             .setTitle("Atualizações do Soma")
-            .setMessage("APK 4.0.0  ·  Conteúdo " + active.revision +
+            .setMessage("APK 4.1.0  ·  Conteúdo " + active.revision +
                 "\n\nAo abrir o app, procure treinos e melhorias assinados no GitHub. Seu progresso fica neste celular.")
             .setView(toggle)
             .setNegativeButton("Fechar", null)

@@ -199,6 +199,16 @@ function validBackup(raw) {
     );
     for (const field of ["why", "tip", "topic"])
       if (q[field] != null) check(typeof q[field] === "string");
+    if (q.steps != null)
+      check(
+        Array.isArray(q.steps) &&
+          q.steps.length <= 15 &&
+          q.steps.every((t) => typeof t === "string"),
+      );
+    if (q.last != null)
+      check(typeof q.last === "string" && /^\d{1,12}$/.test(q.last));
+    if (q.fact != null)
+      check(typeof q.fact === "string" && /^\d{1,2}x\d{1,2}$/.test(q.fact));
     if (q.rods != null) check([4, 6].includes(q.rods));
     if (q.duration != null)
       check(num(q.duration) && q.duration > 0 && q.duration <= 60000);
@@ -207,8 +217,8 @@ function validBackup(raw) {
         Array.isArray(q.frames) &&
           q.frames.every(num) &&
           q.frames.length >= 2 &&
-          q.frames.length <= 4 &&
-          [1000, 2000, 3000].includes(q.pace),
+          q.frames.length <= (q.flash ? 10 : 4) &&
+          [500, 1000, 2000, 3000].includes(q.pace),
       );
     if (q.i === 2 || q.frames) check(num(q.duration));
     if (q.level != null) check(lvl(q.level));
@@ -222,6 +232,31 @@ function validBackup(raw) {
         lvl(d.alarm.purpose) &&
         /^\d\d:\d\d$/.test(d.alarm.hour),
     );
+  if (d.duels != null)
+    check(
+      arr(d.duels, 3) &&
+        d.duels.every((v) => v === null || (num(v.hits) && num(v.ms))),
+    );
+  if (d.facts != null)
+    check(
+      obj(d.facts) &&
+        Object.values(d.facts).every(
+          (f) => num(f.hits) && num(f.total) && num(f.ms) && num(f.streak),
+        ),
+    );
+  if (d.trend != null)
+    check(
+      arr(d.trend, 5) &&
+        d.trend.every(
+          (a) =>
+            Array.isArray(a) &&
+            a.length <= 20 &&
+            a.every((x) => x === 1 || x === 0),
+        ),
+    );
+  for (const key of ["volume", "moneyHits", "flashHits"])
+    if (d[key] != null)
+      check(num(d[key]) && (key !== "volume" || d[key] <= 100));
   return d;
 }
 let pendingBackup;

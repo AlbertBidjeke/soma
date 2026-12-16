@@ -49,3 +49,7 @@ java -cp android/build/test io.github.albertbidjeke.soma.VerifyChannel android/c
 Instale o APK com versionCode 2 sobre o anterior. A assinatura precisa coincidir. Use **Explorar treinos → Backup** para salvar ou restaurar o JSON pelo seletor de arquivos do Android, sem pedir acesso amplo ao armazenamento. O arquivo contém o histórico em texto simples. Na versão antiga use a opção de texto.
 
 Em **Explorar treinos → Lembretes**, escolha os dias, o horário local, o objetivo e toque em Ativar. Autorize as notificações quando solicitado. A notificação é local e usa alarme inexato. A economia de bateria pode atrasar o alerta. Reinícios e mudanças de fuso reagendam o alarme. Após forçar a parada do app, reative o lembrete. O navegador e o APK anterior exibem apenas avisos em primeiro plano.
+
+## Android 4.1 beta
+
+A versão 3 do pacote acrescenta a permissão de vibração. Os dois sinais são opcionais, desligados por padrão e configuráveis no item 19. A reprodução sonora usa Web Audio e a vibração usa o serviço local do Android. A versão anterior recebe os novos treinos pelo canal assinado. Para habilitar a vibração instale o APK 4.1 sobre o atual, sem apagar os dados.

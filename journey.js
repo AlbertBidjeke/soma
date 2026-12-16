@@ -4,6 +4,10 @@ const specials = {
   [-6]: "Contra o relógio",
   [-7]: "Trilha",
   [-8]: "Revisão espaçada",
+  [-9]: "Flash Anzan",
+  [-10]: "Tabuada",
+  [-11]: "Minha marca",
+  [-12]: "Finanças",
 };
 const stages = [
   "Primeiros passos",
@@ -42,7 +46,7 @@ function practiceMenu() {
 }
 function area(title, body, back = "hub") {
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.0</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.1</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
   );
 }
 function hub() {
@@ -67,10 +71,11 @@ function hub() {
       (db.path?.length || 0) + " etapas concluídas",
       "trail()",
     ],
+    ...additions,
   ];
   area(
     "Explorar treinos",
-    `<div class="options">${items.map(([label, desc, handler], i) => `<button onclick="${handler}"><span style="color:${colors[i % 5]}">${String(i + 1).padStart(2, "0")}</span><div>${label}<small>${desc}</small></div>›</button>`).join("")}</div><p>O foco oculta o cabeçalho e o tempo das perguntas durante os exercícios. O limite de tempo continua visível nos desafios.</p>`,
+    `<div class="choices"><button class="ghost" onclick="document.getElementById('more').scrollIntoView()">Novidades 11–19 ↓</button><button class="ghost" onclick="teacherPage()">Professor virtual</button></div><div class="options">${items.map(([label, desc, handler], i) => `<button ${i === 10 ? 'id="more"' : ""} onclick="${handler}"><span style="color:${colors[i % 5]}">${String(i + 1).padStart(2, "0")}</span><div>${label}<small>${desc}</small></div>›</button>`).join("")}</div><p>O foco oculta o cabeçalho e o tempo das perguntas durante os exercícios. O limite de tempo continua visível nos desafios.</p>`,
     "home",
   );
 }
@@ -173,7 +178,9 @@ function frameAt(q, ms) {
   if (prompt.dataset.frame !== String(n)) {
     prompt.dataset.frame = n;
     prompt.innerHTML =
-      beads(q.frames[n]) +
+      (q.flash
+        ? `<span class="flashnumber">${q.frames[n]}</span>`
+        : beads(q.frames[n])) +
       `<small class="tag">${n + 1} / ${q.frames.length}</small>`;
   }
 }
@@ -285,6 +292,9 @@ function specialQuestion(s, i) {
       : s.mode === -7
         ? Math.floor(s.stage / 30)
         : s.level;
+  if (s.mode === -9) return flashQuestion(s);
+  if (s.mode === -10) return tableQuestion(s);
+  if (s.mode === -12) return finance(s.pos, s.level);
   if (s.mode === -4) return mentalQuestion(difficulty(1), s.pace);
   const k =
     s.mode === -5
