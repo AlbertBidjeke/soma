@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><title>Soma 4.8 • Academia de matemática</title>
+  /><title>Soma 4.8.1 • Academia de matemática</title>
   <link rel="stylesheet" href="style.css" />
   <meta name="theme-color" content="#101216" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -13,7 +13,7 @@
       <nav>
         <button class="brand" onclick="home()">
           <span class="logo"><i></i><i></i><i></i><i></i></span>Soma<sup
-            >4.8</sup
+            >4.8.1</sup
           >
         </button>
         <div id="dock" role="navigation" aria-label="Menu principal"></div>
@@ -70,63 +70,218 @@
     <template id="runner"
       ><svg
         class="art"
-        viewBox="0 0 450 300"
+        viewBox="0 0 1024 1024"
         fill="none"
-        stroke="#15171b"
-        stroke-width="5"
-        stroke-linecap="round"
+        stroke="#20203a"
+        stroke-width="11"
         stroke-linejoin="round"
+        stroke-linecap="round"
+        aria-hidden="true"
       >
-        <g stroke-width="2" opacity=".24">
-          <circle cx="245" cy="150" r="142" />
-          <circle cx="245" cy="150" r="122" />
+        <defs>
+          <linearGradient id="cream" x2=".65" y2="1">
+            <stop stop-color="white" />
+            <stop offset=".43" stop-color="#ffe7a2" />
+            <stop offset=".7" stop-color="#fff6ce" />
+            <stop offset="1" stop-color="#eb962f" />
+          </linearGradient>
+          <linearGradient id="bronze" x2=".7" y2=".85">
+            <stop stop-color="#8d4122" />
+            <stop offset=".5" stop-color="#ffd478" />
+            <stop offset=".75" stop-color="#a55728" />
+            <stop offset="1" stop-color="#ffca62" />
+          </linearGradient>
+          <linearGradient id="glove" x2=".25" y2="1">
+            <stop stop-color="white" />
+            <stop offset=".48" stop-color="#fff" />
+            <stop offset="1" stop-color="#94a3bd" />
+          </linearGradient>
+          <linearGradient id="shoe" x2=".6" y2="1">
+            <stop stop-color="#794cc2" />
+            <stop offset=".5" stop-color="#c69aff" />
+            <stop offset="1" stop-color="#6940a7" />
+          </linearGradient>
+          <radialGradient id="lime">
+            <stop stop-color="#f7ff9c" />
+            <stop offset="1" stop-color="#8dd32f" />
+          </radialGradient>
+          <radialGradient id="halo">
+            <stop stop-color="#ffda60" />
+            <stop offset="1" stop-color="#ffda60" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <g stroke="none">
+          <circle cx="512" cy="460" r="452" fill="url(#halo)" />
+        </g>
+        <g class="badgeArt" display="none">
+          <circle
+            cx="512"
+            cy="512"
+            r="506"
+            fill="url(#lime)"
+            stroke="#578d26"
+          />
           <path
-            d="M10 120h126M54 140h90M25 191h120M90 205h110M300 75h112M322 90h63"
+            fill="#fff"
+            opacity=".18"
+            stroke="none"
+            d="M512 512L340 80H550ZM512 512L60 350V540ZM512 512L805 145L920 290ZM512 512L935 570L860 790ZM512 512L330 950L540 970ZM512 512L260 875L105 715Z"
+          />
+          <circle
+            cx="512"
+            cy="512"
+            r="445"
+            stroke="#9e6920"
+            stroke-width="44"
+          />
+          <circle
+            cx="512"
+            cy="512"
+            r="445"
+            stroke="#ffdc6e"
+            stroke-width="32"
+          />
+          <circle cx="512" cy="512" r="457" stroke="#fff3ae" stroke-width="6" />
+          <g
+            font-family="sans-serif"
+            font-weight="900"
+            font-size="104"
+            fill="#dfff8d"
+            stroke="#699527"
+            stroke-width="5"
+          >
+            <text x="160" y="411">7</text>
+            <text x="817" y="641">8</text>
+            <text x="309" y="640">5</text>
+            <text x="489" y="883">2</text>
+          </g>
+        </g>
+        <g stroke="#d3923d" fill="#fff1ae" stroke-width="6">
+          <path
+            d="M287 230h20v25h26v19h-26v26h-20v-26h-25v-19h25ZM797 232l12-12 14 15 15-15 12 12-15 15 15 15-12 12-15-15-14 15-12-12 14-15Z"
+          />
+          <rect x="750" y="588" width="70" height="16" rx="8" />
+          <circle cx="785" cy="568" r="8" />
+          <circle cx="785" cy="625" r="8" />
+          <path
+            d="M749 295q3 26 25 29-22 4-25 29-4-25-25-29 21-3 25-29ZM230 310q2 21 19 24-17 3-19 24-4-21-20-24 16-3 20-24Z"
           />
         </g>
+        <g stroke-width="48" stroke="#1b2034">
+          <path d="M371 729Q260 773 187 648M344 374Q243 389 203 512" />
+        </g>
+        <path
+          d="M371 715Q260 759 187 634M344 360Q243 375 203 498"
+          stroke="#425069"
+          stroke-width="9"
+        />
+        <g fill="url(#shoe)">
+          <path
+            d="M210 681Q266 669 234 626L151 576Q93 589 81 707Q67 769 123 772Q155 778 191 716L210 711Z"
+          />
+          <path
+            d="M140 587Q52 714 106 762L127 769Q81 707 161 598Z"
+            fill="url(#glove)"
+          />
+          <path
+            d="M149 692l20 25m-5-39 19 25"
+            stroke="#f8f6ff"
+            stroke-width="13"
+          />
+        </g>
+        <path
+          fill="url(#glove)"
+          d="M178 472Q149 488 176 504Q98 553 139 591Q152 611 178 596Q210 631 238 584Q287 558 230 501L242 486Q211 464 178 472Z"
+        />
+        <path
+          d="M179 509l-14 16m25 8 7-19m-19 82-10-20m43 24-8-20"
+          stroke-width="7"
+        />
+        <g stroke="#96572d">
+          <path
+            fill="url(#bronze)"
+            d="M494 163H798L627 417H815L372 817L467 530H263Z"
+          />
+          <path
+            fill="url(#cream)"
+            d="M470 139H766L574 391H787L342 790L428 501H225Z"
+          />
+          <path
+            d="M255 481L480 153H734L494 177Z"
+            fill="#fffef2"
+            stroke="none"
+          />
+          <path
+            d="M756 161L574 391H599ZM371 737L787 391L681 420Z"
+            fill="#de8c2c"
+            stroke="none"
+            opacity=".55"
+          />
+          <path
+            d="M386 693L458 487L260 493L437 510Z"
+            fill="#efb24e"
+            stroke="none"
+          />
+        </g>
+        <g fill="#181c34" stroke="none" transform="skewX(-10)">
+          <ellipse cx="516" cy="345" rx="21" ry="39" />
+          <ellipse cx="594" cy="345" rx="21" ry="39" />
+          <g fill="white">
+            <ellipse cx="512" cy="329" rx="8" ry="12" />
+            <ellipse cx="590" cy="329" rx="8" ry="12" />
+            <circle cx="524" cy="346" r="3" />
+            <circle cx="602" cy="346" r="3" />
+          </g>
+        </g>
+        <path
+          d="M443 284Q456 262 475 273M540 273Q560 261 570 287M417 406Q441 479 515 421M410 410Q414 402 426 403M505 415Q518 415 518 426"
+          stroke-width="9"
+        />
+        <path
+          d="M733 484Q840 556 871 406M600 598Q716 620 753 753"
+          stroke-width="48"
+        />
+        <path
+          d="M745 476Q839 530 859 411M634 598Q713 622 751 724"
+          stroke="#3b4961"
+          stroke-width="12"
+        />
+        <path
+          fill="url(#glove)"
+          d="M837 401Q777 359 820 340Q820 277 873 300Q898 280 918 313Q963 321 926 392L912 410Q907 453 841 426Z"
+        />
+        <path
+          d="M820 340Q892 339 855 372Q839 378 827 369M874 301Q844 325 855 348M917 314Q886 311 884 356Q893 398 924 353M865 367L887 366M838 402Q878 420 911 402"
+          stroke-width="8"
+        />
+        <path
+          fill="url(#shoe)"
+          d="M710 787Q670 754 725 740Q757 678 794 724L807 742Q908 674 932 774Q957 818 738 879Q699 861 710 787Z"
+        />
+        <path
+          fill="url(#glove)"
+          d="M728 850Q807 774 929 765L935 793Q842 848 745 884Z"
+        />
+        <path
+          d="M760 870Q846 803 932 793M716 786L759 783L780 811"
+          stroke-width="7"
+        />
+        <path
+          d="M808 730L788 754M834 729L818 753"
+          stroke="#fff"
+          stroke-width="14"
+        />
         <ellipse
-          fill="#121417"
-          opacity=".15"
-          stroke="none"
-          cx="238"
-          cy="268"
-          rx="137"
-          ry="10"
-        />
-        <g fill="white">
-          <path
-            d="M97 46q0 20 19 21-19 0-19 20 0-20-19-20 19-1 19-21M380 155q0 20 19 21-19 0-19 20 0-20-19-20 19-1 19-21"
-            stroke-width="3"
-          />
-        </g>
-        <path
-          d="M346 28v23m-11-11h22M58 221l14 14m0-14-14 14"
-          stroke-width="6"
-        />
-        <path
-          d="M218 178Q178 250 130 189M231 179Q282 151 310 232M192 107Q154 88 131 143M290 126Q332 165 344 105"
-          stroke-width="17"
-        />
-        <g fill="#fff">
-          <path d="M145 138q13 22-4 26-2 16-20 9-27-3-11-30 7-16 35-5Z" />
-          <path d="M337 111q-23-11-12-20-2-20 16-15 18-8 22 10 8 9-6 26Z" />
-        </g>
-        <g fill="#a993ff">
-          <path d="M146 184l-24-16q-28 3-29 43 2 25 28 9Z" />
-          <path d="M284 226l35-14q35-15 41 21l-60 25Z" />
-        </g>
-        <path
-          d="M292 251l68-27 4 11-67 28ZM121 167q-26 11-19 57l-11-1q-9-51 22-62Z"
           fill="white"
+          opacity=".48"
+          cx="867"
+          cy="737"
+          rx="16"
+          ry="8"
+          stroke="none"
         />
-        <path d="M225 33h94l-60 80h66L184 241l27-92h-65Z" fill="#16181c" />
-        <path d="M215 25h94l-60 80h66L174 233l27-92h-65Z" fill="#fff9df" />
-        <g fill="#15171b" stroke="none" transform="skewX(-10)">
-          <ellipse cx="226" cy="91" rx="6" ry="13" />
-          <ellipse cx="251" cy="91" rx="6" ry="13" />
-        </g>
-        <path d="M198 111q9 22 30 4" stroke-width="4" /></svg
-    ></template>
+      </svg>
+    </template>
     <script src="questions.js"></script>
     <script src="training.js"></script>
     <script src="soroban.js"></script>

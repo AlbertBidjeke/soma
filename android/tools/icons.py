@@ -9,21 +9,18 @@ svg = template[template.index("<svg"):template.index("</svg")] + "</svg>"
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     for size, box, filename in [
-        (192, 326, "icon-192.png"),
-        (512, 326, "icon-512.png"),
-        (192, 326, "android/res/mipmap-xxxhdpi/ic_launcher.png"),
-        (432, 530, "android/res/drawable-xxxhdpi/runner.png"),
+        (192, 1024, "icon-192.png"),
+        (512, 1024, "icon-512.png"),
+        (192, 1024, "android/res/mipmap-xxxhdpi/ic_launcher.png"),
+        (432, 1690, "android/res/drawable-xxxhdpi/runner.png"),
     ]:
         page = browser.new_page(viewport={"width": size, "height": size})
         page.set_content('<style>body{margin:0}svg{width:100%;height:100%}</style>'+svg)
         page.evaluate("""box=>{
           const art = document.querySelector('svg');
-          art.setAttribute('viewBox',[228-box/2,144-box/2,box,box].join(' '));
-          art.querySelector('g').remove();
-          art.querySelector('ellipse').remove();
-          art.querySelector('path[stroke-width="6"]').remove();
-          if(box>400) art.querySelector('g').remove();
-          else document.body.style.background='#cefa68';
+          art.setAttribute('viewBox', [512-box/2,512-box/2,box,box].join(' '));
+          art.querySelector('.badgeArt').removeAttribute('display');
+          if(box===1024) document.body.style.background='#95d438';
         }""", box)
         page.screenshot(path=root/filename, omit_background=True)
         page.close()

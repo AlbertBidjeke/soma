@@ -84,7 +84,7 @@ function area(title, body, back = "hub") {
   else if (["hub", "home", "progress"].includes(back)) back = originPage;
 
   page(
-    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.8</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
+    `<div class="wrap"><div class="line"><button class="ghost" onclick="${back}()">← Voltar</button><span class="tag change">Soma 4.8.1</span></div><h1 class="area-title">${title}</h1>${body}</div>`,
     title === "Aparência"
       ? "treinos"
       : [
